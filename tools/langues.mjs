@@ -115,6 +115,23 @@ function jsonLd(page, L, chemin, titreAr) {
 
 const teteLangues = chemin => `<link rel="alternate" hreflang="ar" href="${URL_SITE}${chemin}">\n<link rel="alternate" hreflang="fr" href="${URL_SITE}fr/${chemin}">\n<link rel="alternate" hreflang="x-default" href="${URL_SITE}${chemin}">`;
 
+/** § 73 (28/11/2026) : un texte CACHÉ (alt, aria-label, title, placeholder) s'écrit en français dans le générateur, suivi de sa
+ *  traduction `data-ar-<attribut>="…"`. Page arabe : la valeur arabe remplace la française ; les deux pages : data-ar-… retiré. */
+const ATTR_AR = /\sdata-ar-(alt|aria-label|title|placeholder)="([^"]*)"/g;
+export function attributsLangue(page, lang) {
+  return page.replace(/<[a-zA-Z][^<>]*>/g, b => {
+    const trad = [...b.matchAll(ATTR_AR)];
+    if (!trad.length) return b;
+    b = b.replace(ATTR_AR, "");
+    if (lang === "ar") for (const [, nom, val] of trad) {
+      const re = new RegExp(`(\\s${nom})="[^"]*"`);
+      if (!re.test(b)) throw new Error(`data-ar-${nom} sans attribut ${nom} : ${b.slice(0, 80)}`);
+      b = b.replace(re, (_, a) => `${a}="${val}"`);
+    }
+    return b;
+  });
+}
+
 /** fichier = « pass/index.html » ; miroir = dossiers des pages qui existent dans les deux langues ("" = accueil).
  *  Renvoie { ar, fr } : la page arabe seule (adresse principale) et la page française seule (fr/). */
 export function versions(page, fichier, miroir) {
@@ -128,7 +145,7 @@ export function versions(page, fichier, miroir) {
   const vers_fr = "../".repeat(prof) + "fr/" + chemin, vers_ar = "../".repeat(prof + 1) + chemin;
 
   /* ---- arabe (adresse principale) ---- */
-  let ar = retirerLangue(page, "fr");
+  let ar = attributsLangue(retirerLangue(page, "fr"), "ar");
   ar = ar.replace(m[0], `<html translate="no" lang="ar" dir="rtl" data-racine="${racine}" data-langue-fixe="ar" data-autre-langue="${vers_fr}">`);
   ar = ar.replace('<link rel="canonical"', teteLangues(chemin) + '\n<link rel="canonical"');
   ar = ar.replace('<meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="ar_AR">',
@@ -143,7 +160,7 @@ export function versions(page, fichier, miroir) {
   ar = jsonLd(ar, "ar", chemin, titreAr);
 
   /* ---- français (fr/) ---- */
-  let fr = retirerLangue(page, "ar");
+  let fr = attributsLangue(retirerLangue(page, "ar"), "fr");
   fr = fr.replace(/\b(href|src|srcset|action|poster)="([^"]*)"/g, (_, nom, val) => `${nom}="${nom === "srcset"
     ? val.split(",").map(s => s.trim()).filter(Boolean).map(s => [unNiveau(s.split(/\s+/)[0], chemin, miroir), ...s.split(/\s+/).slice(1)].join(" ")).join(", ")
     : unNiveau(val, chemin, miroir)}"`);

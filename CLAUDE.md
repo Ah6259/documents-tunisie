@@ -319,3 +319,14 @@ Les pages brutes arrivent dans `alerte-concours-tunisie/donnees/aneti/` : ce sit
 - Tests : bloc « 25/11/2026 » de test_site.mjs (27 modèles × 2 langues, aucune gratuité promise, liens comptés, faux GoatCounter / GoatCounter bloqué) ;
   4 sabotages (83). `SABOTAGE=<mot> node tools/sabotage.mjs` ne lance que les sabotages dont le nom contient ce mot (essai rapide ; GitHub les lance tous).
 - **25/11/2026 — plan Google B.2** : date honnête de chaque adresse du plan du site (`tools/lastmod.mjs`, mémoire `donnees/lastmod.json`, empreinte du contenu sans dates ni ?v= ; page inconnue = date retrouvée dans git) ; test dans test_site.mjs. Aucune page maigre retirée (B.1 : les 73 adresses sont de vrais modèles et guides).
+
+## 29/11/2026 — une page = une seule langue, y compris les textes CACHÉS (règle commune § 73, « corrige maintenant » d'Ahmed)
+- Défauts vus par `controle_seo.mjs` : accueil arabe avec `aria-label="Rechercher un document"`, page arabe de la traite avec l'alt français du
+  schéma, pass/ arabe avec `title` / `aria-label` « Voir comment faire » ; et la description de fr/traite-lettre-de-change/ contenait « كمبيالة »
+  (retiré du texte `bref` français de documents.js).
+- Mécanisme : dans tools/generer.mjs, un texte caché (alt, aria-label, title, placeholder) s'écrit en français suivi de `data-ar-<attribut>="…"` ;
+  `attributsLangue()` de tools/langues.mjs (appelée par `versions()`) met la valeur arabe sur la page arabe (racine) et retire `data-ar-…` des deux.
+- Test « une seule langue aussi dans les textes CACHÉS (§ 73) » de tools/test_site.mjs : TOUTES les pages .html construites (hors tools/) — <title>
+  (page et SVG), alt, aria-label, title, placeholder, meta description / og / twitter ; page non arabe : aucune lettre arabe hors lang="ar" et bouton
+  de langue ; page arabe : aucune phrase française ; aucun data-ar-… laissé. 2 sabotages ajoutés dans sabotage.mjs (+ ancre d'un ancien sabotage
+  mise à jour) : `SABOTAGE=langue node tools/sabotage.mjs` -> 9/9 attrapés. ?v= refait par generer.mjs (documents.js changé).
