@@ -18,7 +18,9 @@
     ids: { form: "pass-form", statut: "pass-status", apres: "apres-pass", attente: "commande-attente", nouvelle: "nouvelle-commande" },
     code: { alphabet: PASS.alphabet, longueur: PASS.longueur, affiche: function (brut) { return joliCode(brut); } },
     // formule du message WhatsApp (comme avant : nombres isolés en arabe)
-    formules: { "Pass Journée - 7 DT - 24 heures": { fr: "Pass Journée 7 DT (24 heures)", ar: "باقة اليوم ⁨7⁩ د (⁨24⁩ ساعة)" } },
+    // prix + wa : message WhatsApp « J'ai payé 7 DT, je joins la capture du paiement pour Documents Tunisie — code … — Pass Journée (24 heures) — <nom>. »
+    formules: { "Pass Journée - 7 DT - 24 heures": { fr: "Pass Journée 7 DT (24 heures)", ar: "باقة اليوم ⁨7⁩ د (⁨24⁩ ساعة)", prix: 7,
+                wa: { fr: "Pass Journée (24 heures)", ar: "باقة اليوم (24 ساعة)" } } },
     formuleDefaut: FORMULE,                         // formule unique (champ caché « formule »)
     etapes: ["nom", "telephone", "email", "conditions"],
     textes: {

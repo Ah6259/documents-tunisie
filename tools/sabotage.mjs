@@ -96,7 +96,7 @@ const SABOTAGES = [
   ["Pass : « Comment fonctionne le site ? » sans le code de commande", d => changer(d, "tools/generer.mjs", "le formulaire vous donne tout de suite un <b>code de commande</b>, à écrire dans le motif du paiement D17 ou IZI", "paiement D17 ou IZI")],
   // module commun du Pass (PASS.1, 25/11/2026) : réglage du site et copie du module
   ["Pass : réglage du site pas chargé par la page du Pass", d => changer(d, "tools/generer.mjs", 'scripts: ["page.js", "pass.js", "pass-commun.js", "pass-reglages.js"]', 'scripts: ["page.js", "pass.js", "pass-commun.js"]')],
-  ["Pass : formule arabe fausse dans le message WhatsApp", d => changer(d, "assets/pass-reglages.js", 'ar: "باقة اليوم ⁨7⁩ د (⁨24⁩ ساعة)" } }', 'ar: "باقة" } }')],
+  ["Pass : formule arabe fausse dans le message WhatsApp", d => changer(d, "assets/pass-reglages.js", 'ar: "باقة اليوم (24 ساعة)" }', 'ar: "باقة" }')],
   ["Pass : code tapé sur une page de modèle sans le code de la commande", d => changer(d, "assets/pass.js", "if (!x.value) x.value = joliCode(c.code);", "")],
   // phrase propre au document vers le Pass Journée + clics comptés (25/11/2026, décision d'Ahmed, pas de gratuité)
   ["Pass : phrase sous « Télécharger le PDF » redevenue générale (plus liée au document)", d => changer(d, "tools/generer.mjs", "`Besoin d'${a[0]} aujourd'hui", "`Besoin d'un autre document aujourd'hui")],

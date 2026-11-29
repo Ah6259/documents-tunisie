@@ -374,8 +374,11 @@ async function passCommande(w, code, L, nom) {
     && (L === "ar" ? /24321390/.test(paie.textContent) && !/24 321 390/.test(paie.textContent.replace(/alt="[^"]*"/g, "")) : /24 321 390/.test(paie.textContent))
     && motif && motif.textContent === code && [...ap.querySelectorAll(".motif-aide")].every(x => x.hidden));
   const wa = decodeURIComponent(ap.querySelector("a.btn-wa").href);
-  check(`${L} « Dernière étape » : bouton vert WhatsApp pré-rempli AVEC le code ET le nom (le client n'a rien à recopier)`,
-    wa.startsWith("https://wa.me/21624321390?text=") && !!nom && wa.includes(L === "ar" ? `هذا وصل الدفع — وثائق تونس — الرمز ${code} — ${nom} — باقة اليوم` : `Voici ma preuve de paiement — Documents Tunisie — code ${code} — ${nom} — Pass Journée 7 DT`));
+  const btnApres = ap.querySelector("a.btn-wa");
+  check(`${L} « Dernière étape » : bouton « J'ai payé : envoyer la capture du reçu » pré-rempli « J'ai payé 7 DT… » AVEC le code, la formule ET le nom (29/11/2026) + « Sans capture… »`,
+    wa === "https://wa.me/21624321390?text=" + (L === "ar" ? `دفعت 7 دنانير، وأرفق صورة الوصل لـوثائق تونس — الرمز ${code} — باقة اليوم (24 ساعة) — ${nom}.` : `J'ai payé 7 DT, je joins la capture du paiement pour Documents Tunisie — code ${code} — Pass Journée (24 heures) — ${nom}.`)
+    && !!nom && sansIsol(btnApres.textContent).includes(L === "ar" ? "دفعت: أرسل صورة الوصل" : "J'ai payé : envoyer la capture du reçu")
+    && sansIsol(btnApres.nextElementSibling.textContent).includes(L === "ar" ? "بدون صورة الوصل وبدون وصول الدفع، لا تُفتح باقتك." : "Sans capture et sans paiement reçu, votre Pass n'est pas ouvert."));
   check(`${L} « Dernière étape » : ce qui se passe ensuite + filet de sécurité (code oublié dans le motif) + « Nouvelle commande »`,
     txt.includes(sansIsol(PHRASES_CODE[L][2])) && !!ap.querySelector(".ensuite") && !!ap.querySelector("button.nouvelle-commande"));
   const memo = JSON.parse(w.localStorage.getItem("pass-commande") || "null");
@@ -601,7 +604,7 @@ async function passCommande(w, code, L, nom) {
     check("retour sur pass/ : bandeau « Votre commande en attente : code … — Pass Journée 7 DT » + 3 étapes du paiement (motif = code) + WhatsApp avec le code, formulaire remplacé",
       !ba.hidden && sansIsol(dx.getElementById("commande-ligne").textContent).includes(`Votre commande en attente : code ${codeEnvoye} — Pass Journée 7 DT`)
       && ba.querySelectorAll(".paie ol.paie-etapes > li").length === 3 && ba.querySelector(".motif-code").textContent === codeEnvoye
-      && decodeURIComponent(ba.querySelector("a.btn-wa").href).includes(`code ${codeEnvoye} — Pass Journée 7 DT`) && !/Factice/.test(decodeURIComponent(ba.querySelector("a.btn-wa").href)) && dx.getElementById("pass-form").hidden && !dx.getElementById("commande-deja").hidden
+      && decodeURIComponent(ba.querySelector("a.btn-wa").href).endsWith(`J'ai payé 7 DT, je joins la capture du paiement pour Documents Tunisie — code ${codeEnvoye} — Pass Journée (24 heures).`) && !/Factice/.test(decodeURIComponent(ba.querySelector("a.btn-wa").href)) && dx.getElementById("pass-form").hidden && !dx.getElementById("commande-deja").hidden
       && ba.compareDocumentPosition(dx.getElementById("code-acces")) === 4);
     check("retour sur pass/ (paiement pas encore reçu) : « En attente de votre paiement », commande gardée, Pass fermé",
       /En attente de votre paiement/.test(dx.getElementById("commande-etat").textContent) && !!wx.localStorage.getItem("pass-commande") && !wx.PassJour.actif());

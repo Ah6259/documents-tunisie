@@ -1,8 +1,8 @@
 {
  "_version": 2,
  "a-propos/index.html": {
-  "empreinte": "02a29ba299659c01",
-  "date": "2026-11-25"
+  "empreinte": "c1cd6d878b7a7616",
+  "date": "2026-11-29"
  },
  "attestation-d-hebergement/index.html": {
   "empreinte": "6f1189f4e4ba6d91",
@@ -65,8 +65,8 @@
   "date": "2026-11-25"
  },
  "fr/a-propos/index.html": {
-  "empreinte": "4f1177cee5a5087b",
-  "date": "2026-11-25"
+  "empreinte": "a8dd1ef2bd68de9f",
+  "date": "2026-11-29"
  },
  "fr/attestation-d-hebergement/index.html": {
   "empreinte": "10d4ad0a3cc88015",
@@ -149,8 +149,8 @@
   "date": "2026-11-25"
  },
  "fr/pass/index.html": {
-  "empreinte": "f2eaa2308d2e2587",
-  "date": "2026-11-25"
+  "empreinte": "cd0fa075dce57f0e",
+  "date": "2026-11-29"
  },
  "fr/pret-d-honneur/index.html": {
   "empreinte": "48c233db85dba3fe",
@@ -229,7 +229,7 @@
   "date": "2026-11-25"
  },
  "pass/index.html": {
-  "empreinte": "8e62de7f8deec2a9",
+  "empreinte": "11ffce4323f942f6",
   "date": "2026-11-29"
  },
  "pret-d-honneur/index.html": {
