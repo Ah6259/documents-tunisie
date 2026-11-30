@@ -190,7 +190,9 @@ function lireCommande() {
 function remettreCommande() {
   document.querySelectorAll(".motif-code").forEach(x => { if (x.dataset.origine) x.innerHTML = x.dataset.origine; x.removeAttribute("dir"); });
   document.querySelectorAll(".motif-aide").forEach(x => { x.hidden = false; });
-  document.querySelectorAll("a.btn-wa[data-texte]").forEach(a => { a.setAttribute("href", "https://wa.me/" + PASS.whatsapp + "?text=" + encodeURIComponent(a.getAttribute("data-texte"))); });
+  // boutons WhatsApp revenus au message COMMUN sans commande (module commun, 30 novembre 2026)
+  if (window.PassCommun && window.PassCommun.lienWaSansCommande)
+    document.querySelectorAll("a.btn-wa[data-preuve]").forEach(a => a.setAttribute("href", window.PassCommun.lienWaSansCommande()));
   document.querySelectorAll(".code-commande").forEach(x => { x.textContent = ""; });
   document.querySelectorAll("form.code-form input[name=code]").forEach(x => { x.value = ""; });
   const deja = document.getElementById("commande-deja"); if (deja) deja.hidden = true;

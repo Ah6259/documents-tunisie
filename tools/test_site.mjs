@@ -15,6 +15,11 @@ const lire = f => readFileSync(join(root, f), "utf8");
 let erreurs = 0;
 const muet = !!process.env.MUET;
 const check = (desc, cond) => { if (!cond || !muet) console.log((cond ? "OK   " : "FAIL ") + desc); if (!cond) erreurs++; };
+{ // 30/11/2026 (Ahmed : « tous les sites ont la même chose ») : textes communs du parcours d'achat = ceux du module (bloc PARCOURS de
+  // assets/pass-commun.js), écrits dans des éléments data-pc ; aucun message WhatsApp ni texte commun écrit à la main (pages et scripts)
+  const { verifierSite } = await import((await import("node:url")).pathToFileURL(join(root, "tools/pass_commun_textes.mjs")).href);
+  const pb = verifierSite(root);
+  check("textes communs du parcours d'achat = module commun (data-pc), aucun écrit à la main" + (pb.length ? " : " + pb.slice(0, 3).join(" | ") : ""), !pb.length); }
 const req = createRequire(join(root, "tools", "x.js"));
 const { DOCS, CONTRATS, GUIDES, CATEGORIES, SOURCES } = req(join(root, "assets/documents.js"));
 const M = req(join(root, "assets/modele.js"));
