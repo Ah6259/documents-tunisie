@@ -2,7 +2,7 @@
 //   node tools/generer.mjs
 // À relancer après chaque modification des données, des textes ou des fichiers assets/ (le ?v= change tout seul).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
-import { lire as lirePC, marque as marquePC } from "./pass_commun_textes.mjs";
+import { lire as lirePC, marque as marquePC, lirePaiement, etapePaiement } from "./pass_commun_textes.mjs";
 import { createHash } from "crypto";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
@@ -268,7 +268,14 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
     ${formCode("code-modele")}
     </details>
   </div>`; };
-  const dlPaiement = `<div class="paie"><ol class="paie-etapes"><li><span data-l="fr" data-pc="paieAppli">Ouvrez l&#39;application :</span><span data-l="ar" data-pc="paieAppli">افتح التطبيق:</span> <span class="applis"><a class="appli-btn" href="https://play.google.com/store/apps/details?id=tn.mobipost" target="_blank" rel="noopener noreferrer"><img src="../assets/paiement/d17.png" alt="D17" width="44" height="44"></a><a class="appli-btn" href="https://play.google.com/store/apps/details?id=tn.izi.consumer" target="_blank" rel="noopener noreferrer"><img src="../assets/paiement/izi.png" alt="IZI" width="44" height="44"></a></span><br><span class="petit"><span data-l="fr" data-pc="paieIphone">Sur iPhone :</span><span data-l="ar" data-pc="paieIphone">على آيفون:</span> <a class="appli" href="https://apps.apple.com/tn/app/digipostbank-d17/id1475640303" target="_blank" rel="noopener noreferrer">D17</a> · <a class="appli" href="https://apps.apple.com/tn/app/izi/id1603653941" target="_blank" rel="noopener noreferrer">IZI</a></span></li><li><span data-l="fr" data-pc="paieNumero">Dans D17 : « Transfert d’argent » puis « Transfert rapide ». Dans IZI : « Transfert ». Tapez le numéro</span><span data-l="ar" data-pc="paieNumero">في D17: « تحويل الأموال » ثم « التحويل السريع ». في IZI: « تحويل ». أدخل الرقم</span> <strong><bdi dir="ltr"><span data-l="fr">24 321 390</span><span data-l="ar">24321390</span></bdi></strong>.<br><span data-l="fr" data-pc="paieMontant">Montant :</span><span data-l="ar" data-pc="paieMontant">المبلغ:</span> <strong>${bi("7 DT (Pass Journée, 24 heures)", "7 د (باقة اليوم، 24 ساعة)")}</strong><details class="aide-transfert"><summary title="Voir comment faire" data-ar-title="طريقة القيام بذلك" aria-label="Voir comment faire" data-ar-aria-label="طريقة القيام بذلك">?</summary><div class="aide-images"><figure><img src="../assets/paiement/transfert-d17.svg" alt="Exemple D17 : Transfert rapide, numéro 24 321 390, montant, Envoyer" width="240" height="300" loading="lazy"><figcaption>D17</figcaption></figure><figure><img src="../assets/paiement/transfert-izi.svg" alt="Exemple IZI : Transfert, montant, numéro 24 321 390, Suivant" width="240" height="300" loading="lazy"><figcaption>IZI</figcaption></figure></div></details></li><li><span data-l="fr" data-pc="paieMotif">Motif :</span><span data-l="ar" data-pc="paieMotif">سبب الدفع:</span> <strong class="motif-code">${bi("votre code de commande", "رقم طلبك")}</strong><span class="motif-aide"> ${bi("(il s'affiche dès l'envoi du formulaire)", "(يظهر بمجرد إرسال الاستمارة)")}</span>. <span data-l="fr" data-pc="paieCapture">Puis envoyez la capture du paiement par WhatsApp (bouton vert).</span><span data-l="ar" data-pc="paieCapture">ثم أرسل لقطة الدفع عبر واتساب (الزر الأخضر).</span></li></ol><p class="paie-confiance"><span data-l="fr" data-pc="paieConfiance">Vous payez directement dans l&#39;application officielle de La Poste Tunisienne (D17) ou de Zitouna Paiement (IZI) : nous ne voyons jamais vos codes.</span><span data-l="ar" data-pc="paieConfiance">تدفع مباشرة في التطبيق الرسمي للبريد التونسي (D17) أو لزيتونة للدفع (IZI): لا نطّلع أبدًا على رموزك.</span></p></div>`;
+  // Étape de paiement COMMUNE (30/11/2026, règle § 74) : D17, izi, Flouci, Wafacash, « ? », cases jaunes… écrite par etapePaiement du module
+  // commun (assets/pass-commun.js, bloc PAIEMENT), jamais ici. dlPaiement : avant la commande (motif expliqué, remplacé par le code par
+  // assets/pass-reglages.js) ; dlPaiementCode : page d'une commande (motif = le code, rempli par le module dans data-code).
+  const PAIEMENT = lirePaiement(join(root, "assets", "pass-commun.js"));
+  const MONTANT = bi("7 DT (Pass Journée, 24 heures)", "7 د (باقة اليوم، 24 ساعة)");
+  const dlPaiement = etapePaiement(PARCOURS, PAIEMENT, ["fr", "ar"], "../", MONTANT,
+    `<strong class="motif-code">${bi("votre code de commande", "رقم طلبك")}</strong><span class="motif-aide"> ${bi("(il s'affiche dès l'envoi du formulaire)", "(يظهر بمجرد إرسال الاستمارة)")}</span>`);
+  const dlPaiementCode = etapePaiement(PARCOURS, PAIEMENT, ["fr", "ar"], "../", MONTANT, null);
   const btnWa = id => `<a class="btn-wa" id="${id}" href="https://wa.me/21624321390" data-preuve target="_blank" rel="noopener noreferrer">${WHATSAPP}${PC("boutonPreuve")}</a><p class="petit sans-capture">${PC("sansCapturePass")}</p>`;
 
   const out = {};
@@ -511,8 +518,8 @@ ${pied}`;
   </ul>
 </section>
 <section class="carte" id="gratuit-pass">${h2("pdf", "Gratuit et Pass Journée", "المجاني وباقة اليوم")}
-  <p data-l="fr">Les pages, les formulaires et les étapes sont <b>gratuits</b>. <b>1 document PDF est gratuit chaque jour</b> sur chaque téléphone (retélécharger le même document le même jour reste permis). Pour un autre document le même jour, le <a href="../pass/">Pass Journée</a> (payant, 7 DT) donne tous les documents pendant 24 heures : le formulaire vous donne tout de suite un <b>code de commande</b>, à écrire dans le motif du paiement D17 ou IZI ; ce code s'ouvre dès réception du paiement, et en revenant sur la page du Pass le site l'active tout seul sur votre téléphone (ou tapez-le dans « J'ai un code »). Code oublié dans le motif : envoyez quand même la preuve sur WhatsApp, nous retrouvons votre demande. Le bouton « J'ai payé : envoyer la capture du reçu » prépare le message (prix, code, formule, nom) ; sans capture et sans paiement reçu, le Pass n'est pas ouvert. Pas de renouvellement automatique. Peu avant la fin du Pass, un bandeau vous prévient. <b>E-mail de confirmation</b> : dans la minute qui suit l'envoi du formulaire, vous recevez aussi tout cela par e-mail (code de commande, prix, paiement, bouton WhatsApp et lien de la page du Pass), dans la langue de la page.</p>
-  <p data-l="ar">الصفحات والاستمارات والمراحل <b>مجانية</b>. <b>وثيقة ⁨PDF⁩ واحدة مجانية كل يوم</b> على كل هاتف (إعادة تحميل نفس الوثيقة في نفس اليوم مسموحة). ولوثيقة أخرى في نفس اليوم، <a href="../pass/">باقة اليوم</a> (بمقابل، ⁨7⁩ د) تمنح كل الوثائق طيلة ⁨24⁩ ساعة: تعطيك الاستمارة حالًا <b>رقم طلب</b> تكتبه في سبب الدفع عبر ⁨D17⁩ أو ⁨IZI⁩؛ يُفعَّل هذا الرقم بمجرد وصول الدفع، وعند عودتك إلى صفحة الباقة يفعّله الموقع وحده على هاتفك (أو اكتبه في «لدي رمز»). وإن نسيت الرمز في سبب الدفع: أرسل الوصل على واتساب وسنجد طلبك. يحضّر زر «دفعت: أرسل صورة الوصل» الرسالة (المبلغ، الرمز، الصيغة، الاسم)؛ وبدون صورة الوصل وبدون وصول الدفع لا تُفتح الباقة. دون تجديد آلي. وقبل نهاية الباقة بقليل، يُعلمك شريط بذلك. <b>بريد التأكيد</b>: خلال دقيقة من إرسال الاستمارة يصلك كل هذا أيضًا عبر البريد الإلكتروني (رقم الطلب، الثمن، الدفع، زر واتساب ورابط صفحة الباقة) بلغة الصفحة.</p>
+  <p data-l="fr">Les pages, les formulaires et les étapes sont <b>gratuits</b>. <b>1 document PDF est gratuit chaque jour</b> sur chaque téléphone (retélécharger le même document le même jour reste permis). Pour un autre document le même jour, le <a href="../pass/">Pass Journée</a> (payant, 7 DT) donne tous les documents pendant 24 heures : le formulaire vous donne tout de suite un <b>code de commande</b>, à écrire dans le motif du paiement D17, izi, Flouci ou Wafacash ; ce code s'ouvre dès réception du paiement, et en revenant sur la page du Pass le site l'active tout seul sur votre téléphone (ou tapez-le dans « J'ai un code »). Code oublié dans le motif : envoyez quand même la preuve sur WhatsApp, nous retrouvons votre demande. Le bouton « J'ai payé : envoyer la capture du reçu » prépare le message (prix, code, formule, nom) ; sans capture et sans paiement reçu, le Pass n'est pas ouvert. Pas de renouvellement automatique. Peu avant la fin du Pass, un bandeau vous prévient. <b>E-mail de confirmation</b> : dans la minute qui suit l'envoi du formulaire, vous recevez aussi tout cela par e-mail (code de commande, prix, paiement, bouton WhatsApp et lien de la page du Pass), dans la langue de la page.</p>
+  <p data-l="ar">الصفحات والاستمارات والمراحل <b>مجانية</b>. <b>وثيقة ⁨PDF⁩ واحدة مجانية كل يوم</b> على كل هاتف (إعادة تحميل نفس الوثيقة في نفس اليوم مسموحة). ولوثيقة أخرى في نفس اليوم، <a href="../pass/">باقة اليوم</a> (بمقابل، ⁨7⁩ د) تمنح كل الوثائق طيلة ⁨24⁩ ساعة: تعطيك الاستمارة حالًا <b>رقم طلب</b> تكتبه في سبب الدفع عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩؛ يُفعَّل هذا الرقم بمجرد وصول الدفع، وعند عودتك إلى صفحة الباقة يفعّله الموقع وحده على هاتفك (أو اكتبه في «لدي رمز»). وإن نسيت الرمز في سبب الدفع: أرسل الوصل على واتساب وسنجد طلبك. يحضّر زر «دفعت: أرسل صورة الوصل» الرسالة (المبلغ، الرمز، الصيغة، الاسم)؛ وبدون صورة الوصل وبدون وصول الدفع لا تُفتح الباقة. دون تجديد آلي. وقبل نهاية الباقة بقليل، يُعلمك شريط بذلك. <b>بريد التأكيد</b>: خلال دقيقة من إرسال الاستمارة يصلك كل هذا أيضًا عبر البريد الإلكتروني (رقم الطلب، الثمن، الدفع، زر واتساب ورابط صفحة الباقة) بلغة الصفحة.</p>
 </section>
 <section class="carte">${h2("livre", "Méthode et sources officielles", "المنهجية والمصادر الرسمية")}
   <p data-l="fr">Les textes des modèles sont <b>écrits par nous</b> à partir des textes de loi et des sites officiels ; ils ne sont copiés d'aucun autre site. Chaque page cite ses sources et sa date de vérification (<span data-maj>${MAJ}</span>). <b>Mises à jour automatiques</b> : un robot vérifie chaque mois que ces sources répondent toujours. Ce site est <b>indépendant</b> : il n'a aucun lien avec l'administration.</p>
@@ -557,7 +564,7 @@ ${pied}`;
   <p class="commande-ligne" id="commande-ligne"></p>
   <p class="code-explication">${PHRASE_CODE}</p>
   <p class="commande-etat" id="commande-etat" data-etat-commande role="status" aria-live="polite"></p>
-  ${dlPaiement}
+  ${dlPaiementCode}
   ${btnWa("pass-preuve-attente")}
   ${FILET}
   ${NOUVELLE("nouvelle-commande-attente")}
@@ -599,13 +606,13 @@ ${pied}`;
   <h2>${bi("Comment ça marche ?", "كيف يعمل؟")}</h2>
   <ol class="etapes" data-l="fr">
     <li>Remplissez le formulaire ci-dessous (nom, téléphone WhatsApp et e-mail) : votre <b>code de commande</b> s'affiche tout de suite.</li>
-    <li>Payez 7 DT par D17 ou IZI au 24 321 390, avec ce code pour motif du paiement, et envoyez la preuve par WhatsApp (bouton vert : le message contient déjà le code).</li>
+    <li>Payez 7 DT par D17, izi, Flouci ou Wafacash au 24 321 390, avec ce code pour motif du paiement, et envoyez la preuve par WhatsApp (bouton vert : le message contient déjà le code).</li>
     <li>Votre code de commande s'ouvre dès réception du paiement. Le Pass dure 24 heures à partir de ce moment.</li>
     <li>Revenez sur cette page : le code s'active tout seul sur ce téléphone (ou tapez-le dans « J'ai un code », ou sur la page du document) : tous les documents se téléchargent.</li>
   </ol>
   <ol class="etapes" data-l="ar">
     <li>املأ الاستمارة أسفله (الاسم وهاتف واتساب والبريد الإلكتروني): يظهر <b>رقم طلبك</b> حالًا.</li>
-    <li>ادفع ⁨7⁩ د عبر ⁨D17⁩ أو ⁨IZI⁩ على الرقم ⁨24321390⁩ مع كتابة هذا الرقم في سبب الدفع، وأرسل الوصل عبر واتساب (الزر الأخضر: الرسالة فيها الرمز).</li>
+    <li>ادفع ⁨7⁩ د عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ على الرقم ⁨24321390⁩ مع كتابة هذا الرقم في سبب الدفع، وأرسل الوصل عبر واتساب (الزر الأخضر: الرسالة فيها الرمز).</li>
     <li>يُفعَّل رقم طلبك بمجرد وصول الدفع. تدوم الباقة ⁨24⁩ ساعة ابتداءً من تلك اللحظة.</li>
     <li>عد إلى هذه الصفحة: يُفعَّل الرمز وحده على هذا الهاتف (أو اكتبه في «لدي رمز» أو في صفحة الوثيقة): تُحمَّل كل الوثائق.</li>
   </ol>
@@ -636,7 +643,7 @@ ${pied}`;
       <p class="code-commande" id="code-commande" dir="ltr"></p>
       <p class="code-explication">${PHRASE_CODE}</p>
     </div>
-    ${dlPaiement}
+    ${dlPaiementCode}
     ${btnWa("pass-preuve-apres")}
     ${ENSUITE}
     ${FILET}
@@ -665,7 +672,7 @@ ${art(1, "Le service", "الخدمة", "Le Pass Journée est vendu par l'éditeu
   "تُباع باقة اليوم من قبل ناشر موقع «وثائق تونس». وتمكّن، طيلة 24 ساعة، من تحميل كل نماذج الموقع بصيغة PDF، بالعربية أو بالفرنسية أو باللغتين. دون باقة، تبقى الصفحات والتعمير والمعاينة والمراحل مجانية، مع وثيقة PDF واحدة مجانية كل يوم وعلى كل هاتف.")}
 ${art(2, "Prix", "السعر", "7 DT pour 24 heures, en dinars tunisiens. Le prix affiché au moment de la demande s'applique.", "7 د مقابل 24 ساعة، بالدينار التونسي. يُطبَّق السعر المعروض عند الطلب.")}
 ${art(3, "Durée", "المدة", "Le Pass est valable 24 heures à partir de l'ouverture de votre code, dès réception du paiement. Le code marche quelques minutes après son ouverture (10 minutes au plus).", "الباقة صالحة 24 ساعة ابتداءً من تفعيل رمزك، بمجرد وصول الدفع. يعمل الرمز بعد دقائق من تفعيله (10 دقائق على الأكثر).")}
-${art(4, "Paiement", "الدفع", "Paiement par D17 ou IZI au 24 321 390, avec pour motif le code de commande affiché dès l'envoi du formulaire, puis preuve envoyée par WhatsApp au même numéro. Le code de commande s'ouvre dès réception du paiement. Code oublié dans le motif : envoyez quand même la preuve sur WhatsApp, nous retrouvons la demande.", "الدفع عبر D17 أو IZI على الرقم 24321390 مع كتابة رقم الطلب الذي يظهر بمجرد إرسال الاستمارة في سبب الدفع، ثم إرسال الوصل عبر واتساب على نفس الرقم. يُفعَّل رقم الطلب بمجرد وصول الدفع. وإن نسيت الرمز في سبب الدفع: أرسل الوصل على واتساب وسنجد طلبك.")}
+${art(4, "Paiement", "الدفع", "Paiement par D17, izi, Flouci ou Wafacash au 24 321 390, avec pour motif le code de commande affiché dès l'envoi du formulaire, puis preuve envoyée par WhatsApp au même numéro. Le code de commande s'ouvre dès réception du paiement. Code oublié dans le motif : envoyez quand même la preuve sur WhatsApp, nous retrouvons la demande.", "الدفع عبر D17 أو izi أو Flouci أو Wafacash على الرقم 24321390 مع كتابة رقم الطلب الذي يظهر بمجرد إرسال الاستمارة في سبب الدفع، ثم إرسال الوصل عبر واتساب على نفس الرقم. يُفعَّل رقم الطلب بمجرد وصول الدفع. وإن نسيت الرمز في سبب الدفع: أرسل الوصل على واتساب وسنجد طلبك.")}
 ${art(5, "Pas de renouvellement automatique", "لا تجديد آلي", "Aucun renouvellement automatique : après 24 heures, le Pass s'arrête simplement et le site revient à la version gratuite (1 document PDF par jour). Pour un nouveau Pass, il faut une nouvelle demande.", "لا يوجد أي تجديد آلي: بعد 24 ساعة تتوقف الباقة ببساطة ويعود الموقع إلى النسخة المجانية (وثيقة PDF واحدة كل يوم). لباقة جديدة يجب تقديم طلب جديد.")}
 ${art(6, "Arrêt et remboursement", "الإيقاف والاسترجاع", "Aucune période payée n'est remboursée. Si votre code ne marche pas, écrivez-nous sur WhatsApp : nous vérifions et corrigeons.", "لا تُسترجع أي مدة مدفوعة. إذا لم يعمل رمزك، راسلنا عبر واتساب: نتثبت ونصلح.")}
 ${art(7, "Code d'accès", "رمز الدخول", "Le code d'accès (votre code de commande) est personnel : ne le publiez pas. Il est vérifié dans le téléphone et gardé sur l'appareil où il a été tapé ou ouvert. Un code publié ou revendu peut être désactivé.", "رمز الدخول شخصي: لا تنشره. يتم التثبت منه داخل الهاتف ويبقى محفوظًا على الجهاز الذي كُتب فيه. ويمكن تعطيل رمز منشور أو مُعاد بيعه.")}

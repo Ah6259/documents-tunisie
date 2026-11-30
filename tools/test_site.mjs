@@ -373,11 +373,14 @@ async function passCommande(w, code, L, nom) {
   check(`${L} « Vous le recevez aussi par e-mail » : AFFICHÉE (e-mail automatique en service, EMAIL_AUTO = true)`,
     emails.length >= 2 && emails.every(x => !x.hidden) && nbPhrase === emails.length && emails.every(x => sansIsol(x.textContent).includes(sansIsol(PHRASES_CODE[L][1])))
     && /emailAuto: true,/.test(lire("assets/pass-reglages.js")));
-  const paie = ap.querySelector(".paie"), motif = ap.querySelector(".motif-code");
-  check(`${L} « Dernière étape » : paiement en 3 étapes (D17 / IZI, écrans d'exemple, ${L === "ar" ? "24321390 sans espaces" : "24 321 390"}) et MOTIF = le code`,
-    paie && paie.querySelectorAll("ol.paie-etapes > li").length === 3 && paie.querySelector('img[alt="D17"]') && paie.querySelector('img[alt="IZI"]') && paie.querySelector(".aide-transfert img")
+  const paie = ap.querySelector(".paie"), motif = ap.querySelector(".paie-code");
+  check(`${L} « Dernière étape » : étape de paiement commune en 3 étapes (D17, izi, Flouci, Wafacash, « ? », ${L === "ar" ? "24321390 sans espaces" : "24 321 390"}) et MOTIF = le code`,
+    paie && paie.querySelectorAll("ol.paie-etapes > li").length === 3 && ["D17", "izi", "Flouci", "Wafacash"].every(a => paie.querySelector(`a.btn-appli img[alt="${a}"]`)) && paie.querySelectorAll("details.aide-une").length === 2
     && (L === "ar" ? /24321390/.test(paie.textContent) && !/24 321 390/.test(paie.textContent.replace(/alt="[^"]*"/g, "")) : /24 321 390/.test(paie.textContent))
     && motif && motif.textContent === code && [...ap.querySelectorAll(".motif-aide")].every(x => x.hidden));
+  // 30/11/2026 (étape de paiement commune) : le motif de l'étape de l'offre (« Paiement », avant commande) reprend aussi le code (pass-reglages.js)
+  check(`${L} « Paiement » de l'offre : motif = le code de la commande, explication « il s'affiche… » cachée`,
+    [...doc.querySelectorAll("#paiement .motif-code")].length === 1 && doc.querySelector("#paiement .motif-code").textContent === code && [...doc.querySelectorAll("#paiement .motif-aide")].every(x => x.hidden));
   const wa = decodeURIComponent(ap.querySelector("a.btn-wa").href);
   const btnApres = ap.querySelector("a.btn-wa");
   check(`${L} « Dernière étape » : bouton « J'ai payé : envoyer la capture du reçu » pré-rempli « J'ai payé 7 DT… » AVEC le code, la formule ET le nom (29/11/2026) + « Sans capture… »`,
@@ -517,10 +520,12 @@ async function passCommande(w, code, L, nom) {
   w = await pagePass("pass/index.html", { horloge: H, envois, emails }); doc = w.document;
   const t = doc.body.textContent;
   check("pass/ : prix 7 DT, tous les documents pendant 24 heures, valable 24 heures à partir de l'ouverture du code", /7 DT/.test(doc.querySelector(".prix-pass").textContent) && /tous les documents pendant 24 heures/.test(t) && /Valable 24 heures à partir de l'ouverture de votre code/.test(t));
-  check("pass/ : bouton « Paiement » (details) avec D17 et IZI (liens vers les applications officielles, Google Play + iPhone) au 24 321 390, mode d'emploi, plus de Wafacash, motif = le code de commande", doc.querySelector("details#paiement > summary")?.textContent.includes("Paiement")
-    && ["D17", "IZI", "Transfert rapide"].every(x => doc.querySelector("#paiement .paie").textContent.includes(x)) && !/Wafacash/i.test(lire("pass/index.html") + lire("pass/conditions/index.html"))
-    && ["https://play.google.com/store/apps/details?id=tn.mobipost", "https://play.google.com/store/apps/details?id=tn.izi.consumer", "https://apps.apple.com/tn/app/digipostbank-d17/id1475640303", "https://apps.apple.com/tn/app/izi/id1603653941"].every(u => doc.querySelector(`#paiement .paie a[href="${u}"]`)) && /24 321 390/.test(doc.querySelector("#paiement .paie").textContent) && /Motif :\s*votre code de commande/.test(doc.querySelector("#paiement .paie").textContent));
-  check("paiement : logos D17 / IZI dans les boutons, étape 2 pour les deux applications, bouton « ? » avec les deux écrans d'exemple", ["d17.png", "izi.png", "transfert-d17.svg", "transfert-izi.svg"].every(f => existsSync(join(root, "assets/paiement", f))) && /class="appli-btn"[^>]*><img src="\.\.\/assets\/paiement\/d17\.png"/.test(lire("pass/index.html")) && /class="aide-transfert"/.test(lire("pass/index.html")) && /Transfert d’argent/.test(lire("fr/pass/index.html")));
+  check("pass/ : bouton « Paiement » (details) avec l'étape de paiement commune (30/11/2026, § 74 : D17, izi, Flouci, Wafacash, Google Play + App Store) au 24 321 390, motif = le code de commande", doc.querySelector("details#paiement > summary")?.textContent.includes("Paiement")
+    && ["Faites un transfert", "Wafacash", "Flouci"].every(x => doc.querySelector("#paiement .paie").textContent.includes(x))
+    && ["tn.mobipost", "tn.izi.consumer", "com.kaoun.flouci", "com.b3g.wafacash.jibi"].every(u => doc.querySelector(`#paiement .paie a[href*="${u}"]`))
+    && ["id1475640303", "id1603653941", "id1486786024", "id1200782472"].every(u => doc.querySelector(`#paiement .paie a[data-ios*="${u}"]`))
+    && /24 321 390/.test(doc.querySelector("#paiement .paie").textContent) && /Motif :\s*votre code de commande/.test(doc.querySelector("#paiement .paie").textContent));
+  check("paiement : 4 logos dans des boutons « Ouvrir › », « ? » sur D17 et izi (écrans d'exemple du module), plus d'ancien modèle", ["d17.webp", "izi.webp", "flouci.webp", "wafacash.webp", "transfert2-d17.svg", "transfert2-izi.svg"].every(f => existsSync(join(root, "assets/paiement", f))) && /class="btn-appli"[^>]*><img src="\.\.\/assets\/paiement\/d17\.webp"/.test(lire("pass/index.html")) && /data-aide="izi"/.test(lire("pass/index.html")) && !/aide-transfert|Transfert d’argent|appli-btn/.test(lire("pass/index.html") + lire("fr/pass/index.html")));
   check("paiement simple et rassurant (règle commune du 08/10/2026) : 3 étapes numérotées, phrase de confiance, description de l'offre cachée quand « Paiement » est ouvert", /<ol class="paie-etapes">/.test(lire("pass/index.html")) && /class="paie-confiance"/.test(lire("pass/index.html")) && /class="avantages[^"]*masque-si-paiement/.test(lire("pass/index.html")) && lire("assets/style.css").includes(":has(> details.paiement[open]) > .masque-si-paiement{display:none}"));
   const wa = doc.getElementById("pass-preuve");
   check("pass/ : bouton vert WhatsApp vers wa.me/21624321390 avec texte prérempli, « votre code de commande s'ouvre dès réception du paiement »", wa && wa.href.startsWith("https://wa.me/21624321390?text=") && /Pass%20Journ/.test(wa.href) && /noopener/.test(wa.rel) && /votre code de commande s'ouvre dès réception du paiement/i.test(t) && !/recevrez votre code par WhatsApp/i.test(t));
@@ -608,7 +613,7 @@ async function passCommande(w, code, L, nom) {
     const ba = dx.getElementById("commande-attente");
     check("retour sur pass/ : bandeau « Votre commande en attente : code … — Pass Journée 7 DT » + 3 étapes du paiement (motif = code) + WhatsApp avec le code, formulaire remplacé",
       !ba.hidden && sansIsol(dx.getElementById("commande-ligne").textContent).includes(`Votre commande en attente : code ${codeEnvoye} — Pass Journée 7 DT`)
-      && ba.querySelectorAll(".paie ol.paie-etapes > li").length === 3 && ba.querySelector(".motif-code").textContent === codeEnvoye
+      && ba.querySelectorAll(".paie ol.paie-etapes > li").length === 3 && ba.querySelector(".paie-code").textContent === codeEnvoye
       && decodeURIComponent(ba.querySelector("a.btn-wa").href).endsWith(`J'ai payé 7 DT, je joins la capture du paiement pour Documents Tunisie — code ${codeEnvoye} — Pass Journée (24 heures).`) && !/Factice/.test(decodeURIComponent(ba.querySelector("a.btn-wa").href)) && dx.getElementById("pass-form").hidden && !dx.getElementById("commande-deja").hidden
       && ba.compareDocumentPosition(dx.getElementById("code-acces")) === 4);
     check("retour sur pass/ (paiement pas encore reçu) : « En attente de votre paiement », commande gardée, Pass fermé",

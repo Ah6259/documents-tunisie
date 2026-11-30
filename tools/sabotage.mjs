@@ -93,7 +93,7 @@ const SABOTAGES = [
   ["Pass : code activé mais commande jamais effacée", d => changer(d, "assets/pass-commun.js", "if (e === \"ok\" || e === \"expire\") { oublier(); fermerAttente();", "if (e === \"ok\" || e === \"expire\") { fermerAttente();")],
   ["Pass : commande gardée plus de 60 jours", d => changer(d, "assets/pass-commun.js", "CLE = \"pass-commande\", JOURS = 60", "CLE = \"pass-commande\", JOURS = 9999")],
   ["Pass : « Nouvelle commande » n'efface rien", d => changer(d, "assets/pass-commun.js", "oublier(); enCours = null;\n        fermerAttente();", "enCours = null;\n        fermerAttente();")],
-  ["Pass : « Comment fonctionne le site ? » sans le code de commande", d => changer(d, "tools/generer.mjs", "le formulaire vous donne tout de suite un <b>code de commande</b>, à écrire dans le motif du paiement D17 ou IZI", "paiement D17 ou IZI")],
+  ["Pass : « Comment fonctionne le site ? » sans le code de commande", d => changer(d, "tools/generer.mjs", "le formulaire vous donne tout de suite un <b>code de commande</b>, à écrire dans le motif du paiement D17, izi, Flouci ou Wafacash", "paiement D17 ou IZI")],
   // module commun du Pass (PASS.1, 25/11/2026) : réglage du site et copie du module
   ["Pass : réglage du site pas chargé par la page du Pass", d => changer(d, "tools/generer.mjs", 'scripts: ["page.js", "pass.js", "pass-commun.js", "pass-reglages.js"]', 'scripts: ["page.js", "pass.js", "pass-commun.js"]')],
   ["Pass : formule arabe fausse dans le message WhatsApp", d => changer(d, "assets/pass-reglages.js", 'ar: "باقة اليوم (24 ساعة)" }', 'ar: "باقة" }')],
