@@ -351,3 +351,9 @@ Les pages brutes arrivent dans `alerte-concours-tunisie/donnees/aneti/` : ce sit
   `assets/paiement/` (logos WebP, PNG de l'e-mail `email-*.png`, écrans) — tous recopiés par `synchroniser.py` : NE JAMAIS LES MODIFIER ICI.
 - Garde-fou : le test du site (`verifierSite`) refuse une étape écrite à la main ou différente du module, un style ou un logo différent du module.
   Améliorer l'étape = le module (projets-ahmed), puis `synchroniser.py`, reconstruire, tests, envoyer (robot `pass-commun.yml`).
+
+## 05/12/2026 — DESIGN.1 (§ 77, même amélioration que voiture.clicvia.com)
+- Contrôle commun `audit_accueils.mjs` : avant, liens du pied à 23,6 px (D6 ; « كل الوثائق », « بيع سيارة »… = liens du pied, pas les catégories) et petite ligne
+  sous le nom du site coupée sur téléphone (« 1 PDF gratuit par jour · français et »…) ; après : 0 défaut (arabe et fr/, 390 et 1280 px).
+  Bloc « DESIGN.1 » avant le bloc PAIEMENT-COMMUN d'assets/style.css : `footer nav a{min-height:44px}`, `.deborde-fin` prêt (pas de menu qui défile ici),
+  `.logo-nom small` sur 2 lignes au-dessus de 380 px (caché en dessous, comme avant). Test « DESIGN.1 » de tools/test_site.mjs (vérifié par sabotage) ; ?v= refait par generer.mjs.

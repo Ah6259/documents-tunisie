@@ -1097,5 +1097,13 @@ check("langue par défaut = ARABE (décision d'Ahmed), seule une langue fr/ar en
   check(`module commun du Pass : branché sur le formulaire (version ${wm.PassCommun && wm.PassCommun.version}), réglage du site « documents »`,
     !!wm.PassCommun && wm.PassCommun.reglage && wm.PassCommun.reglage.site === "documents" && wm.document.getElementById("pass-form").getAttribute("data-branche") === "1"); }
 
+// DESIGN.1 (§ 77, 05/12/2026, même règle que voiture.clicvia.com) : liens du pied à 44 px, rangée qui défile estompée au bout
+{
+  const st = lire("assets/style.css"), pj = lire("assets/page.js");
+  check("DESIGN.1 : liens du pied de page à 44 px à toucher", /footer nav a\{min-height:44px/.test(st));
+  check("DESIGN.1 : rangée qui défile estompée au bout (aussi de droite à gauche)", /\.deborde-fin\{[^}]*mask-image/.test(st) && /\[dir="rtl"\] \.deborde-fin/.test(st));
+  check("DESIGN.1 : la ligne sous le nom du site passe sur 2 lignes (jamais coupée)", /\.logo-nom small\{white-space:normal;[^}]*-webkit-line-clamp:2/.test(st));
+}
+
 console.log(erreurs ? `\n${erreurs} PROBLÈME(S)` : "\nTOUT PASSE");
 process.exit(erreurs ? 1 : 0);
