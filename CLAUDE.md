@@ -362,3 +362,5 @@ Les pages brutes arrivent dans `alerte-concours-tunisie/donnees/aneti/` : ce sit
 - Vendeur nommé dans l'étape de paiement (module commun 2026-12-06b, texte `paieVendeur` : « Vendu par Clicvia (clicvia.com), éditeur de sites web en Tunisie »).
 - pass/ (generer.mjs) : formulaire « Demander mon Pass Journée » juste sous l'offre ; « Comment ça marche ? » après (dit « ci-dessus ») ; « J'ai un code » reste en haut.
   À 390 px : formulaire à 1 389 px au lieu de 1 854 (arabe, racine), 1 471 au lieu de 2 018 (fr/). Tests « juste sous l'offre » et « vendeur nommé ».
+- « Comment ça marche ? » COMPACT (règle commune § 66.6, Ahmed 06/12/2026) : `section.comment-pass` > `details.comment-pli` replié, titre + pastille « N étapes » ;
+  style en fin d'assets/style.css (avant PAIEMENT-COMMUN) ; test « compact (§ 66) » (vérifié par sabotage).

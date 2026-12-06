@@ -636,8 +636,8 @@ ${pied}`;
     ${NOUVELLE("nouvelle-commande")}
   </div>
 </section>
-<section class="carte">
-  <h2>${bi("Comment ça marche ?", "كيف يعمل؟")}</h2>
+<section class="carte comment-pass" id="comment-pass">
+  <details class="comment-pli"><summary><h2>${bi("Comment ça marche ?", "كيف يعمل؟")}</h2><span class="comment-n">${bi("4 étapes", "⁦4⁩ خطوات")}</span></summary>
   <ol class="etapes" data-l="fr">
     <li>Remplissez le formulaire ci-dessus (nom, téléphone WhatsApp et e-mail) : votre <b>code de commande</b> s'affiche tout de suite.</li>
     <li>Payez 7 DT par D17, izi, Flouci ou Wafacash au 24 321 390, avec ce code pour motif du paiement, et envoyez la preuve par WhatsApp (bouton vert : le message contient déjà le code).</li>
@@ -650,6 +650,7 @@ ${pied}`;
     <li>يُفعَّل رقم طلبك بمجرد وصول الدفع. تدوم الباقة ⁨24⁩ ساعة ابتداءً من تلك اللحظة.</li>
     <li>عد إلى هذه الصفحة: يُفعَّل الرمز وحده على هذا الهاتف (أو اكتبه في «لدي رمز» أو في صفحة الوثيقة): تُحمَّل كل الوثائق.</li>
   </ol>
+  </details>
 </section>
 <p class="avert">${bi("Sans Pass, le site reste utilisable : toutes les pages, le remplissage, l'aperçu et les étapes sont gratuits, avec 1 document PDF gratuit par jour. Les modèles sont indicatifs et ne remplacent pas un avocat.", "دون باقة، يبقى الموقع قابلا للاستعمال: كل الصفحات والتعمير والمعاينة والمراحل مجانية، مع وثيقة PDF واحدة مجانية كل يوم. النماذج استرشادية ولا تعوض المحامي.")}</p>
 </main>
