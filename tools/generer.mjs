@@ -602,21 +602,6 @@ ${pied}`;
   <a class="btn-pro" href="#inscription">${bi("Je demande mon Pass Journée", "أطلب باقة اليوم")}</a>
   <p class="petit">${bi("Prix en dinars tunisiens. Voir les", "الأسعار بالدينار التونسي. انظر")} <a href="conditions/">${bi("conditions du Pass Journée", "شروط باقة اليوم")}</a>.</p>
 </section>
-<section class="carte">
-  <h2>${bi("Comment ça marche ?", "كيف يعمل؟")}</h2>
-  <ol class="etapes" data-l="fr">
-    <li>Remplissez le formulaire ci-dessous (nom, téléphone WhatsApp et e-mail) : votre <b>code de commande</b> s'affiche tout de suite.</li>
-    <li>Payez 7 DT par D17, izi, Flouci ou Wafacash au 24 321 390, avec ce code pour motif du paiement, et envoyez la preuve par WhatsApp (bouton vert : le message contient déjà le code).</li>
-    <li>Votre code de commande s'ouvre dès réception du paiement. Le Pass dure 24 heures à partir de ce moment.</li>
-    <li>Revenez sur cette page : le code s'active tout seul sur ce téléphone (ou tapez-le dans « J'ai un code », ou sur la page du document) : tous les documents se téléchargent.</li>
-  </ol>
-  <ol class="etapes" data-l="ar">
-    <li>املأ الاستمارة أسفله (الاسم وهاتف واتساب والبريد الإلكتروني): يظهر <b>رقم طلبك</b> حالًا.</li>
-    <li>ادفع ⁨7⁩ د عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ على الرقم ⁨24321390⁩ مع كتابة هذا الرقم في سبب الدفع، وأرسل الوصل عبر واتساب (الزر الأخضر: الرسالة فيها الرمز).</li>
-    <li>يُفعَّل رقم طلبك بمجرد وصول الدفع. تدوم الباقة ⁨24⁩ ساعة ابتداءً من تلك اللحظة.</li>
-    <li>عد إلى هذه الصفحة: يُفعَّل الرمز وحده على هذا الهاتف (أو اكتبه في «لدي رمز» أو في صفحة الوثيقة): تُحمَّل كل الوثائق.</li>
-  </ol>
-</section>
 <section class="carte abo" id="inscription" aria-labelledby="pass-titre">
   <h2 id="pass-titre">${bi("Demander mon Pass Journée", "طلب باقة اليوم")}</h2>
   <form id="pass-form" action="https://formspree.io/f/mwlpakqj" method="POST" novalidate>
@@ -650,6 +635,21 @@ ${pied}`;
     <p class="petit">${bi("Pas de renouvellement automatique. Le Pass est valable 24 heures à partir de l'ouverture de votre code.", "لا تجديد آلي. الباقة صالحة ⁨24⁩ ساعة ابتداءً من تفعيل رمزك.")}</p>
     ${NOUVELLE("nouvelle-commande")}
   </div>
+</section>
+<section class="carte">
+  <h2>${bi("Comment ça marche ?", "كيف يعمل؟")}</h2>
+  <ol class="etapes" data-l="fr">
+    <li>Remplissez le formulaire ci-dessus (nom, téléphone WhatsApp et e-mail) : votre <b>code de commande</b> s'affiche tout de suite.</li>
+    <li>Payez 7 DT par D17, izi, Flouci ou Wafacash au 24 321 390, avec ce code pour motif du paiement, et envoyez la preuve par WhatsApp (bouton vert : le message contient déjà le code).</li>
+    <li>Votre code de commande s'ouvre dès réception du paiement. Le Pass dure 24 heures à partir de ce moment.</li>
+    <li>Revenez sur cette page : le code s'active tout seul sur ce téléphone (ou tapez-le dans « J'ai un code », ou sur la page du document) : tous les documents se téléchargent.</li>
+  </ol>
+  <ol class="etapes" data-l="ar">
+    <li>املأ الاستمارة أعلاه (الاسم وهاتف واتساب والبريد الإلكتروني): يظهر <b>رقم طلبك</b> حالًا.</li>
+    <li>ادفع ⁨7⁩ د عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ على الرقم ⁨24321390⁩ مع كتابة هذا الرقم في سبب الدفع، وأرسل الوصل عبر واتساب (الزر الأخضر: الرسالة فيها الرمز).</li>
+    <li>يُفعَّل رقم طلبك بمجرد وصول الدفع. تدوم الباقة ⁨24⁩ ساعة ابتداءً من تلك اللحظة.</li>
+    <li>عد إلى هذه الصفحة: يُفعَّل الرمز وحده على هذا الهاتف (أو اكتبه في «لدي رمز» أو في صفحة الوثيقة): تُحمَّل كل الوثائق.</li>
+  </ol>
 </section>
 <p class="avert">${bi("Sans Pass, le site reste utilisable : toutes les pages, le remplissage, l'aperçu et les étapes sont gratuits, avec 1 document PDF gratuit par jour. Les modèles sont indicatifs et ne remplacent pas un avocat.", "دون باقة، يبقى الموقع قابلا للاستعمال: كل الصفحات والتعمير والمعاينة والمراحل مجانية، مع وثيقة PDF واحدة مجانية كل يوم. النماذج استرشادية ولا تعوض المحامي.")}</p>
 </main>

@@ -357,3 +357,8 @@ Les pages brutes arrivent dans `alerte-concours-tunisie/donnees/aneti/` : ce sit
   sous le nom du site coupée sur téléphone (« 1 PDF gratuit par jour · français et »…) ; après : 0 défaut (arabe et fr/, 390 et 1280 px).
   Bloc « DESIGN.1 » avant le bloc PAIEMENT-COMMUN d'assets/style.css : `footer nav a{min-height:44px}`, `.deborde-fin` prêt (pas de menu qui défile ici),
   `.logo-nom small` sur 2 lignes au-dessus de 380 px (caché en dessous, comme avant). Test « DESIGN.1 » de tools/test_site.mjs (vérifié par sabotage) ; ?v= refait par generer.mjs.
+
+## 06/12/2026 — « Plus de confiance » sur le Pass Journée (étude « Pass sans achat » d'Ahmed ; branche `retouches`, pas encore en ligne)
+- Vendeur nommé dans l'étape de paiement (module commun 2026-12-06a, texte `paieVendeur` : « Vendu par Clicvia (clicvia.com), éditeur de sites gratuits en Tunisie »).
+- pass/ (generer.mjs) : formulaire « Demander mon Pass Journée » juste sous l'offre ; « Comment ça marche ? » après (dit « ci-dessus ») ; « J'ai un code » reste en haut.
+  À 390 px : formulaire à 1 389 px au lieu de 1 854 (arabe, racine), 1 471 au lieu de 2 018 (fr/). Tests « juste sous l'offre » et « vendeur nommé ».
