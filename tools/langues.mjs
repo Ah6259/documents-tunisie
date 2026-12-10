@@ -113,7 +113,36 @@ function jsonLd(page, L, chemin, titreAr) {
   });
 }
 
-const teteLangues = chemin => `<link rel="alternate" hreflang="ar" href="${URL_SITE}${chemin}">\n<link rel="alternate" hreflang="fr" href="${URL_SITE}fr/${chemin}">\n<link rel="alternate" hreflang="x-default" href="${URL_SITE}${chemin}">`;
+// BING.FR (10/12/2026) : Bing lit d'abord <meta http-equiv="content-language"> et <html lang> (hreflang n'est pour lui qu'un indice faible)
+const teteLangues = (chemin, L) => `<meta http-equiv="content-language" content="${L}">\n<link rel="alternate" hreflang="ar" href="${URL_SITE}${chemin}">\n<link rel="alternate" hreflang="fr" href="${URL_SITE}fr/${chemin}">\n<link rel="alternate" hreflang="x-default" href="${URL_SITE}${chemin}">`;
+
+/** BING.FR (10/12/2026) : lien VISIBLE et lisible sans script vers la même page dans l'autre langue (avant, seul le bouton de langue,
+ *  fabriqué par page.js, y menait : pour Bing les pages fr/ n'avaient aucun lien et la page arabe sortait pour les recherches françaises).
+ *  Texte écrit dans la langue de la page (§ 73). */
+function lienAutreLangue(page, fichier, L, vers) {
+  if (!page.includes('<footer id="pied">')) throw new Error(`${fichier} : <footer id="pied"> attendu (lien vers l'autre langue)`);
+  const [hl, txt] = L === "ar" ? ["fr", "هذه الصفحة بالفرنسية"] : ["ar", "Cette page en arabe"];
+  return page.replace('<footer id="pied">', `<p class="autre-langue wrap"><a href="${vers || "./"}" hreflang="${hl}" rel="alternate">${txt}</a></p>\n<footer id="pied">`);
+}
+
+/** Titre français ≤ 60 caractères : d'abord les morceaux superflus, puis une coupe propre (jamais « … » au milieu si évitable). */
+export function titreFr(t, maxi = 60) {
+  t = String(t).replace(/\s+/g, " ").trim();
+  const etapes = [
+    s => s.replace(/\s*\((?:PDF, )?français et arabe\)/, ""),
+    s => s.replace(/\s+[–—]\s+guide gratuit, français et arabe$/, " : guide gratuit"),
+    s => s.replace(/ : guide gratuit$/, ""),
+    s => s.replace(/ \(légalisation, enregistrement\)$/, ""),
+    s => s.replace(/^Modèle gratuit (d(?:e |'|u |es ))/, "Modèle $1"),
+    s => s.replace(/\s+\(([^()]*)\)(?= en Tunisie$)/, ""),
+    s => s.replace(/ \(Tunisie\)$/, ""),
+    s => s.replace(/ en Tunisie$/, ""),
+    s => s.replace(/ pendant (\d+) heures\b/, " ($1 h)"),
+    s => s.replace(/^Modèle de (\p{L})/u, (_, c) => c.toUpperCase()),
+  ];
+  for (const e of etapes) { if (t.length <= maxi) break; t = e(t); }
+  return titreSeo(t, maxi);
+}
 
 /** § 73 (28/11/2026) : un texte CACHÉ (alt, aria-label, title, placeholder) s'écrit en français dans le générateur, suivi de sa
  *  traduction `data-ar-<attribut>="…"`. Page arabe : la valeur arabe remplace la française ; les deux pages : data-ar-… retiré. */
@@ -147,14 +176,16 @@ export function versions(page, fichier, miroir) {
   /* ---- arabe (adresse principale) ---- */
   let ar = attributsLangue(retirerLangue(page, "fr"), "ar");
   ar = ar.replace(m[0], `<html translate="no" lang="ar" dir="rtl" data-racine="${racine}" data-langue-fixe="ar" data-autre-langue="${vers_fr}">`);
-  ar = ar.replace('<link rel="canonical"', teteLangues(chemin) + '\n<link rel="canonical"');
+  ar = ar.replace('<link rel="canonical"', teteLangues(chemin, "ar") + '\n<link rel="canonical"');
+  ar = lienAutreLangue(ar, fichier, "ar", vers_fr);
   ar = ar.replace('<meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="ar_AR">',
     '<meta property="og:locale" content="ar_AR"><meta property="og:locale:alternate" content="fr_FR">');
   const t = titreSeo(titreAr, 70, titreAr === NOM_AR ? "" : " | " + NOM_AR);
+  const descAr155 = descSeo(descAr, 155);
   ar = ar.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(t)}</title>`);
   ar = ar.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(t)}">`);
-  ar = ar.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(descAr)}">`);
-  ar = ar.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(descAr)}">`);
+  ar = ar.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(descAr155)}">`);
+  ar = ar.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(descAr155)}">`);
   ar = ar.replace('<meta property="og:site_name" content="Documents Tunisie">', `<meta property="og:site_name" content="${NOM_AR}">`);
   ar = ar.replace('<meta name="apple-mobile-web-app-title" content="Documents TN">', `<meta name="apple-mobile-web-app-title" content="${NOM_AR}">`);
   ar = jsonLd(ar, "ar", chemin, titreAr);
@@ -166,12 +197,14 @@ export function versions(page, fichier, miroir) {
     : unNiveau(val, chemin, miroir)}"`);
   fr = fr.replace(m[0], `<html translate="no" lang="fr" dir="ltr" data-racine="../${racine}" data-site="${racine}" data-langue-fixe="fr" data-autre-langue="${vers_ar}">`);
   const urlFr = URL_SITE + "fr/" + chemin;
-  fr = fr.replace(/<link rel="canonical" href="[^"]*">/, teteLangues(chemin) + `\n<link rel="canonical" href="${urlFr}">`);
+  fr = fr.replace(/<link rel="canonical" href="[^"]*">/, teteLangues(chemin, "fr") + `\n<link rel="canonical" href="${urlFr}">`);
+  fr = lienAutreLangue(fr, fichier, "fr", vers_ar);
   fr = fr.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${urlFr}">`);
   // titre et description : jamais de morceau arabe sur la page française (« … – نماذج وثائق تونسية »)
-  fr = fr.replace(/<title>([\s\S]*?)<\/title>/, (_, t) => `<title>${t.replace(/\s+[–—|]\s+[^–—|]*[؀-ۿ][^–—|]*$/, "")}</title>`);
-  fr = fr.replace(/(<meta property="og:title" content=")([^"]*)(")/, (_, a, t, b) => a + t.replace(/\s+[–—|]\s+[^–—|]*[؀-ۿ][^–—|]*$/, "") + b);
-  fr = fr.replace(/(<meta (?:name="description"|property="og:description") content=")([^"]*)(")/g, (_, a, d, b) => a + d.replace(/…+/g, "…") + b);
+  // BING.FR (10/12/2026) : titre ≤ 60 et description ≤ 155 (au-delà, Bing coupe ou réécrit, et montrait la page arabe pour une recherche française)
+  fr = fr.replace(/<title>([\s\S]*?)<\/title>/, (_, t) => `<title>${esc(titreFr(desc_(t.replace(/\s+[–—|]\s+[^–—|]*[؀-ۿ][^–—|]*$/, ""))))}</title>`);
+  fr = fr.replace(/(<meta property="og:title" content=")([^"]*)(")/, (_, a, t, b) => a + esc(titreFr(desc_(t.replace(/\s+[–—|]\s+[^–—|]*[؀-ۿ][^–—|]*$/, "")))) + b);
+  fr = fr.replace(/(<meta (?:name="description"|property="og:description") content=")([^"]*)(")/g, (_, a, d, b) => a + esc(descSeo(desc_(d.replace(/…+/g, "…")), 155)) + b);
   fr = jsonLd(fr, "fr", chemin);
   return { ar, fr };
 }

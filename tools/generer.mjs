@@ -7,7 +7,7 @@ import { createHash } from "crypto";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 import { createRequire } from "module";
-import { versions, renvoi } from "./langues.mjs";
+import { versions, renvoi, titreFr } from "./langues.mjs";
 import { lireMemoire, dateConnue, majMemoire } from "./lastmod.mjs";
 
 export function pages(root) {
@@ -140,7 +140,9 @@ export function pages(root) {
     return i >= 60 ? c.slice(0, i + 1) : c.slice(0, maxi - 1).replace(/\s+\S*$/, "").replace(/[\s,;:—(،-]+$/, "") + "…";
   }
   function tete({ titre, desc, chemin, racine, scripts, jsonld }) {
-    titre = titreSeo(titre); desc = descSeo(desc);
+    // BING.FR (10/12/2026) : le titre de la page bilingue devient celui de la page française (la page arabe prend son H1) :
+    // suffixe arabe retiré, ≤ 60 caractères sans coupe au milieu (titreFr de langues.mjs) ; description ≤ 155
+    titre = titreFr(titre.replace(/\s+[–—|]\s+[^–—|]*[؀-ۿ][^–—|]*$/, "")); desc = descSeo(desc, 155);
     return `<!doctype html>
 <html translate="no" lang="fr" dir="ltr" data-racine="${racine}">
 <head>
@@ -705,9 +707,12 @@ ${pied}`;
   // jamais la même date pour tout ; contenu pas encore en mémoire = date du jour (la mémoire est mise à jour quand les pages sont écrites)
   const memoire = lireMemoire(root), auj = new Date().toISOString().slice(0, 10);
   const contenuDe = f => out[f] ?? (existsSync(join(root, f)) ? readFileSync(join(root, f), "utf8") : null);
+  // BING.FR (10/12/2026) : chaque adresse du plan cite ses deux langues (xhtml:link ar / fr / x-default = arabe), comme le <head>
+  const alternes = u => { if (u === "video/") return ""; const c = u.replace(/^fr\//, "");
+    return `\n    <xhtml:link rel="alternate" hreflang="ar" href="${URL}${c}"/><xhtml:link rel="alternate" hreflang="fr" href="${URL}fr/${c}"/><xhtml:link rel="alternate" hreflang="x-default" href="${URL}${c}"/>\n  `; };
   out["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${URL}${u}</loc><lastmod>${dateConnue(memoire, u + "index.html", contenuDe(u + "index.html")) || auj}</lastmod></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.map(u => `  <url><loc>${URL}${u}</loc><lastmod>${dateConnue(memoire, u + "index.html", contenuDe(u + "index.html")) || auj}</lastmod>${alternes(u)}</url>`).join("\n")}
 </urlset>
 `;
   return out;

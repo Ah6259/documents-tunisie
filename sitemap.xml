@@ -1,76 +1,220 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://documents.clicvia.com/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/procuration-conduite-vehicule/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/procuration-conduite-vehicule/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/attestation-de-travail/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/attestation-de-travail/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/demande-de-conge/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/demande-de-conge/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/lettre-de-demission/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/lettre-de-demission/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/demande-d-emploi/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/demande-d-emploi/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/demande-de-stage/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/demande-de-stage/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/lettre-de-motivation/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/lettre-de-motivation/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/autorisation-de-voyage-mineur/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/autorisation-de-voyage-mineur/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/declaration-sur-l-honneur/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/declaration-sur-l-honneur/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/demande-de-transfert-eleve/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/demande-de-transfert-eleve/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/reclamation-administration/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/reclamation-administration/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/resiliation-de-bail/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/resiliation-de-bail/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/reconnaissance-de-dette/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/reconnaissance-de-dette/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/procuration/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/procuration/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/attestation-d-hebergement/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/attestation-d-hebergement/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/recu-de-loyer/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/recu-de-loyer/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/resiliation-internet-telephone/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/resiliation-internet-telephone/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/demande-pret-d-honneur/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/demande-pret-d-honneur/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/demande-acces-information/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/demande-acces-information/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/recours-acces-information/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/recours-acces-information/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/requete-inai-acces-information/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/requete-inai-acces-information/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/requisition-immatriculation-fonciere/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/requisition-immatriculation-fonciere/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/demande-mise-a-jour-titre-foncier/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/demande-mise-a-jour-titre-foncier/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/vente-voiture/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/vente-voiture/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/vente-moto/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/vente-moto/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/location-maison/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/location-maison/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/bail-commercial/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/bail-commercial/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/divorce/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/divorce/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/mariage/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/mariage/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/contrat-de-travail/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/contrat-de-travail/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/civp-karama-service-civil/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/civp-karama-service-civil/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/pret-d-honneur/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/pret-d-honneur/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://documents.clicvia.com/traite-lettre-de-change/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/traite-lettre-de-change/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://documents.clicvia.com/a-propos/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/a-propos/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://documents.clicvia.com/pass/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://documents.clicvia.com/fr/pass/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://documents.clicvia.com/video/</loc><lastmod>2026-11-25</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://documents.clicvia.com/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/procuration-conduite-vehicule/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/procuration-conduite-vehicule/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/procuration-conduite-vehicule/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/procuration-conduite-vehicule/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/procuration-conduite-vehicule/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/procuration-conduite-vehicule/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/procuration-conduite-vehicule/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/procuration-conduite-vehicule/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/attestation-de-travail/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/attestation-de-travail/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/attestation-de-travail/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/attestation-de-travail/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/attestation-de-travail/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/attestation-de-travail/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/attestation-de-travail/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/attestation-de-travail/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/demande-de-conge/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-de-conge/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-de-conge/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-de-conge/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/demande-de-conge/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-de-conge/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-de-conge/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-de-conge/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/lettre-de-demission/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/lettre-de-demission/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/lettre-de-demission/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/lettre-de-demission/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/lettre-de-demission/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/lettre-de-demission/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/lettre-de-demission/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/lettre-de-demission/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/demande-d-emploi/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-d-emploi/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-d-emploi/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-d-emploi/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/demande-d-emploi/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-d-emploi/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-d-emploi/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-d-emploi/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/demande-de-stage/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-de-stage/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-de-stage/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-de-stage/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/demande-de-stage/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-de-stage/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-de-stage/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-de-stage/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/lettre-de-motivation/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/lettre-de-motivation/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/lettre-de-motivation/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/lettre-de-motivation/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/lettre-de-motivation/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/lettre-de-motivation/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/lettre-de-motivation/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/lettre-de-motivation/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/autorisation-de-voyage-mineur/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/autorisation-de-voyage-mineur/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/autorisation-de-voyage-mineur/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/autorisation-de-voyage-mineur/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/autorisation-de-voyage-mineur/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/autorisation-de-voyage-mineur/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/autorisation-de-voyage-mineur/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/autorisation-de-voyage-mineur/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/declaration-sur-l-honneur/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/declaration-sur-l-honneur/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/declaration-sur-l-honneur/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/declaration-sur-l-honneur/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/declaration-sur-l-honneur/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/declaration-sur-l-honneur/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/declaration-sur-l-honneur/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/declaration-sur-l-honneur/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/demande-de-transfert-eleve/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-de-transfert-eleve/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-de-transfert-eleve/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-de-transfert-eleve/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/demande-de-transfert-eleve/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-de-transfert-eleve/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-de-transfert-eleve/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-de-transfert-eleve/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/reclamation-administration/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/reclamation-administration/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/reclamation-administration/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/reclamation-administration/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/reclamation-administration/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/reclamation-administration/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/reclamation-administration/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/reclamation-administration/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/resiliation-de-bail/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/resiliation-de-bail/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/resiliation-de-bail/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/resiliation-de-bail/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/resiliation-de-bail/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/resiliation-de-bail/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/resiliation-de-bail/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/resiliation-de-bail/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/reconnaissance-de-dette/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/reconnaissance-de-dette/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/reconnaissance-de-dette/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/reconnaissance-de-dette/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/reconnaissance-de-dette/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/reconnaissance-de-dette/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/reconnaissance-de-dette/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/reconnaissance-de-dette/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/procuration/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/procuration/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/procuration/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/procuration/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/procuration/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/procuration/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/procuration/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/procuration/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/attestation-d-hebergement/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/attestation-d-hebergement/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/attestation-d-hebergement/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/attestation-d-hebergement/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/attestation-d-hebergement/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/attestation-d-hebergement/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/attestation-d-hebergement/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/attestation-d-hebergement/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/recu-de-loyer/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/recu-de-loyer/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/recu-de-loyer/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/recu-de-loyer/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/recu-de-loyer/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/recu-de-loyer/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/recu-de-loyer/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/recu-de-loyer/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/resiliation-internet-telephone/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/resiliation-internet-telephone/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/resiliation-internet-telephone/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/resiliation-internet-telephone/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/resiliation-internet-telephone/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/resiliation-internet-telephone/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/resiliation-internet-telephone/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/resiliation-internet-telephone/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/demande-pret-d-honneur/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-pret-d-honneur/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-pret-d-honneur/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-pret-d-honneur/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/demande-pret-d-honneur/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-pret-d-honneur/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-pret-d-honneur/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-pret-d-honneur/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/demande-acces-information/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-acces-information/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-acces-information/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-acces-information/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/demande-acces-information/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-acces-information/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-acces-information/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-acces-information/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/recours-acces-information/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/recours-acces-information/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/recours-acces-information/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/recours-acces-information/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/recours-acces-information/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/recours-acces-information/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/recours-acces-information/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/recours-acces-information/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/requete-inai-acces-information/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/requete-inai-acces-information/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/requete-inai-acces-information/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/requete-inai-acces-information/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/requete-inai-acces-information/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/requete-inai-acces-information/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/requete-inai-acces-information/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/requete-inai-acces-information/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/requisition-immatriculation-fonciere/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/requisition-immatriculation-fonciere/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/requisition-immatriculation-fonciere/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/requisition-immatriculation-fonciere/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/requisition-immatriculation-fonciere/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/requisition-immatriculation-fonciere/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/requisition-immatriculation-fonciere/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/requisition-immatriculation-fonciere/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/demande-mise-a-jour-titre-foncier/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-mise-a-jour-titre-foncier/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-mise-a-jour-titre-foncier/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-mise-a-jour-titre-foncier/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/demande-mise-a-jour-titre-foncier/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/demande-mise-a-jour-titre-foncier/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/demande-mise-a-jour-titre-foncier/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/demande-mise-a-jour-titre-foncier/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/vente-voiture/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/vente-voiture/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/vente-voiture/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/vente-voiture/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/vente-voiture/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/vente-voiture/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/vente-voiture/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/vente-voiture/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/vente-moto/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/vente-moto/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/vente-moto/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/vente-moto/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/vente-moto/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/vente-moto/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/vente-moto/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/vente-moto/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/location-maison/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/location-maison/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/location-maison/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/location-maison/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/location-maison/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/location-maison/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/location-maison/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/location-maison/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/bail-commercial/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/bail-commercial/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/bail-commercial/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/bail-commercial/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/bail-commercial/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/bail-commercial/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/bail-commercial/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/bail-commercial/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/divorce/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/divorce/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/divorce/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/divorce/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/divorce/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/divorce/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/divorce/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/divorce/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/mariage/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/mariage/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/mariage/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/mariage/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/mariage/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/mariage/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/mariage/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/mariage/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/contrat-de-travail/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/contrat-de-travail/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/contrat-de-travail/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/contrat-de-travail/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/contrat-de-travail/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/contrat-de-travail/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/contrat-de-travail/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/contrat-de-travail/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/civp-karama-service-civil/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/civp-karama-service-civil/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/civp-karama-service-civil/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/civp-karama-service-civil/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/civp-karama-service-civil/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/civp-karama-service-civil/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/civp-karama-service-civil/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/civp-karama-service-civil/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/pret-d-honneur/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/pret-d-honneur/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/pret-d-honneur/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/pret-d-honneur/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/pret-d-honneur/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/pret-d-honneur/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/pret-d-honneur/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/pret-d-honneur/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/traite-lettre-de-change/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/traite-lettre-de-change/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/traite-lettre-de-change/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/traite-lettre-de-change/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/traite-lettre-de-change/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/traite-lettre-de-change/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/traite-lettre-de-change/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/traite-lettre-de-change/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/a-propos/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/a-propos/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/a-propos/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/a-propos/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/a-propos/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/a-propos/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/a-propos/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/a-propos/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/pass/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/pass/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/pass/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/pass/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/fr/pass/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://documents.clicvia.com/pass/"/><xhtml:link rel="alternate" hreflang="fr" href="https://documents.clicvia.com/fr/pass/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://documents.clicvia.com/pass/"/>
+  </url>
+  <url><loc>https://documents.clicvia.com/video/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

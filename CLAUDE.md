@@ -364,3 +364,13 @@ Les pages brutes arrivent dans `alerte-concours-tunisie/donnees/aneti/` : ce sit
   À 390 px : formulaire à 1 389 px au lieu de 1 854 (arabe, racine), 1 471 au lieu de 2 018 (fr/). Tests « juste sous l'offre » et « vendeur nommé ».
 - « Comment ça marche ? » COMPACT (règle commune § 66.6, Ahmed 06/12/2026) : `section.comment-pass` > `details.comment-pli` replié, titre + pastille « N étapes » ;
   style en fin d'assets/style.css (avant PAIEMENT-COMMUN) ; test « compact (§ 66) » (vérifié par sabotage).
+
+## 10/12/2026 — BING.FR : Bing montrait la page ARABE pour une recherche FRANÇAISE (« contrat de vente voiture tunisie », « attestation de travail »)
+- Cause : <head> correct (hreflang réciproques, canonical, lang), MAIS aucune page n'avait de lien <a> lisible sans script vers l'autre
+  langue (bouton de langue fabriqué par page.js, en-tête et pied vides dans le HTML) : pour Bing les pages fr/ étaient orphelines (plan
+  du site seulement), et Bing ne prend hreflang que comme indice faible ; l'adresse arabe porte en plus le mot-clé français (slug).
+  Plan du site sans xhtml:link ; titres FR jusqu'à 74 caractères, descriptions jusqu'à 165 (Bing coupe / réécrit).
+- Réparé dans `tools/langues.mjs` (+ `generer.mjs`) : `<p class="autre-langue">` avant le pied avec `<a hreflang rel="alternate">` vers
+  l'autre version (texte dans la langue de la page, § 73) ; `<meta http-equiv="content-language">` ar / fr ; `titreFr()` ≤ 60 sans coupe
+  au milieu, descriptions ≤ 155 (FR et AR) ; plan du site avec xhtml:link ar / fr / x-default. Test qui bloque dans test_site.mjs
+  (bloc « une adresse par langue » + « plan du site … xhtml:link »), vérifié par sabotage.

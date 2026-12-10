@@ -826,9 +826,22 @@ for (const p of [...fichiers, ...fichiers.map(f => "fr/" + f)]) {   // une adres
         if (/^(#|mailto:|tel:|https?:\/\/(?!documents\.clicvia\.com))/.test(h)) continue;
         if (!existe(de, h)) pb.push(de + " : lien mort « " + h + " »");
         const u = new URL(h, SITE + de);
+        if (x.tagName === "A" && x.hasAttribute("hreflang") && u.href === att[x.getAttribute("hreflang")]) continue;   // lien vers l'autre langue (BING.FR)
         if (x.tagName === "A" && u.origin + "/" === SITE && (u.pathname.endsWith("/") || u.pathname === "/") && !/^\/video\//.test(u.pathname)
           && (u.pathname.startsWith("/fr/") !== (d === dFr) || u.pathname.startsWith("/ar/"))) pb.push(de + " : lien vers une page de l'autre langue « " + h + " »");
       }
+    // BING.FR (10/12/2026) : Bing montrait la page ARABE pour « contrat de vente voiture tunisie » : chaque version a un lien <a> lisible
+    // SANS script vers l'autre (les pages fr/ n'avaient aucun lien), <meta http-equiv="content-language"> de sa langue, et la page
+    // française un titre ≤ 60 / une description ≤ 155 (au-delà Bing coupe ou réécrit)
+    for (const [d, L, autre] of [[dAr, "ar", "fr"], [dFr, "fr", "ar"]]) {
+      const de = L === "fr" ? "fr/" + ch : ch, liens = [...d.querySelectorAll(`a[hreflang="${autre}"]`)];
+      if (liens.length !== 1 || new URL(liens[0].getAttribute("href"), SITE + de).href !== att[autre] || !liens[0].closest(".autre-langue")
+        || (L === "ar" ? !ARABE.test(liens[0].textContent) : ARABE.test(liens[0].textContent))) pb.push(de + " : lien lisible vers la page " + autre);
+      if (d.querySelector('meta[http-equiv="content-language"]')?.content !== L) pb.push(de + " : content-language");
+    }
+    const descFr = dFr.querySelector('meta[name="description"]')?.content || "";
+    if (dFr.title.length > 60 || dFr.title.length < 20 || /…$/.test(dFr.title)) pb.push("fr/" + p + " : titre français > 60 ou coupé (« " + dFr.title + " »)");
+    if (descFr.length > 155 || descFr.length < 40 || descAr.length > 155) pb.push(p + " : description > 155 (fr " + descFr.length + ", ar " + descAr.length + ")");
     // ancienne adresse ar/<chemin> (matin du 21/11/2026) : renvoi vers l'adresse principale, jamais indexé, sans script (CSP)
     const rv = existsSync(join(root, "ar", p)) ? lire("ar/" + p) : "", dR = new JSDOM(rv).window.document;
     const ref = dR.querySelector('meta[http-equiv="refresh"]')?.content || "", cible = (ref.match(/^0; url=(.+)$/) || [])[1];
@@ -865,6 +878,13 @@ for (const p of [...fichiers, ...fichiers.map(f => "fr/" + f)]) {   // une adres
   const sm = lire("sitemap.xml");
   check("une adresse par langue : plan du site avec chaque page arabe (racine) ET sa page française (fr/), sans les renvois ar/", fichiers.filter(p => p !== "pass/conditions/index.html").every(p => { const c = p.replace(/index\.html$/, ""); return sm.includes(`<loc>${SITE}${c}</loc>`) && sm.includes(`<loc>${SITE}fr/${c}</loc>`); })
     && !sm.includes(SITE + "ar/"));
+  // BING.FR (10/12/2026) : dans le plan, chaque adresse cite ses deux langues (xhtml:link ar / fr / x-default = arabe)
+  { const blocs = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1]).filter(b => !/<loc>[^<]*\/video\//.test(b)), mauvais = [];
+    for (const b of blocs) { const loc = b.match(/<loc>([^<]*)<\/loc>/)[1], c = loc.slice(SITE.length).replace(/^fr\//, "");
+      for (const [h, u] of [["ar", SITE + c], ["fr", SITE + "fr/" + c], ["x-default", SITE + c]])
+        if (!b.includes(`<xhtml:link rel="alternate" hreflang="${h}" href="${u}"/>`)) { mauvais.push(loc + " " + h); break; } }
+    check("plan du site : chaque adresse avec ses liens de langue ar / fr / x-default (xhtml:link, BING.FR)" + (mauvais.length ? " — " + mauvais.slice(0, 4).join(" | ") : ""),
+      /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/.test(sm) && blocs.length >= 60 && !mauvais.length); }
   // anciens liens « ?lang=fr » (partagés avant le 21/11/2026) : renvoyés vers la page française fr/… ; jamais pour un robot ni sans demande
   { const ancien = async (q, opts = {}) => { const html = lire(DOCS[0].slug + "/index.html").replace(/<script([^>]*) src="(?!https?:)([^"?]+)(\?[^"]*)?"([^>]*)><\/script>/g,
         (_, a, src) => `<script>${readFileSync(join(root, DOCS[0].slug, src), "utf8")}</script>`);
