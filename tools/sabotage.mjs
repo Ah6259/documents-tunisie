@@ -90,7 +90,7 @@ const SABOTAGES = [
   ["Pass : téléphone du client gardé dans « pass-commande »", d => changer(d, "assets/pass-commun.js", "var m = { code: cmd.code,", "var m = { tel: document.getElementById(\"pass-tel\").value, code: cmd.code,")],
   ["Pass : le site n'essaie plus le code tout seul au retour", d => changer(d, "assets/pass-reglages.js", "return activerCode(code).then(", "return Promise.resolve({ etat: \"inconnu\" }).then(")],
   ["Pass : bandeau de la commande en attente jamais affiché", d => changer(d, "assets/pass-reglages.js", "attente: \"commande-attente\",", "attente: \"commande-absente\",")],
-  ["Pass : code activé mais commande jamais effacée", d => changer(d, "assets/pass-commun.js", "if (e === \"ok\" || e === \"expire\") { oublier(); fermerAttente();", "if (e === \"ok\" || e === \"expire\") { fermerAttente();")],
+  ["Pass : code activé mais commande jamais effacée", d => changer(d, "assets/pass-commun.js", "oublierProv(cc); oublier(); fermerAttente(); if (R.passOuvert)", "oublierProv(cc); fermerAttente(); if (R.passOuvert)")],
   ["Pass : commande gardée plus de 60 jours", d => changer(d, "assets/pass-commun.js", "CLE = \"pass-commande\", JOURS = 60", "CLE = \"pass-commande\", JOURS = 9999")],
   ["Pass : « Nouvelle commande » n'efface rien", d => changer(d, "assets/pass-commun.js", "oublier(); enCours = null;\n        fermerAttente();", "enCours = null;\n        fermerAttente();")],
   ["Pass : « Comment fonctionne le site ? » sans le code de commande", d => changer(d, "tools/generer.mjs", "le formulaire vous donne tout de suite un <b>code de commande</b>, à écrire dans le motif du paiement D17, izi, Flouci ou Wafacash", "paiement D17 ou IZI")],
