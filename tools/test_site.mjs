@@ -20,13 +20,13 @@ const check = (desc, cond) => { if (!cond || !muet) console.log((cond ? "OK   " 
   const { verifierSite } = await import((await import("node:url")).pathToFileURL(join(root, "tools/pass_commun_textes.mjs")).href);
   const pb = verifierSite(root);
   check("textes communs du parcours d'achat = module commun (data-pc), aucun écrit à la main" + (pb.length ? " : " + pb.slice(0, 3).join(" | ") : ""), !pb.length); }
-{ // 06/12/2026 (étude « Pass sans achat », « plus de confiance ») : formulaire d'achat JUSTE sous le prix (offre), avant « Comment ça marche ? »,
-  // « J'ai un code » toujours avant l'offre ; vendeur nommé (Clicvia, clicvia.com) dans l'étape de paiement ; FR et AR
+{ // § 87 (14/12/2026, oui d'Ahmed) : formulaire d'achat EN HAUT de la page avec le prix dans la même carte (avant l'offre détaillée et
+  // « Comment ça marche ? ») ; « J'ai un code » plus bas, avec un petit lien « J'ai déjà un code » tout en haut ; vendeur nommé ; FR et AR
   for (const f of ["pass/index.html", "fr/pass/index.html"]) {
-    const h = lire(f), iForm = h.indexOf('id="pass-form"'), iOffre = h.search(/<section class="offre-pro" id="offre"/);
-    check(`${f} : formulaire d'achat juste sous l'offre (avant « Comment ça marche ? »), « J'ai un code » avant l'offre`,
-      iOffre > 0 && iForm > iOffre && h.indexOf('id="code-acces"') < iOffre && h.indexOf('class="etapes"') > iForm
-      && !/<section\b/.test(h.slice(h.indexOf("</section>", iOffre), h.lastIndexOf("<section", iForm))));
+    const h = lire(f), iForm = h.indexOf('id="pass-form"'), iOffre = h.search(/<section class="offre-pro" id="offre"/), iIns = h.indexOf('id="inscription"');
+    check(`${f} : formulaire d'achat EN HAUT (prix dans la même carte, avant l'offre et « Comment ça marche ? »), lien « J'ai déjà un code » au-dessus, « J'ai un code » après`,
+      iOffre > 0 && iForm > 0 && iForm < iOffre && h.indexOf('class="prix-pass"', iIns) > iIns && h.indexOf('class="prix-pass"', iIns) < iForm
+      && h.indexOf('href="#code-acces"') < iIns && h.indexOf('id="code-acces"') > iOffre && h.indexOf('class="etapes"') > iForm);
     check(`${f} : « Comment ça marche ? » compact (§ 66) : replié au départ, titre + nombre d'étapes, détails dedans`,
       /<section class="carte comment-pass" id="comment-pass">\s*<details class="comment-pli"><summary><h2>[\s\S]{0,120}?(?:Comment ça marche|كيف يعمل)[\s\S]{0,80}?<\/h2><span class="comment-n">[\s\S]{0,80}?(?:étapes|خطوات)[\s\S]{0,40}?<\/summary>[\s\S]*?class="etapes"[\s\S]*?<\/details>\s*<\/section>/.test(h));
     check(`${f} : vendeur nommé (Clicvia, clicvia.com) dans l'étape de paiement`, /<p class="paie-vendeur"><span[^>]*data-pc="paieVendeur">[^<]*Clicvia[^<]*clicvia\.com/.test(h));
@@ -399,7 +399,8 @@ async function passCommande(w, code, L, nom) {
   check(`${L} « Dernière étape » : bouton « J'ai payé : envoyer la capture du reçu » pré-rempli « J'ai payé 7 DT… » AVEC le code, la formule ET le nom (29/11/2026) + « Sans capture… »`,
     wa === "https://wa.me/21624321390?text=" + (L === "ar" ? `دفعت 7 دنانير، وأرفق صورة الوصل لـوثائق تونس — الرمز ${code} — باقة اليوم (24 ساعة) — ${nom}.` : `J'ai payé 7 DT, je joins la capture du paiement pour Documents Tunisie — code ${code} — Pass Journée (24 heures) — ${nom}.`)
     && !!nom && sansIsol(btnApres.textContent).includes(L === "ar" ? "دفعت: أرسل صورة الوصل" : "J'ai payé : envoyer la capture du reçu")
-    && sansIsol(btnApres.nextElementSibling.textContent).includes(L === "ar" ? "بدون صورة الوصل وبدون وصول الدفع، لا تُفتح باقتك." : "Sans capture et sans paiement reçu, votre Pass n'est pas ouvert."));
+    && btnApres.nextElementSibling.getAttribute("data-pc") === "provisoirePromesse"   // § 87 : « … s'ouvre tout de suite, pendant 24 heures » sous le bouton
+    && sansIsol(ap.querySelector(".sans-capture").textContent).includes(L === "ar" ? "بدون صورة الوصل وبدون وصول الدفع، لا تُفتح باقتك." : "Sans capture et sans paiement reçu, votre Pass n'est pas ouvert."));
   check(`${L} « Dernière étape » : ce qui se passe ensuite + filet de sécurité (code oublié dans le motif) + « Nouvelle commande »`,
     txt.includes(sansIsol(PHRASES_CODE[L][2])) && !!ap.querySelector(".ensuite") && !!ap.querySelector("button.nouvelle-commande"));
   const memo = JSON.parse(w.localStorage.getItem("pass-commande") || "null");
@@ -517,9 +518,26 @@ async function passCommande(w, code, L, nom) {
     for (const [nom, stockage] of Object.entries(ETATS)) {
       const wx = await pagePass("pass/index.html", { horloge: H, stockage }), dx = wx.document;
       const bloc = dx.getElementById("code-acces"), champ = bloc && bloc.querySelector("input[name=code]"), bouton = bloc && bloc.querySelector("button[type=submit]");
-      if (!visible(wx, champ) || !visible(wx, bouton) || !(bloc.compareDocumentPosition(dx.getElementById("offre")) & 4)) mal.push(nom);
+      const lienHaut = dx.querySelector('.lien-code-haut a[href="#code-acces"]');
+      if (!visible(wx, champ) || !visible(wx, bouton) || !visible(wx, lienHaut) || !(lienHaut.compareDocumentPosition(dx.getElementById("inscription")) & 4)) mal.push(nom);
     }
-    check(`Pass : case du code visible EN HAUT de pass/ (avant l'offre) dans tous les états ${mal}`, mal.length === 0);
+    check(`Pass : case du code toujours visible et lien « J'ai déjà un code » EN HAUT de pass/ dans tous les états ${mal}`, mal.length === 0);
+    // § 87.2 (14/12/2026) : Pass ouvert TOUT DE SUITE 24 h dès « J'ai payé » (mémoire « pass-provisoire » du module commun) ; fermé seul après
+    const prov = (debut, fin, site = "documents") => ({ "pass-provisoire": JSON.stringify({ site, code: "ABCD-2345", debut, fin }) });
+    const CAS = [["valide (23 h restantes)", prov(now - 36e5, now + 23 * 36e5), true], ["expirée (fin passée)", prov(now - 25 * 36e5, now - 36e5), false],
+      ["fin trafiquée (> 24 h)", prov(now, now + 30 * 864e5), false], ["autre site", prov(now, now + 864e5 - 6e4, "code-route"), false], ["abîmée", { "pass-provisoire": "{x" }, false]];
+    const malP = [];
+    for (const [nom, stockage, attendu] of CAS) {
+      const wx = await pagePass("pass/index.html", { horloge: H, stockage });
+      const etat = wx.document.getElementById("pass-etat");
+      if (wx.PassJour.actif() !== attendu || (attendu && (etat.hidden || !/le temps de vérifier votre paiement/.test(etat.textContent)))) malP.push(nom);
+    }
+    check(`§ 87 : Pass ouvert 24 h dès « J'ai payé » (mémoire valide), fermé si expirée, > 24 h, autre site ou abîmée ${malP}`, malP.length === 0);
+    { // la revérification du Pass gardé n'efface jamais l'ouverture provisoire, et un code payé garde la main
+      const wx = await pagePass("pass/index.html", { horloge: H, stockage: Object.assign(prov(now, now + 20 * 36e5), ETATS["un code expiré gardé"]) });
+      await wx.PASS_PRET;
+      check("§ 87 : code expiré gardé + ouverture provisoire : Pass toujours ouvert, mémoire provisoire intacte",
+        wx.PassJour.actif() && !!wx.localStorage.getItem("pass-provisoire")); }
     const wx = await pagePass("pass/index.html", { horloge: H, stockage: ETATS["un autre code non payé gardé"], liste });
     const stx = await taperCode(wx, "abcd-2345"), garde = JSON.parse(wx.localStorage.getItem("dt-pass-v1") || "{}");
     check("Pass : le code tapé REMPLACE l'ancien code gardé (nouveau code, nouvelle heure de fin, Pass actif)",
@@ -532,7 +550,7 @@ async function passCommande(w, code, L, nom) {
   const envois = [], emails = [];
   w = await pagePass("pass/index.html", { horloge: H, envois, emails }); doc = w.document;
   const t = doc.body.textContent;
-  check("pass/ : prix 7 DT, tous les documents pendant 24 heures, valable 24 heures à partir de l'ouverture du code", /7 DT/.test(doc.querySelector(".prix-pass").textContent) && /tous les documents pendant 24 heures/.test(t) && /Valable 24 heures à partir de l'ouverture de votre code/.test(t));
+  check("pass/ : prix 7 DT, tous les documents pendant 24 heures, valable 24 heures à partir de l'ouverture du code", /7 DT/.test(doc.querySelector(".prix-pass").textContent) && /tous les documents en PDF pendant 24 heures/.test(doc.querySelector("#inscription .prix-pass").textContent) && /Ouvert tout de suite pendant 24 heures/.test(t) && /valable 24 heures à partir de l'ouverture de votre code/.test(t));
   check("pass/ : bouton « Paiement » (details) avec l'étape de paiement commune (30/11/2026, § 74 : D17, izi, Flouci, Wafacash, Google Play + App Store) au 24 321 390, motif = le code de commande", doc.querySelector("details#paiement > summary")?.textContent.includes("Paiement")
     && ["Faites un transfert", "Wafacash", "Flouci"].every(x => doc.querySelector("#paiement .paie").textContent.includes(x))
     && ["tn.mobipost", "tn.izi.consumer", "com.kaoun.flouci", "com.b3g.wafacash.jibi"].every(u => doc.querySelector(`#paiement .paie a[href*="${u}"]`))
@@ -541,7 +559,7 @@ async function passCommande(w, code, L, nom) {
   check("paiement : 4 logos dans des boutons « Ouvrir › », « ? » sur D17 et izi (écrans d'exemple du module), plus d'ancien modèle", ["d17.webp", "izi.webp", "flouci.webp", "wafacash.webp", "transfert2-d17.svg", "transfert2-izi.svg"].every(f => existsSync(join(root, "assets/paiement", f))) && /class="btn-appli"[^>]*><img src="\.\.\/assets\/paiement\/d17\.webp"/.test(lire("pass/index.html")) && /data-aide="izi"/.test(lire("pass/index.html")) && !/aide-transfert|Transfert d’argent|appli-btn/.test(lire("pass/index.html") + lire("fr/pass/index.html")));
   check("paiement simple et rassurant (règle commune du 08/10/2026) : 3 étapes numérotées, phrase de confiance, description de l'offre cachée quand « Paiement » est ouvert", /<ol class="paie-etapes">/.test(lire("pass/index.html")) && /class="paie-confiance"/.test(lire("pass/index.html")) && /class="avantages[^"]*masque-si-paiement/.test(lire("pass/index.html")) && lire("assets/style.css").includes(":has(> details.paiement[open]) > .masque-si-paiement{display:none}"));
   const wa = doc.getElementById("pass-preuve");
-  check("pass/ : bouton vert WhatsApp vers wa.me/21624321390 avec texte prérempli, « votre code de commande s'ouvre dès réception du paiement »", wa && wa.href.startsWith("https://wa.me/21624321390?text=") && /Pass%20Journ/.test(wa.href) && /noopener/.test(wa.rel) && /votre code de commande s'ouvre dès réception du paiement/i.test(t) && !/recevrez votre code par WhatsApp/i.test(t));
+  check("pass/ : bouton vert WhatsApp vers wa.me/21624321390 avec texte prérempli, « votre Pass s'ouvre tout de suite… 24 heures » (§ 87)", wa && wa.href.startsWith("https://wa.me/21624321390?text=") && /Pass%20Journ/.test(wa.href) && /noopener/.test(wa.rel) && /votre Pass s'ouvre tout de suite sur ce téléphone pendant 24 heures/i.test(t) && !/recevrez votre code par WhatsApp/i.test(t));
   check("pass/ : pas de renouvellement automatique, lien vers les conditions, « J'ai un code »", /Pas de renouvellement automatique/.test(t) && doc.querySelector('a[href="conditions/"]') && doc.querySelector("#code-acces form.code-form"));
   const pf = doc.getElementById("pass-form");
   check("pass/ : formulaire Formspree mwlpakqj (nom, téléphone, case conditions, champ piège)", pf.getAttribute("action") === "https://formspree.io/f/mwlpakqj" && pf.elements.nom && pf.elements.telephone && pf.elements.conditions?.type === "checkbox" && pf.elements._gotcha);
@@ -603,15 +621,14 @@ async function passCommande(w, code, L, nom) {
     check("e-mail automatique (FR) : le JSON envoyé est ACCEPTÉ par le vrai verifier() du service (sites.json « documents » : origine, code XXXX-XXXX, formule, prix 7, lien fr/pass/)", accepteParWorker(j, "fr")); }
   check("CSP des pages du Pass (AR + FR) : connect-src autorise https://api-email.clicvia.com (sinon le navigateur bloque l'e-mail automatique)",
     ["pass/index.html", "fr/pass/index.html"].every(f => /connect-src[^;]*https:\/\/api-email\.clicvia\.com/.test(lire(f))));
-  { // Formspree en panne au 1er essai : le client réessaie -> même code, et UN SEUL e-mail (jamais deux pour la même commande)
+  { // § 87 (14/12/2026) : Formspree en panne -> on CONTINUE (l'e-mail automatique, Ahmed en copie, porte déjà la commande) : « Dernière étape »
     const envR = [], emR = [], wr = await pagePass("pass/index.html", { horloge: H, envois: envR, emails: emR, echecs: 1 }), fr_ = wr.document.getElementById("pass-form");
     fr_.elements.nom.value = "Client Factice"; fr_.elements.telephone.value = "98765432"; fr_.elements.email.value = "client@factice.tn"; fr_.elements.conditions.checked = true;
     fr_.dispatchEvent(new wr.Event("submit", { bubbles: true, cancelable: true }));
-    await attendre(() => /Échec de l'envoi/.test(wr.document.getElementById("pass-status").textContent) && !fr_.querySelector("button[type=submit]").disabled);
-    fr_.dispatchEvent(new wr.Event("submit", { bubbles: true, cancelable: true }));
     await attendre(() => !wr.document.getElementById("apres-pass").hidden);
-    check("Formspree en panne puis nouvel essai : même code de commande, UNE seule demande d'e-mail",
-      envR.length === 1 && emR.length === 1 && JSON.parse(emR[0][1].body).code === envR[0].get("code")); }
+    check("Formspree en panne : on continue quand même (« Dernière étape », UNE demande d'e-mail avec le code, aucune erreur montrée)",
+      !wr.document.getElementById("apres-pass").hidden && emR.length === 1 && !/Échec/.test(wr.document.getElementById("pass-status").textContent)
+      && JSON.parse(emR[0][1].body).code.replace("-", "") === JSON.parse(wr.localStorage.getItem("pass-commande") || "{}").code); }
   { // champ piège anti-robot rempli : RIEN n'est envoyé, ni à Formspree ni au service d'e-mail
     const envP = [], emP = [], wq = await pagePass("pass/index.html", { horloge: H, envois: envP, emails: emP }), fq = wq.document.getElementById("pass-form");
     fq.elements.nom.value = "Robot"; fq.elements.telephone.value = "98765432"; fq.elements.email.value = "robot@factice.tn"; fq.elements.conditions.checked = true; fq.elements._gotcha.value = "x";

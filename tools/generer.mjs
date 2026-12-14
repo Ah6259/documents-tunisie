@@ -217,7 +217,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
     // e-mail automatique EN SERVICE (25/11/2026) : phrase cachée dans la page, montrée par assets/pass.js (EMAIL_AUTO = true) ; jamais promise sans le script
     + `<span class="email-auto" data-email-auto hidden> ${PC("phraseEmail")}</span>`;
   const FILET = `<p class="filet">${PC("filet")}</p>`;
-  const ENSUITE = `<p class="ensuite">${bi("Ensuite : votre code de commande s'ouvre dès réception du paiement (le code marche 10 minutes au plus après). Revenez sur cette page : le site essaie votre code tout seul et ouvre votre Pass Journée pour 24 heures. Vous pouvez aussi taper le code dans « J'ai un code » ou sur la page du document.", "بعد ذلك: يُفعَّل رقم طلبك بمجرد وصول الدفع (يعمل الرمز بعد ⁨10⁩ دقائق على الأكثر). عد إلى هذه الصفحة: يجرّب الموقع رمزك وحده ويفتح باقة اليوم لمدة ⁨24⁩ ساعة. يمكنك أيضًا كتابة الرمز في «لدي رمز» أو في صفحة الوثيقة.")}</p>`;
+  const ENSUITE = `<p class="ensuite">${bi("Ensuite : dès que vous touchez « J'ai payé » (bouton vert), votre Pass Journée s'ouvre tout de suite sur ce téléphone pendant 24 heures, le temps de vérifier votre paiement. Une fois le paiement vérifié, votre numéro de commande devient votre code d'accès : revenez sur cette page (le site l'essaie tout seul), ou tapez-le dans « J'ai un code » ou sur la page du document.", "بعد ذلك: بمجرد الضغط على «دفعت» (الزر الأخضر)، تُفتح باقة اليوم فورًا على هذا الهاتف لمدة ⁨24⁩ ساعة، ريثما نتثبّت من دفعتك. بعد التثبت من الدفع يصبح رقم طلبك رمز دخولك: عد إلى هذه الصفحة (يجرّبه الموقع وحده)، أو اكتبه في «لدي رمز» أو في صفحة الوثيقة.")}</p>`;
   const NOUVELLE = id => `<button type="button" class="btn-clair nouvelle-commande" id="${id}">${PC("nouvelleCommande")}</button>`;
   const formCode = id => `<form class="code-form" id="${id}" novalidate>
       <label class="abo-etiquette" for="${id}-saisie">${bi("Votre code d'accès (8 caractères)", "رمز الدخول (8 حروف وأرقام)")}</label>
@@ -571,41 +571,10 @@ ${pied}`;
   ${FILET}
   ${NOUVELLE("nouvelle-commande-attente")}
 </section>
-<section class="carte abo code-haut" id="code-acces">
-  <h2>${bi("J'ai un code", "لدي رمز")}</h2>
-  ${formCode("code-pass")}
-  <p class="petit">${bi("Le code est vérifié dans votre téléphone : il n'est envoyé à personne. Il reste gardé sur ce téléphone jusqu'à la fin du Pass.", "يتم التثبت من الرمز داخل هاتفك: لا يُرسل إلى أحد. ويبقى محفوظًا على هذا الهاتف إلى نهاية الباقة.")}</p>
-</section>
-<section class="offre-pro" id="offre">
-  <p class="ruban">${bi("Sans abonnement", "دون اشتراك")}</p>
-  <h2>${bi("Pass Journée", "باقة اليوم")}</h2>
-  <div class="prix-pass"><b>${bi("7 DT", "7 د")}</b><span>${bi("tous les documents pendant 24 heures", "كل الوثائق طيلة 24 ساعة")}</span></div>
-  <ul class="avantages masque-si-paiement" data-l="fr">
-    <li><b>Tous les modèles en PDF</b>, autant que vous voulez, pendant 24 heures</li>
-    <li>En <b>français, en arabe ou les deux</b></li>
-    <li><b>Valable 24 heures à partir de l'ouverture de votre code</b> (dès réception du paiement)</li>
-    <li>Pas de compte ni d'application : un code de commande, qui s'ouvre tout seul sur ce téléphone</li>
-    <li><strong>Pas de renouvellement automatique</strong> : après 24 heures, retour au gratuit (1 document par jour)</li>
-    <li>Vos documents sont toujours fabriqués dans votre téléphone : rien n'est envoyé</li>
-  </ul>
-  <ul class="avantages masque-si-paiement" data-l="ar">
-    <li><b>كل النماذج بصيغة ⁨PDF⁩</b>، بقدر ما تريد، طيلة ⁨24⁩ ساعة</li>
-    <li><b>بالعربية أو بالفرنسية أو بالاثنتين</b></li>
-    <li><b>صالحة ⁨24⁩ ساعة ابتداءً من تفعيل رمزك</b> (بمجرد وصول الدفع)</li>
-    <li>دون حساب ولا تطبيق: رقم طلب يُفعَّل وحده على هذا الهاتف</li>
-    <li><strong>لا تجديد آلي</strong>: بعد ⁨24⁩ ساعة تعود إلى المجاني (وثيقة واحدة كل يوم)</li>
-    <li>وثائقك تُصنع دائمًا في هاتفك: لا يُرسل أي شيء</li>
-  </ul>
-  <details class="paiement" id="paiement"><summary class="btn-clair">${bi("Paiement", "الدفع")}</summary>
-    ${dlPaiement}
-    ${btnWa("pass-preuve")}
-    <p class="petit">${bi("Payez avec pour motif votre code de commande (il s'affiche dès l'envoi du formulaire ci-dessous), puis envoyez la preuve par WhatsApp : votre code de commande s'ouvre dès réception du paiement.", "ادفع مع كتابة رقم طلبك في سبب الدفع (يظهر بمجرد إرسال الاستمارة أسفله)، ثم أرسل الإثبات عبر واتساب: يُفعَّل رقم طلبك بمجرد وصول الدفع.")}</p>
-  </details>
-  <a class="btn-pro" href="#inscription">${bi("Je demande mon Pass Journée", "أطلب باقة اليوم")}</a>
-  <p class="petit">${bi("Prix en dinars tunisiens. Voir les", "الأسعار بالدينار التونسي. انظر")} <a href="conditions/">${bi("conditions du Pass Journée", "شروط باقة اليوم")}</a>.</p>
-</section>
+<p class="lien-code-haut"><a href="#code-acces">${bi("J'ai déjà un code", "لدي رمز")}</a></p>
 <section class="carte abo" id="inscription" aria-labelledby="pass-titre">
   <h2 id="pass-titre">${bi("Demander mon Pass Journée", "طلب باقة اليوم")}</h2>
+  <div class="prix-pass"><b>${bi("7 DT", "7 د")}</b><span>${bi("tous les documents en PDF pendant 24 heures, ouvert dès « J'ai payé »", "كل الوثائق بصيغة PDF طيلة 24 ساعة، تُفتح بمجرد «دفعت»")}</span></div>
   <form id="pass-form" action="https://formspree.io/f/mwlpakqj" method="POST" novalidate>
     <label class="abo-etiquette" for="pass-nom">${bi("Votre nom", "اسمك")}</label>
     <input type="text" id="pass-nom" name="nom" required maxlength="100" autocomplete="name">
@@ -619,9 +588,9 @@ ${pied}`;
     <input type="hidden" name="page" value="">
     <input type="hidden" name="_subject" value="Pass Journée — Documents Tunisie">
     <input type="text" name="_gotcha" class="abo-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button type="submit" class="btn-pro">${bi("Envoyer ma demande", "أرسل طلبي")}</button>
+    <button type="submit" class="btn-pro">${PC("boutonCommande")}</button>
     <p id="pass-status" role="status" aria-live="polite"></p>
-    <p class="petit">${bi("Votre nom, votre téléphone et votre e-mail servent seulement à reconnaître votre paiement et à vous envoyer votre code : ils ne sont jamais publiés ni vendus (envoi par le service Formspree). Rien n'est envoyé sans clic sur « Envoyer ma demande ».", "يُستعمل اسمك وهاتفك وبريدك الإلكتروني فقط للتعرّف على دفعتك وإرسال الرمز إليك: لا تُنشر ولا تُباع أبدًا (إرسال عبر خدمة Formspree). لا يُرسل أي شيء دون الضغط على «أرسل طلبي».")}</p>
+    <p class="petit">${PC("donneesForm")}</p>
   </form>
   <p class="commande-deja" id="commande-deja" hidden>${bi("Vous avez déjà une commande en attente (en haut de cette page). Pour en faire une autre, appuyez sur « Nouvelle commande ».", "لديك طلب في الانتظار (أعلى هذه الصفحة). لطلب آخر، اضغط على «طلب جديد».")}</p>
   <div class="apres-abo derniere-etape" id="apres-pass" hidden>
@@ -638,19 +607,52 @@ ${pied}`;
     ${NOUVELLE("nouvelle-commande")}
   </div>
 </section>
+<section class="offre-pro" id="offre">
+  <p class="ruban">${bi("Sans abonnement", "دون اشتراك")}</p>
+  <h2>${bi("Pass Journée", "باقة اليوم")}</h2>
+  <p class="prix-rappel"><b>${bi("7 DT", "7 د")}</b> ${bi("tous les documents pendant 24 heures", "كل الوثائق طيلة 24 ساعة")}</p>
+  <ul class="avantages masque-si-paiement" data-l="fr">
+    <li><b>Tous les modèles en PDF</b>, autant que vous voulez, pendant 24 heures</li>
+    <li>En <b>français, en arabe ou les deux</b></li>
+    <li><b>Ouvert tout de suite pendant 24 heures</b> dès que vous touchez « J'ai payé », puis valable 24 heures à partir de l'ouverture de votre code une fois le paiement vérifié</li>
+    <li>Pas de compte ni d'application : un code de commande, qui s'ouvre tout seul sur ce téléphone</li>
+    <li><strong>Pas de renouvellement automatique</strong> : après 24 heures, retour au gratuit (1 document par jour)</li>
+    <li>Vos documents sont toujours fabriqués dans votre téléphone : rien n'est envoyé</li>
+  </ul>
+  <ul class="avantages masque-si-paiement" data-l="ar">
+    <li><b>كل النماذج بصيغة ⁨PDF⁩</b>، بقدر ما تريد، طيلة ⁨24⁩ ساعة</li>
+    <li><b>بالعربية أو بالفرنسية أو بالاثنتين</b></li>
+    <li><b>تُفتح فورًا لمدة ⁨24⁩ ساعة</b> بمجرد الضغط على «دفعت»، ثم تبقى صالحة ⁨24⁩ ساعة ابتداءً من تفعيل رمزك بعد التثبت من الدفع</li>
+    <li>دون حساب ولا تطبيق: رقم طلب يُفعَّل وحده على هذا الهاتف</li>
+    <li><strong>لا تجديد آلي</strong>: بعد ⁨24⁩ ساعة تعود إلى المجاني (وثيقة واحدة كل يوم)</li>
+    <li>وثائقك تُصنع دائمًا في هاتفك: لا يُرسل أي شيء</li>
+  </ul>
+  <details class="paiement" id="paiement"><summary class="btn-clair">${bi("Paiement", "الدفع")}</summary>
+    ${dlPaiement}
+    ${btnWa("pass-preuve")}
+    <p class="petit">${bi("Payez avec pour motif votre code de commande (il s'affiche dès l'envoi du formulaire ci-dessus), puis envoyez la preuve par WhatsApp : votre Pass s'ouvre tout de suite sur ce téléphone pendant 24 heures, le temps de vérifier le paiement.", "ادفع مع كتابة رقم طلبك في سبب الدفع (يظهر بمجرد إرسال الاستمارة أعلاه)، ثم أرسل الإثبات عبر واتساب: تُفتح باقتك فورًا على هذا الهاتف لمدة ⁨24⁩ ساعة، ريثما نتثبّت من الدفع.")}</p>
+  </details>
+  <a class="btn-pro" href="#inscription">${bi("Je demande mon Pass Journée", "أطلب باقة اليوم")}</a>
+  <p class="petit">${bi("Prix en dinars tunisiens. Voir les", "الأسعار بالدينار التونسي. انظر")} <a href="conditions/">${bi("conditions du Pass Journée", "شروط باقة اليوم")}</a>.</p>
+</section>
+<section class="carte abo code-haut" id="code-acces">
+  <h2>${bi("J'ai un code", "لدي رمز")}</h2>
+  ${formCode("code-pass")}
+  <p class="petit">${bi("Le code est vérifié dans votre téléphone : il n'est envoyé à personne. Il reste gardé sur ce téléphone jusqu'à la fin du Pass.", "يتم التثبت من الرمز داخل هاتفك: لا يُرسل إلى أحد. ويبقى محفوظًا على هذا الهاتف إلى نهاية الباقة.")}</p>
+</section>
 <section class="carte comment-pass" id="comment-pass">
   <details class="comment-pli"><summary><h2>${bi("Comment ça marche ?", "كيف يعمل؟")}</h2><span class="comment-n">${bi("4 étapes", "⁦4⁩ خطوات")}</span></summary>
   <ol class="etapes" data-l="fr">
-    <li>Remplissez le formulaire ci-dessus (nom, téléphone WhatsApp et e-mail) : votre <b>code de commande</b> s'affiche tout de suite.</li>
+    <li>Remplissez le formulaire en haut de la page (nom, téléphone WhatsApp et e-mail) : votre <b>code de commande</b> s'affiche tout de suite.</li>
     <li>Payez 7 DT par D17, izi, Flouci ou Wafacash au 24 321 390, avec ce code pour motif du paiement, et envoyez la preuve par WhatsApp (bouton vert : le message contient déjà le code).</li>
-    <li>Votre code de commande s'ouvre dès réception du paiement. Le Pass dure 24 heures à partir de ce moment.</li>
-    <li>Revenez sur cette page : le code s'active tout seul sur ce téléphone (ou tapez-le dans « J'ai un code », ou sur la page du document) : tous les documents se téléchargent.</li>
+    <li>Touchez « J'ai payé » : votre Pass Journée s'ouvre <b>tout de suite</b> sur ce téléphone pendant 24 heures, le temps de vérifier le paiement (sans paiement reçu, il se ferme ensuite).</li>
+    <li>Dès que le paiement est vérifié, votre numéro de commande devient votre code d'accès : sur ce téléphone il s'active tout seul en revenant ici (ou tapez-le dans « J'ai un code », ou sur la page du document) : tous les documents se téléchargent.</li>
   </ol>
   <ol class="etapes" data-l="ar">
-    <li>املأ الاستمارة أعلاه (الاسم وهاتف واتساب والبريد الإلكتروني): يظهر <b>رقم طلبك</b> حالًا.</li>
+    <li>املأ الاستمارة أعلى الصفحة (الاسم وهاتف واتساب والبريد الإلكتروني): يظهر <b>رقم طلبك</b> حالًا.</li>
     <li>ادفع ⁨7⁩ د عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ على الرقم ⁨24321390⁩ مع كتابة هذا الرقم في سبب الدفع، وأرسل الوصل عبر واتساب (الزر الأخضر: الرسالة فيها الرمز).</li>
-    <li>يُفعَّل رقم طلبك بمجرد وصول الدفع. تدوم الباقة ⁨24⁩ ساعة ابتداءً من تلك اللحظة.</li>
-    <li>عد إلى هذه الصفحة: يُفعَّل الرمز وحده على هذا الهاتف (أو اكتبه في «لدي رمز» أو في صفحة الوثيقة): تُحمَّل كل الوثائق.</li>
+    <li>اضغط «دفعت»: تُفتح باقة اليوم <b>فورًا</b> على هذا الهاتف لمدة ⁨24⁩ ساعة، ريثما نتثبّت من الدفع (بدون وصول الدفع تُغلق بعدها).</li>
+    <li>بعد التثبت من الدفع يصبح رقم طلبك رمز دخولك: يُفعَّل وحده على هذا الهاتف عند العودة إلى هنا (أو اكتبه في «لدي رمز» أو في صفحة الوثيقة): تُحمَّل كل الوثائق.</li>
   </ol>
   </details>
 </section>
@@ -674,7 +676,7 @@ ${pied}`;
 ${art(1, "Le service", "الخدمة", "Le Pass Journée est vendu par l'éditeur du site « Documents Tunisie ». Pendant 24 heures, il permet de télécharger en PDF tous les modèles du site, en français, en arabe ou dans les deux langues. Sans Pass, les pages, le remplissage, l'aperçu et les étapes restent gratuits, avec 1 document PDF gratuit par jour et par téléphone.",
   "تُباع باقة اليوم من قبل ناشر موقع «وثائق تونس». وتمكّن، طيلة 24 ساعة، من تحميل كل نماذج الموقع بصيغة PDF، بالعربية أو بالفرنسية أو باللغتين. دون باقة، تبقى الصفحات والتعمير والمعاينة والمراحل مجانية، مع وثيقة PDF واحدة مجانية كل يوم وعلى كل هاتف.")}
 ${art(2, "Prix", "السعر", "7 DT pour 24 heures, en dinars tunisiens. Le prix affiché au moment de la demande s'applique.", "7 د مقابل 24 ساعة، بالدينار التونسي. يُطبَّق السعر المعروض عند الطلب.")}
-${art(3, "Durée", "المدة", "Le Pass est valable 24 heures à partir de l'ouverture de votre code, dès réception du paiement. Le code marche quelques minutes après son ouverture (10 minutes au plus).", "الباقة صالحة 24 ساعة ابتداءً من تفعيل رمزك، بمجرد وصول الدفع. يعمل الرمز بعد دقائق من تفعيله (10 دقائق على الأكثر).")}
+${art(3, "Durée", "المدة", "Le Pass est valable 24 heures à partir de l'ouverture de votre code, dès réception du paiement. Le code marche quelques minutes après son ouverture (10 minutes au plus). En attendant cette vérification, le Pass s'ouvre sur votre téléphone dès que vous touchez « J'ai payé », pendant 24 heures au plus ; sans paiement reçu, il se ferme ensuite tout seul.", "الباقة صالحة 24 ساعة ابتداءً من تفعيل رمزك، بمجرد وصول الدفع. يعمل الرمز بعد دقائق من تفعيله (10 دقائق على الأكثر). وفي انتظار هذا التثبت، تُفتح الباقة على هاتفك بمجرد الضغط على «دفعت»، لمدة 24 ساعة على الأكثر؛ وبدون وصول الدفع تُغلق بعدها وحدها.")}
 ${art(4, "Paiement", "الدفع", "Paiement par D17, izi, Flouci ou Wafacash au 24 321 390, avec pour motif le code de commande affiché dès l'envoi du formulaire, puis preuve envoyée par WhatsApp au même numéro. Le code de commande s'ouvre dès réception du paiement. Code oublié dans le motif : envoyez quand même la preuve sur WhatsApp, nous retrouvons la demande.", "الدفع عبر D17 أو izi أو Flouci أو Wafacash على الرقم 24321390 مع كتابة رقم الطلب الذي يظهر بمجرد إرسال الاستمارة في سبب الدفع، ثم إرسال الوصل عبر واتساب على نفس الرقم. يُفعَّل رقم الطلب بمجرد وصول الدفع. وإن نسيت الرمز في سبب الدفع: أرسل الوصل على واتساب وسنجد طلبك.")}
 ${art(5, "Pas de renouvellement automatique", "لا تجديد آلي", "Aucun renouvellement automatique : après 24 heures, le Pass s'arrête simplement et le site revient à la version gratuite (1 document PDF par jour). Pour un nouveau Pass, il faut une nouvelle demande.", "لا يوجد أي تجديد آلي: بعد 24 ساعة تتوقف الباقة ببساطة ويعود الموقع إلى النسخة المجانية (وثيقة PDF واحدة كل يوم). لباقة جديدة يجب تقديم طلب جديد.")}
 ${art(6, "Arrêt et remboursement", "الإيقاف والاسترجاع", "Aucune période payée n'est remboursée. Si votre code ne marche pas, écrivez-nous sur WhatsApp : nous vérifions et corrigeons.", "لا تُسترجع أي مدة مدفوعة. إذا لم يعمل رمزك، راسلنا عبر واتساب: نتثبت ونصلح.")}

@@ -82,6 +82,8 @@
         return r.etat === "ok" || r.etat === "expire" || r.etat === "reseau" ? r : { etat: "inconnu", code: r.code };
       });
     },
+    // § 87.2 (14/12/2026) : « J'ai payé » touché = Pass ouvert 24 h tout de suite (le module garde « pass-provisoire », pass.js le lit)
+    ouvrirProvisoire: function () { majEtatPass(); annoncerPass(); },
     passOuvert: function (r) {
       remettreCommande();
       if (r.etat !== "ok") return;

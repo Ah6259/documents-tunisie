@@ -516,6 +516,12 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 .comment-pli[open]>summary::after{content:"\2212"}
 .comment-n{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid currentColor;opacity:.8;white-space:nowrap}
 .comment-pli[open]>summary{margin-bottom:8px}
+/* § 87 (14/12/2026) : formulaire d'achat en haut, « J'ai déjà un code » en petit lien, Pass ouvert 24 h dès « J'ai payé » (messages du module) */
+.lien-code-haut{margin:0 0 10px;text-align:end;font-size:14px;font-weight:700}
+.prix-rappel{margin:0 0 10px;font-weight:700}
+.pass-provisoire{margin:8px 0;padding:10px 12px;border-radius:12px;background:#E6F4EA;color:#14532D;border:1.5px solid #34A853;font-weight:700;line-height:1.4}
+.pass-provisoire-promesse{margin:6px 0 10px;font-weight:700;color:var(--p)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pass-provisoire{background:#12351F;color:#D7F5DF;border-color:#34A853}}
 /*PAIEMENT-COMMUN-DEBUT*/
 /* ÉTAPE DE PAIEMENT COMMUNE (règle § 74) : recopiée depuis le module commun du Pass (pass-commun.js, bloc PAIEMENT) par synchroniser.py. NE PAS MODIFIER ICI. */
 .paie-applis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;max-width:300px}

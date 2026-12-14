@@ -65,7 +65,20 @@ function lirePass() {
 function ecrirePass(p) {
   try { if (p) localStorage.setItem(PASS.cle, JSON.stringify(p)); else localStorage.removeItem(PASS.cle); } catch (e) {}
 }
-function passActif() { const p = lirePass(); return !!p && encore(p.fin); }
+// § 87.2 (14/12/2026) : Pass ouvert TOUT DE SUITE pendant 24 h dès « J'ai payé » (module commun : mémoire « pass-provisoire »
+// = { site, code, debut, fin } en millisecondes, rien de personnel), en attendant qu'Ahmed vérifie le paiement. Ouvert seulement si
+// site = "documents" et 0 < fin - maintenant <= 24 h (+ 1 min) : il se ferme tout seul ; jamais écrit dans le Pass gardé (la revérification
+// ne l'efface donc pas, et ne le prolonge pas).
+function passProvisoire() {
+  try {
+    const p = JSON.parse(localStorage.getItem("pass-provisoire") || "null"), r = p && p.site === "documents" ? Number(p.fin) - Date.now() : 0;
+    return r > 0 && r <= 864e5 + 6e4 ? p : null;
+  } catch (e) { return null; }
+}
+function passPaye() { const p = lirePass(); return !!p && encore(p.fin); }
+function passActif() { return passPaye() || !!passProvisoire(); }
+// heure de fin (ISO) du Pass ouvert : code payé d'abord, sinon ouverture provisoire de 24 h
+function finPassActif() { const p = lirePass(); if (p && encore(p.fin)) return p.fin; const v = passProvisoire(); return v ? new Date(Number(v.fin)).toISOString() : ""; }
 
 /* ---- 1 document gratuit par jour, compté sur l'appareil ---- */
 function lireGratuit() {
@@ -149,19 +162,23 @@ function bloquerPdf(slug) {
   try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "pass-bloque/" + slug, title: "Pass Journée : blocage sur " + slug, event: true }); } catch (e) {}
 }
 function majEtatPass() {
-  const actif = passActif(), p = lirePass();
+  const actif = passActif(), fin = finPassActif(), provisoire = actif && !passPaye();
   const lien = document.getElementById("pass-lien"), ok = document.getElementById("pass-actif");
   if (lien) lien.hidden = actif;
   if (ok) {
     ok.hidden = !actif;
-    if (actif) ok.textContent = T("Pass Journée actif : tous les documents jusqu'au " + finLisible(p.fin) + ".", "باقة اليوم مفعّلة: كل الوثائق إلى غاية " + finLisible(p.fin) + ".");
+    if (actif) ok.textContent = provisoire
+      ? T("Pass Journée ouvert (paiement en vérification) : tous les documents jusqu'au " + finLisible(fin) + ".", "باقة اليوم مفتوحة (الدفع قيد التثبت): كل الوثائق إلى غاية " + finLisible(fin) + ".")
+      : T("Pass Journée actif : tous les documents jusqu'au " + finLisible(fin) + ".", "باقة اليوم مفعّلة: كل الوثائق إلى غاية " + finLisible(fin) + ".");
   }
   const b = document.getElementById("pass-bloque");
   if (b && actif) b.hidden = true;
   const etat = document.getElementById("pass-etat");
   if (etat) {
     etat.hidden = !actif;
-    if (actif) etat.textContent = T("Votre Pass Journée est actif sur ce téléphone jusqu'au " + finLisible(p.fin) + " : tous les documents sont disponibles.", "باقة اليوم مفعّلة على هذا الهاتف إلى غاية " + finLisible(p.fin) + ": كل الوثائق متاحة.");
+    if (actif) etat.textContent = provisoire
+      ? T("Votre Pass Journée est ouvert sur ce téléphone jusqu'au " + finLisible(fin) + ", le temps de vérifier votre paiement : tous les documents sont disponibles.", "باقة اليوم مفتوحة على هذا الهاتف إلى غاية " + finLisible(fin) + "، ريثما نتثبّت من دفعتك: كل الوثائق متاحة.")
+      : T("Votre Pass Journée est actif sur ce téléphone jusqu'au " + finLisible(fin) + " : tous les documents sont disponibles.", "باقة اليوم مفعّلة على هذا الهاتف إلى غاية " + finLisible(fin) + ": كل الوثائق متاحة.");
   }
 }
 
@@ -261,7 +278,7 @@ function noterFinPass() {
 function etatRappel() {
   const r = lireRappel(), maintenant = Date.now();
   if (passActif()) {
-    const fin = lirePass().fin, reste = Date.parse(fin) - maintenant, duree = PASS.heures * 36e5;   // début = fin - 24 heures
+    const fin = finPassActif(), reste = Date.parse(fin) - maintenant, duree = PASS.heures * 36e5;   // début = fin - 24 heures
     const proche = duree < 30 * 864e5 ? reste <= duree / 4 : reste <= 7 * 864e5;
     return proche && r.vu !== jourLocal() ? { type: "proche", fin } : null;
   }
