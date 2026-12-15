@@ -374,3 +374,6 @@ Les pages brutes arrivent dans `alerte-concours-tunisie/donnees/aneti/` : ce sit
   l'autre version (texte dans la langue de la page, § 73) ; `<meta http-equiv="content-language">` ar / fr ; `titreFr()` ≤ 60 sans coupe
   au milieu, descriptions ≤ 155 (FR et AR) ; plan du site avec xhtml:link ar / fr / x-default. Test qui bloque dans test_site.mjs
   (bloc « une adresse par langue » + « plan du site … xhtml:link »), vérifié par sabotage.
+
+## 15/12/2026 — COMPTEUR.TOUS : 2 appareils au plus par code (§ 77, oui d'Ahmed)
+- Compteur GRATUIT https://pass-compteur.clicvia.com (projets-ahmed : `outils communs/pass-compteur/`) appelé par le module commun (`PassCommun.compteur`, version 2026-12-15a) depuis le bloc « COMPTEUR.TOUS » de `assets/pass.js` : à l'activation d'un code (refusé = rien gardé, message « déjà utilisé sur 2 appareils » / « bloqué pour 7 jours ») et à chaque revérification (refusé / bloqué = code effacé de l'appareil) ; Pass de 24 h compté par le réglage `compteur` de `pass-reglages.js`. Envoyé : début de l'empreinte du code + numéro d'appareil au hasard + formule. Panne = Pass ouvert. Module chargé à la demande sur les pages sans lui. CSP `connect-src` + `https://pass-compteur.clicvia.com` sur toutes les pages qui chargent pass.js (test). Ligne dans « Comment fonctionne le site ? ».

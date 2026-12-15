@@ -79,11 +79,14 @@
     // même vérification que la case « J'ai un code » ; seul « reseau » est dit « pas de connexion »
     essayerCode: function (code) {
       return activerCode(code).then(function (r) {
-        return r.etat === "ok" || r.etat === "expire" || r.etat === "reseau" ? r : { etat: "inconnu", code: r.code };
+        // COMPTEUR.TOUS (15 décembre 2026) : appareil en trop / code bloqué (refuse, bloque) = dit par le module, Pass pas ouvert
+        return r.etat === "ok" || r.etat === "expire" || r.etat === "reseau" || r.etat === "refuse" || r.etat === "bloque" ? r : { etat: "inconnu", code: r.code };
       });
     },
     // § 87.2 (14/12/2026) : « J'ai payé » touché = Pass ouvert 24 h tout de suite (le module garde « pass-provisoire », pass.js le lit)
     ouvrirProvisoire: function () { majEtatPass(); annoncerPass(); },
+    // COMPTEUR.TOUS (15 décembre 2026) : le Pass de 24 h occupe aussi une place d'appareil (empreinte du code : pass.js ; panne = reste ouvert)
+    compteur: { id: function (code) { return empreinteDuCode(code); }, formule: PASS_COMPTEUR.formule },
     passOuvert: function (r) {
       remettreCommande();
       if (r.etat !== "ok") return;

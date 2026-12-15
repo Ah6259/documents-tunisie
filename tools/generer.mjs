@@ -122,7 +122,7 @@ export function pages(root) {
   ${ANNUAIRE[d.slug].map((x, i) => lienAnnuaire(d.slug, x, i)).join("\n  ")}
   <p class="note">${bi("Annuaire gratuit par gouvernorat, sans classement ni recommandation.", "دليل مجاني حسب الولاية، دون ترتيب ولا توصية.")}</p>
 </aside>\n` : "";
-  const CSP = `default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: ${COMPTEUR}; connect-src 'self' ${COMPTEUR} ${FORMSPREE} ${EMAIL_API}; object-src 'none'; base-uri 'self'; form-action 'self' ${FORMSPREE}; upgrade-insecure-requests`;
+  const CSP = `default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: ${COMPTEUR}; connect-src 'self' ${COMPTEUR} https://pass-compteur.clicvia.com ${FORMSPREE} ${EMAIL_API}; object-src 'none'; base-uri 'self'; form-action 'self' ${FORMSPREE}; upgrade-insecure-requests`;
 
   // SEO (08/11/2026, plan d'Ahmed pour tous les sites) : Google coupe les titres vers 60-70 caractères et les descriptions vers 160 :
   // le suffixe « – نماذج… » / « | … » saute si le titre dépasse, puis coupe à un séparateur ; description coupée en fin de phrase
@@ -484,6 +484,7 @@ ${pied}`;
     <li><b>Chercher un document</b> : la case de recherche de l'accueil comprend aussi les fautes d'orthographe (« au son ») et affiche le nombre de documents trouvés ; les catégories trient la liste.</li>
     <li><b>Remplir un modèle</b> : vous remplissez le formulaire, l'aperçu du document suit votre saisie (bouton « Voir l'aperçu »), puis « Télécharger le PDF » fabrique le PDF dans votre téléphone.</li>
     <li><b>Pass Journée sous le téléchargement</b> : sur chaque modèle, sous « Télécharger le PDF », une phrase propre au document (par exemple « Besoin d'une autre procuration aujourd'hui, ou d'un autre document ? ») mène à la page du Pass Journée (7 DT, tous les documents pendant 24 heures). Les clics vers la page du Pass sont comptés, sans savoir qui clique.</li>
+    <li><b>Un Pass, 2 appareils</b> : un code du Pass Journée s'ouvre sur 2 appareils au plus ; ouvert sur trop d'appareils en peu de temps, il est bloqué 7&nbsp;jours. Pour cela, le site envoie seulement une empreinte du code et un numéro d'appareil tiré au hasard (ni nom, ni téléphone, ni e-mail).</li>
     <li><b>Les grands contrats</b> : vente de voiture, de moto, location de maison, avec toutes les étapes (légalisation, enregistrement, carte grise).</li>
     <li><b>Les étapes après la signature</b> : une rangée d'étapes numérotées en haut, puis le détail de chaque étape (légalisation, enregistrement, administration à contacter, pièces à apporter).</li>
     <li><b>Démarches expliquées</b> : explication seulement, à partir des textes officiels, sans modèle à remplir (divorce, mariage, contrat de travail…).</li>
@@ -503,6 +504,7 @@ ${pied}`;
     <li><b>البحث عن وثيقة</b>: خانة البحث في الصفحة الرئيسية تفهم أيضًا الأخطاء الإملائية («حسب النطق») وتعرض عدد الوثائق؛ والأصناف ترتّب القائمة.</li>
     <li><b>تعمير نموذج</b>: تعمّر الاستمارة، ومعاينة الوثيقة تتبع ما تكتبه (زر «معاينة الوثيقة»)، ثم «تحميل ⁨PDF⁩» يصنع الملف في هاتفك.</li>
     <li><b>باقة اليوم تحت زر التحميل</b>: في كل نموذج، تحت «تحميل ⁨PDF⁩»، جملة خاصة بالوثيقة (مثلا «تحتاج إلى توكيل آخر اليوم، أو إلى وثيقة أخرى؟») تؤدي إلى صفحة باقة اليوم (⁨7⁩ د، كل الوثائق طيلة ⁨24⁩ ساعة). تُحسب النقرات نحو صفحة الباقة دون معرفة من نقر.</li>
+    <li><b>باقة واحدة، جهازان</b>: رمز باقة اليوم يُفتح على جهازين على الأكثر؛ وإذا فُتح على أجهزة كثيرة في وقت قصير يُوقف ⁨7⁩ أيام. لذلك يرسل الموقع بصمة الرمز فقط ورقم جهاز عشوائيًا (لا اسم ولا هاتف ولا بريد).</li>
     <li><b>العقود الكبرى</b>: بيع سيارة أو دراجة نارية، كراء منزل، مع كل المراحل (التعريف بالإمضاء، التسجيل، البطاقة الرمادية).</li>
     <li><b>المراحل بعد الإمضاء</b>: صف مراحل مرقّمة في الأعلى، ثم تفاصيل كل مرحلة (التعريف بالإمضاء، التسجيل، الإدارة المعنية، الوثائق المطلوبة).</li>
     <li><b>إجراءات مشروحة</b>: شرح فقط انطلاقًا من النصوص الرسمية، دون نموذج للتعمير (الطلاق، الزواج، عقد الشغل…).</li>

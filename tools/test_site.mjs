@@ -544,6 +544,46 @@ async function passCommande(w, code, L, nom) {
       /Code accepté/.test(stx.textContent) && garde.code === "ABCD2345" && garde.fin === liste.codes[0].fin && wx.PassJour.actif());
     const pagesPass = ["pass/index.html", "pass/conditions/index.html", "assets/pass.js"].map(lire).join(" ");
     check("Pass : aucun « essai gratuit » annoncé (ce site n'en propose pas)", !/essai gratuit|période d'essai|تجربة مجانية/i.test(pagesPass));
+    // COMPTEUR.TOUS (15 décembre 2026) : 2 appareils au plus par code (compteur pass-compteur.clicvia.com, module commun) ; panne = ouvert
+    { const hh = await EMPREINTE("ABCD2345", sel, tours);
+      const router = (w, reponse) => { w.envoisCompteur = []; const avant = w.fetch;
+        w.fetch = async (u, o) => { if (/pass-compteur\.clicvia\.com/.test(u)) { w.envoisCompteur.push(JSON.parse(o.body)); if (!reponse) throw new Error("panne"); return { ok: true, json: async () => reponse }; } return avant(u, o); }; };
+      const essai = async (reponse, chemin = "pass/index.html", module = false) => {
+        const w = await pagePass(chemin, { horloge: H, liste }); router(w, reponse);
+        if (module) w.eval(lire("assets/pass-commun.js"));          // comme le module chargé à la demande sur une page de modèle
+        const st = await taperCode(w, "abcd-2345");
+        return { w, st, garde: JSON.parse(w.localStorage.getItem("dt-pass-v1") || "null") };
+      };
+      let x = await essai({ etat: "ok", limite: 2 }); const b = x.w.envoisCompteur[0] || {};
+      check("compteur : seulement site + début de l'empreinte du code + appareil au hasard + formule (jamais le code) : " + JSON.stringify(b),
+        x.w.envoisCompteur.length === 1 && b.site === "documents" && b.id === hh.slice(0, 32) && /^[0-9a-f]{32}$/.test(b.appareil) && b.formule === "Pass Journée"
+        && !/ABCD|2345/.test(JSON.stringify(b)) && x.w.localStorage.getItem("pass-appareil") === b.appareil && x.garde && x.garde.code === "ABCD2345");
+      x = await essai({ etat: "refuse", limite: 2 });
+      check("compteur : 3e appareil refusé = Pass NON ouvert, message « déjà utilisé sur 2 appareils »", !x.garde && /err/.test(x.st.className) && /déjà utilisé sur 2 appareils/.test(x.st.textContent) && !x.w.PassJour.actif());
+      x = await essai({ etat: "bloque", limite: 2 });
+      check("compteur : code bloqué = Pass NON ouvert, message « bloqué pour 7 jours »", !x.garde && /bloqué pour 7 jours/.test(x.st.textContent));
+      x = await essai(null);
+      check("compteur en panne : le Pass s'ouvre quand même", x.garde && x.garde.code === "ABCD2345");
+      x = await essai({ etat: "refuse", limite: 2 }, B.slug + "/index.html", true);
+      check("page de modèle (code tapé sous le blocage) : appareil en trop = Pass NON ouvert, message", !x.garde && /déjà utilisé sur 2 appareils/.test(x.st.textContent) && x.w.envoisCompteur.length === 1);
+      x = await essai({ etat: "refuse", limite: 2 }, B.slug + "/index.html", false);
+      check("page de modèle, module impossible à charger : panne = Pass ouvert quand même", x.garde && x.garde.code === "ABCD2345");
+      const y = await pagePass("pass/index.html", { horloge: H, liste });
+      const R = y.PassCommun.reglage.compteur, id = R && await R.id("ABCD-2345");
+      check("Pass de 24 h (§ 87.2) compté aussi : réglage « compteur » (empreinte du code, formule Pass Journée)", R && R.formule === "Pass Journée" && id === hh);
+      router(y, { etat: "refuse", limite: 2 });
+      const ret = await y.PassCommun.reglage.essayerCode("ABCD-2345");
+      check("retour sur pass/ (commande essayée toute seule) : appareil en trop = « refuse » (dit par le module)", ret && ret.etat === "refuse" && !y.localStorage.getItem("dt-pass-v1"));
+      const z = await pagePass(B.slug + "/index.html", { horloge: H, liste, stockage: { "dt-pass-v1": JSON.stringify({ code: "ABCD2345", fin: liste.codes[0].fin, verifie: 0 }) } });
+      await z.PASS_PRET;
+      z.localStorage.setItem("dt-pass-v1", JSON.stringify({ code: "ABCD2345", fin: liste.codes[0].fin, verifie: 0 }));
+      z.PassCommun = { compteur: () => Promise.resolve({ etat: "bloque", limite: 2 }) };
+      await z.eval("reverifierPass()"); await new Promise(r => setTimeout(r, 100));
+      check("revérification sur une page de modèle : code bloqué = effacé de cet appareil", !z.localStorage.getItem("dt-pass-v1") && !z.PassJour.actif());
+      const sans = [];
+      for (const p of readdirSync(root, { recursive: true }).map(q => String(q).replace(/\\/g, "/")).filter(q => q.endsWith(".html") && !/^(node_modules|tools|captures)\//.test(q))) {
+        const tx = lire(p); if (/assets\/pass\.js/.test(tx) && !/connect-src[^;"]*https:\/\/pass-compteur\.clicvia\.com/.test(tx)) sans.push(p); }
+      check("CSP : chaque page qui charge pass.js autorise https://pass-compteur.clicvia.com (connect-src) " + sans.slice(0, 5), sans.length === 0); }
   }
 
   // page pass/ : prix, paiement, WhatsApp, formulaire, conditions
@@ -1095,6 +1135,7 @@ check(`image d'aperçu JPEG < 250 Ko (sinon WhatsApp n'affiche qu'une petite vig
 { const brut = lire("fr/a-propos/index.html"), ap = brut.replace(/<[^>]+>/g, " ").replace(/[\u00a0\u2068\u2069]/g, " ").replace(/\s+/g, " ");
   const acc = lire("index.html"), js = lire("assets/page.js") + lire("assets/modele.js") + lire("assets/pass.js") + lire("tools/generer.mjs");
   const FONCTIONS = [
+    ["compteur d'appareils du Pass (COMPTEUR.TOUS)", /PassCommun\.compteur/.test(lire("assets/pass.js")), /Un Pass, 2 appareils : un code du Pass Journée s'ouvre sur 2 appareils au plus/],
     ["recherche (au son, nombre de résultats) et catégories", /afficherCompte/.test(js) && /id="recherche"/.test(acc), /Chercher un document : la case de recherche[^.]*au son[^.]*nombre de documents/],
     ["remplir un modèle, aperçu et PDF", /voir-apercu/.test(js), /Remplir un modèle : vous remplissez le formulaire, l'aperçu[^.]*Télécharger le PDF/],
     ["grands contrats", existsSync(join(root, "vente-voiture/index.html")), /Les grands contrats : vente de voiture/],
