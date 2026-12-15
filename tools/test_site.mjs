@@ -85,7 +85,8 @@ for (const d of DOCS) {
 check("style : [hidden]{display:none!important} (un élément caché par le JS ne réapparaît jamais à cause d'un display:flex/grid)", /\[hidden\]\{display:none!important\}/.test(lire("assets/style.css").replace(/\s+/g, "")));
 check("exemple jamais imprimé (CSS : impression = #impression seulement, #exemple caché)", /body > \*:not\(#impression\)\{display:none!important\}/.test(lire("assets/style.css")) && /@media print\{#exemple\{display:none!important\}\}/.test(lire("assets/style.css")));
 for (const d of DOCS) check(`${d.slug} : modèle français et arabe`, typeof d.fr === "function" && typeof d.ar === "function" && d.champs.length >= 5);
-check("toutes les sources sont des sites officiels (.gov.tn, organismes publics)", Object.values(SOURCES).every(s => /\.(gov\.tn|tn)\//.test(s.url)));
+// 15/12/2026 : attestation de prise en charge (visa) = pages officielles des ambassades à Tunis (Italie, États-Unis), seules exceptions permises
+check("toutes les sources sont des sites officiels (.gov.tn, organismes publics, ambassades à Tunis)", Object.values(SOURCES).every(s => /\.(gov\.tn|tn)\//.test(s.url) || /^https:\/\/(ambtunisi\.esteri\.it|tn\.usembassy\.gov)\//.test(s.url)));
 
 // ---- 2. Montants en lettres (références vérifiées à la main) ---------------------
 const refs = [[1, "un dinar", "دينار واحد"], [21, "vingt et un dinars", "واحد وعشرون دينارا"], [80, "quatre-vingts dinars", "ثمانون دينارا"],
@@ -234,6 +235,18 @@ for (const slug of HONNEUR) {
     /SPÉCIMEN · نموذج/.test(svgT) && /Dessin original de Documents Tunisie/.test(svgT) && [...Array(14)].every((_, i) => nums.includes(i + 1)) && !/\d{6,}/.test(svgT.replace(/<[^>]+>/g, " ")));
 }
 check("mariage : second lien vers l'annuaire des prestataires de mariage", /href="https:\/\/mariage\.clicvia\.com\/"[^>]*data-annuaire="lien-mariage\/mariage"/.test(lire("fr/mariage/index.html")));
+// 15/12/2026 (relier les sites) : un lien vers Ma voiture ou Visa Tunisie, une fois par page, dans la langue de la page, clic compté lien-site-<cible>/<slug>
+for (const [slug, fr, ar] of [["vente-voiture", "https://voiture.clicvia.com/achat-vente/", "https://voiture.clicvia.com/ar/achat-vente/"],
+  ["vente-moto", "https://voiture.clicvia.com/", "https://voiture.clicvia.com/ar/"],
+  ["procuration-conduite-vehicule", "https://voiture.clicvia.com/echeances/", "https://voiture.clicvia.com/ar/echeances/"],
+  ["attestation-de-prise-en-charge", "https://visa.clicvia.com/", "https://visa.clicvia.com/"], ["autorisation-de-voyage-mineur", "https://visa.clicvia.com/", "https://visa.clicvia.com/"]]) {
+  const cible = fr.includes("visa") ? "visa" : "voiture", motif = new RegExp(`href="https://${cible}\\.clicvia\\.com/`, "g");
+  const enFr = lire(`fr/${slug}/index.html`), enAr = lire(`${slug}/index.html`);
+  check(`${slug} : un seul lien vers ${cible}.clicvia.com (FR ${fr}, AR ${ar}), clic compté lien-site-${cible}/${slug}`,
+    (enFr.match(motif) || []).length === 1 && (enAr.match(motif) || []).length === 1
+    && enFr.includes(`href="${fr}" rel="noopener noreferrer" target="_blank" data-annuaire="lien-site-${cible}/${slug}"`)
+    && enAr.includes(`href="${ar}" rel="noopener noreferrer" target="_blank" data-annuaire="lien-site-${cible}/${slug}"`));
+}
 check("aucun PDF ne contient l'adresse des annuaires", DOCS.every(d => ["fr", "ar"].every(L => !/avocats-notaires-tunisie|mariage-tunisie|comptables-tunisie|outils-pratiques|clicvia\.com/.test(M.feuille(d, valeursEx(d), L)))));
 {
   const w = await page("index.html"), doc = w.document;

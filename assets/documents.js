@@ -23,6 +23,8 @@ const SOURCES = {
   bts: { fr: "Banque tunisienne de solidarité (BTS) : lancement du crédit sur l'honneur", ar: "البنك التونسي للتضامن: انطلاق القرض على الشرف", url: "https://www.bts.com.tn/actualites/la-bts-lance-le-dispositif-du-credit-sur-lhonneur-MTA" },
   inai: { fr: "Instance d'accès à l'information (INAI) : droit d'accès, recours, requêtes", ar: "هيئة النفاذ إلى المعلومة: الحق في النفاذ، التظلم، الدعاوى", url: "https://www.inai.tn/" },
   pm_acces: { fr: "Présidence du gouvernement : formulaires officiels de demande d'accès à l'information et de recours", ar: "رئاسة الحكومة: المطبوعات الرسمية لمطلب النفاذ إلى المعلومة والتظلم", url: "https://www.pm.gov.tn/sites/default/files/2022-02/3-demande-acces.pdf" },
+  ambassade_italie: { fr: "Ambassade d'Italie à Tunis : choisir son visa et les documents demandés", ar: "سفارة إيطاليا بتونس: اختيار التأشيرة والوثائق المطلوبة", url: "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/scegli-il-visto-corretto-in-base-alle-tue-esigenze-e-controlla-quali-sono-i-documenti-necessari/" },
+  ambassade_usa: { fr: "Ambassade des États-Unis à Tunis : visas pour non-immigrants", ar: "سفارة الولايات المتحدة بتونس: تأشيرات غير المهاجرين", url: "https://tn.usembassy.gov/fr/visas-fr/visas-pour-non-immigrants/" },
   opf: { fr: "Ministère des Domaines de l'État et des Affaires foncières (Office national de la propriété foncière : titres fonciers)", ar: "وزارة أملاك الدولة والشؤون العقارية (الديوان الوطني للملكية العقارية: الرسوم العقارية)", url: "https://www.domainetat.tn/" }
 };
 
@@ -639,6 +641,72 @@ ${faitAR(v)}${signe("إمضاء الولي<br><small>معرف به</small>")}`,
     { fr: ["Et pour faire le passeport de l'enfant ?", "C'est une autre autorisation, déposée avec la demande de passeport : renseignez-vous au poste de police ou à la municipalité de votre lieu de résidence."], ar: ["وماذا عن استخراج جواز سفر الطفل؟", "هو ترخيص آخر يُقدم مع مطلب جواز السفر: استفسر بمركز الأمن أو بالبلدية بمكان إقامتك."] }
   ],
   sources: ["interieur", "legislation", "portail"]
+},
+/* ======================================================================= 6 bis (15/12/2026, demande d'Ahmed : relier visa.clicvia.com et Documents)
+   Attestation de prise en charge pour un dossier de visa. Lu le 15/12/2026 : fiche officielle de l'ambassade d'Italie à Tunis (mineurs et étudiants
+   voyageant avec des tiers : « documents attestant des ressources financières des parents ») ; ambassade des États-Unis à Tunis (preuves de la prise
+   en charge des frais) ; ambassade d'Allemagne (la prise en charge par une personne qui vit en Allemagne = « Verpflichtungserklärung », faite là-bas).
+   Aucune liste officielle lue ne dit si la signature doit être légalisée : « Si on vous la demande » + « À vérifier ». */
+{
+  slug: "attestation-de-prise-en-charge", cat: "famille", rang: 6.5,
+  motscles: { fr: "prise en charge visa garant engagement financier parent frais de voyage séjour consulat étudiant", ar: "تكفل التزام بالتكفل كفالة تأشيرة فيزا مصاريف السفر الإقامة القنصلية ولي" },
+  titre: { fr: "Attestation de prise en charge (visa)", ar: "شهادة تكفّل بمصاريف السفر (تأشيرة)" },
+  court: { fr: "Un proche s'engage à payer les frais du voyage et du séjour d'un demandeur de visa.", ar: "يلتزم قريب بدفع مصاريف سفر وإقامة طالب التأشيرة." },
+  bref: { fr: "Un parent ou un proche qui vit en Tunisie atteste qu'il paie les frais de voyage et de séjour d'une personne qui demande un visa (étudiant, enfant, conjoint ou parent sans revenu). Le consulat demande aussi les preuves de ses revenus.",
+          ar: "يشهد ولي أو قريب مقيم بتونس بأنه يتكفل بمصاريف سفر وإقامة شخص يطلب تأشيرة (طالب، طفل، زوج أو ولي دون دخل). وتطلب القنصلية أيضا ما يثبت مداخيله." },
+  legal: { legalisation: "parfois", enregistrement: "non", cout: { fr: "Modèle gratuit. Légalisation éventuelle : à vérifier à la municipalité.", ar: "النموذج مجاني. التعريف بالإمضاء إن طُلب: يُتثبت من معاليمه بالبلدية." },
+           delai: { fr: "À joindre au dossier de visa, avec des dates de voyage précises.", ar: "يُرفق بملف التأشيرة، مع تواريخ سفر دقيقة." } },
+  // exemple affiché avant le formulaire (données FICTIVES ; [fr, ar] ou valeur commune ; champ absent = son « ex »)
+  exemple: { g_nom: ["Mohamed Ben Salah", "محمد بن صالح"], g_cin: "0XXXXXXX", g_adresse: ["12 rue de Marseille, Tunis", "12 نهج مرسيليا، تونس"], g_prof: ["commerçant", "تاجر"],
+             b_nom: ["Yasmine Ben Salah", "ياسمين بن صالح"], lien: ["fille", "ابنة"], b_naissance: "2004-04-12", b_doc: "NXXXXXXX",
+             destination: ["France", "فرنسا"], motif: ["tourisme", "سياحة"], depart: "2027-07-01", retour: "2027-07-20", frais: "tous", lieu: ["Tunis", "تونس"], date: "2026-12-15" },
+  champs: [
+    groupe("Vous (qui payez)", "أنت (المتكفّل)"), nom("g_nom"), cin("g_cin"), adresse("g_adresse"),
+    c("g_prof", "Votre profession", "مهنتك", ["commerçant", "تاجر"], { opt: true }),
+    groupe("La personne qui voyage", "الشخص المسافر"), nom("b_nom", ["Yasmine Ben Salah", "ياسمين بن صالح"]),
+    c("lien", "Lien de parenté (elle est votre…)", "صلة القرابة (هو/هي…)", ["fille", "ابنة"]),
+    date("b_naissance", "Date de naissance", "تاريخ الولادة", { opt: true, ex: "2004-04-12" }),
+    c("b_doc", "N° de passeport du voyageur (si le consulat le demande)", "عدد جواز سفر المسافر (إذا طلبته القنصلية)", "N1234567", { opt: true }),
+    groupe("Le voyage", "السفر"),
+    c("destination", "Pays de destination", "بلد الوجهة", ["France", "فرنسا"]),
+    c("motif", "Motif du voyage", "سبب السفر", ["tourisme", "سياحة"], { opt: true }),
+    date("depart", "Date de départ", "تاريخ الذهاب", { ex: "2027-07-01" }), date("retour", "Date de retour", "تاريخ العودة", { ex: "2027-07-20" }),
+    choix("frais", "Vous payez", "تتكفل بـ", [{ v: "tous", fr: "tous les frais (voyage et séjour)", ar: "كل المصاريف (السفر والإقامة)" },
+                                            { v: "sejour", fr: "les frais du séjour seulement", ar: "مصاريف الإقامة فقط" }]),
+    ...fin()
+  ],
+  fr: v => `<h1 class="d-titre">ATTESTATION DE PRISE EN CHARGE</h1>
+<p>Je soussigné(e), ${idFR(v, "g_")}${v.has("g_prof") ? `, de profession ${v("g_prof")}` : ""},</p>
+<p>atteste sur l'honneur prendre en charge ${v("b_nom")}${v.has("b_naissance") ? `, né(e) le ${v("b_naissance")}` : ""}${v.has("b_doc") ? `, titulaire du passeport n° ${v("b_doc")}` : ""} (lien de parenté : ${v("lien")}),</p>
+<p>pendant son voyage à destination de : ${v("destination")}${v.has("motif") ? ` (motif : ${v("motif")})` : ""}, du ${v("depart")} au ${v("retour")}.</p>
+<p>${v.is("frais", "sejour") ? "Je m'engage à payer tous les frais de son séjour : hébergement, nourriture et déplacements sur place." : "Je m'engage à payer tous les frais de ce voyage et de ce séjour : transport, hébergement, nourriture, assurance voyage et, si nécessaire, rapatriement."}</p>
+<p>La présente attestation est établie pour servir et valoir ce que de droit, notamment auprès du consulat.</p>
+${faitFR(v)}${signe("Signature de la personne qui prend en charge<br><small>signature légalisée si demandée</small>")}`,
+  ar: v => `<h1 class="d-titre">شهادة تكفّل</h1>
+<p>أنا الممضي(ة) أسفله ${idAR(v, "g_")}${v.has("g_prof") ? `، المهنة: ${v("g_prof")}` : ""}،</p>
+<p>أشهد على شرفي أنني أتكفل بـ${v("b_nom")}${v.has("b_naissance") ? `، المولود(ة) في ${v("b_naissance")}` : ""}${v.has("b_doc") ? `، صاحب(ة) جواز السفر عدد ${v("b_doc")}` : ""} (صلة القرابة: ${v("lien")})،</p>
+<p>طيلة سفره (سفرها) إلى: ${v("destination")}${v.has("motif") ? ` (سبب السفر: ${v("motif")})` : ""}، من ${v("depart")} إلى ${v("retour")}.</p>
+<p>${v.is("frais", "sejour") ? "وألتزم بدفع كل مصاريف إقامته (إقامتها): السكن والأكل والتنقل هناك." : "وألتزم بدفع كل مصاريف هذا السفر وهذه الإقامة: النقل والسكن والأكل وتأمين السفر، وعند الاقتضاء مصاريف الإرجاع إلى الوطن."}</p>
+<p>وسُلّمت هذه الشهادة للإدلاء بها عند الاقتضاء، ولا سيما لدى القنصلية.</p>
+${faitAR(v)}${signe("إمضاء المتكفّل<br><small>معرف به إذا طُلب ذلك</small>")}`,
+  etapes: [ETAPE_REMPLIR, ETAPE_IMPRIMER(2),
+    { ic: "municipalite", fr: ["Légaliser si l'organisme le demande", "Si le consulat ou le centre de dépôt le demande : à la municipalité, en personne, avec votre CIN originale. Vous signez devant l'agent."], ar: ["التعريف بالإمضاء إذا طلبته الجهة", "بالبلدية، شخصيا، مع بطاقة التعريف الأصلية. تمضي أمام العون."] },
+    { ic: "remettre", fr: ["Joindre au dossier de visa", "Avec la copie de votre CIN et les preuves de vos revenus (relevés bancaires des 3 derniers mois, fiches de paie ou attestation de salaire)."], ar: ["إرفاقها بملف التأشيرة", "مع نسخة من بطاقة تعريفك وما يثبت مداخيلك (كشوفات الحساب البنكي للأشهر الثلاثة الأخيرة، بطاقات الأجر أو شهادة في الأجر)."] }],
+  pieces: { fr: ["CIN originale de la personne qui paie (légalisation) et sa copie", "Relevés bancaires des 3 derniers mois de la personne qui paie", "Preuve de ses revenus : fiches de paie, attestation de salaire, registre de commerce ou pension de retraite", "Preuve du lien de parenté (extrait de naissance, livret de famille) : souvent demandée"],
+            ar: ["بطاقة التعريف الأصلية للمتكفّل (للتعريف بالإمضاء) ونسخة منها", "كشوفات الحساب البنكي للمتكفّل للأشهر الثلاثة الأخيرة", "ما يثبت مداخيله: بطاقات الأجر، شهادة في الأجر، السجل التجاري أو جراية التقاعد", "ما يثبت القرابة (مضمون ولادة، دفتر عائلي): يُطلب غالبا"] },
+  ou: { fr: [LEG_OU.fr, "Consulat ou centre de dépôt des demandes de visa du pays de destination"], ar: [LEG_OU.ar, "قنصلية بلد الوجهة أو مركز إيداع مطالب التأشيرة"] },
+  pieges: { fr: ["Une prise en charge sans preuves de revenus ne sert à rien : joignez toujours les relevés bancaires de la personne qui paie.", "Pour l'Allemagne, la prise en charge par une personne qui vit en Allemagne se fait par un engagement officiel signé là-bas (« Verpflichtungserklärung ») : ce modèle ne le remplace pas.", "Pour la France, l'hébergement chez un proche en France se prouve par une « attestation d'accueil » faite en mairie, en France."],
+            ar: ["التكفل دون ما يثبت المداخيل لا يفيد: أرفق دائما كشوفات الحساب البنكي للمتكفّل.", "بالنسبة إلى ألمانيا، يتم تكفل شخص مقيم بألمانيا بالتزام رسمي يُمضى هناك («Verpflichtungserklärung»): هذا النموذج لا يعوضه.", "بالنسبة إلى فرنسا، تثبت الإقامة عند قريب في فرنسا بـ«شهادة استقبال» تُستخرج من البلدية في فرنسا."] },
+  averifier: { fr: ["Légalisation de la signature : aucune liste officielle lue (15/12/2026) ne dit si elle est obligatoire ; demandez au consulat ou au centre de dépôt."], ar: ["التعريف بالإمضاء: لا تذكر أي قائمة رسمية اطلعنا عليها (15/12/2026) إن كان إجباريا؛ اسأل القنصلية أو مركز الإيداع."] },
+  faq: [
+    { fr: ["Qui peut signer une attestation de prise en charge ?", "Un parent ou un proche (père, mère, conjoint, frère, sœur…) qui a des revenus et qui paie le voyage. Il joint ses relevés bancaires et les preuves de ses revenus."],
+      ar: ["من يمكنه إمضاء شهادة التكفل؟", "ولي أو قريب (أب، أم، زوج، أخ، أخت…) له دخل ويدفع مصاريف السفر. ويرفق كشوفات حسابه البنكي وما يثبت مداخيله."] },
+    { fr: ["Faut-il légaliser la prise en charge ?", "Souvent oui, à la municipalité, mais les listes officielles ne le disent pas toutes : demandez au consulat ou au centre de dépôt."],
+      ar: ["هل يجب التعريف بإمضاء شهادة التكفل؟", "غالبا نعم، بالبلدية، لكن القوائم الرسمية لا تذكر ذلك كلها: اسأل القنصلية أو مركز الإيداع."] },
+    { fr: ["Un enfant mineur voyage avec quelqu'un d'autre : que faut-il ?", "En plus de la prise en charge, une autorisation de voyage signée par les parents (signature légalisée) : voir le modèle d'autorisation de voyage d'un mineur."],
+      ar: ["طفل قاصر يسافر مع شخص آخر: ماذا يلزم؟", "إضافة إلى التكفل، ترخيص في السفر يمضيه الوليان (معرف بالإمضاء): انظر نموذج الترخيص في سفر قاصر."] }
+  ],
+  sources: ["ambassade_italie", "ambassade_usa", "portail"]
 },
 /* ======================================================================= 7 */
 {
@@ -2066,6 +2134,7 @@ const ETAPES_COURTES = {
   "Chacun garde un original": ["Originaux", "الأصول"],
   "Le mandataire fait la démarche": ["Le mandataire", "الوكيل"],
   "Joindre les justificatifs": ["Justificatifs", "المؤيدات"],
+  "Joindre au dossier de visa": ["Dossier de visa", "ملف التأشيرة"],
   "Signer au moment du paiement": ["Signer", "الإمضاء"],
   "Classer les reçus": ["Classer", "الحفظ"],
   "Envoyer ou déposer": ["Envoyer", "الإرسال"],

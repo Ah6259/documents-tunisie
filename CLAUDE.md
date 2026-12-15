@@ -377,3 +377,11 @@ Les pages brutes arrivent dans `alerte-concours-tunisie/donnees/aneti/` : ce sit
 
 ## 15/12/2026 — COMPTEUR.TOUS : 2 appareils au plus par code (§ 77, oui d'Ahmed)
 - Compteur GRATUIT https://pass-compteur.clicvia.com (projets-ahmed : `outils communs/pass-compteur/`) appelé par le module commun (`PassCommun.compteur`, version 2026-12-15a) depuis le bloc « COMPTEUR.TOUS » de `assets/pass.js` : à l'activation d'un code (refusé = rien gardé, message « déjà utilisé sur 2 appareils » / « bloqué pour 7 jours ») et à chaque revérification (refusé / bloqué = code effacé de l'appareil) ; Pass de 24 h compté par le réglage `compteur` de `pass-reglages.js`. Envoyé : début de l'empreinte du code + numéro d'appareil au hasard + formule. Panne = Pass ouvert. Module chargé à la demande sur les pages sans lui. CSP `connect-src` + `https://pass-compteur.clicvia.com` sur toutes les pages qui chargent pass.js (test). Ligne dans « Comment fonctionne le site ? ».
+
+## 15/12/2026 — Relier les sites (LIENS.SITES) + nouveau modèle « Attestation de prise en charge (visa) »
+- Nouveau modèle `attestation-de-prise-en-charge` (famille, FR + AR, ligne `AUTRE`, étape courte « Dossier de visa ») : un proche en Tunisie paie le voyage
+  et le séjour d'un demandeur de visa. Sources : ambassades d'Italie et des États-Unis à Tunis (`ambassade_italie`, `ambassade_usa` : seules sources non .tn
+  permises par le test). Légalisation « Si on vous la demande » + « À vérifier » (aucune liste officielle lue ne la rend obligatoire). N° de passeport facultatif.
+- Encart `#annuaire` : 5e valeur d'une ligne de `ANNUAIRE` = adresse de la page arabe ; lignes vers Ma voiture (vente-voiture -> achat-vente/, vente-moto ->
+  accueil, procuration-conduite-vehicule -> echeances/ ; arabe sous ar/) et Visa Tunisie (prise en charge, autorisation de voyage d'un mineur ; site en
+  français seulement). Clics comptés `lien-site-voiture/<slug>`, `lien-site-visa/<slug>`. Note « Annuaire gratuit… » seulement s'il y a un vrai annuaire. Test dans test_site.mjs.

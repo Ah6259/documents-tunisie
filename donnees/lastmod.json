@@ -1,11 +1,15 @@
 {
  "_version": 2,
  "a-propos/index.html": {
-  "empreinte": "694d8d08508efddc",
+  "empreinte": "36d6701e80d79963",
   "date": "2026-12-15"
  },
  "attestation-d-hebergement/index.html": {
   "empreinte": "89caae62ff8dc451",
+  "date": "2026-12-15"
+ },
+ "attestation-de-prise-en-charge/index.html": {
+  "empreinte": "3532ea2468f0d3ea",
   "date": "2026-12-15"
  },
  "attestation-de-travail/index.html": {
@@ -13,7 +17,7 @@
   "date": "2026-12-15"
  },
  "autorisation-de-voyage-mineur/index.html": {
-  "empreinte": "e3e1a6d8026d8f28",
+  "empreinte": "fa401f568e5c4f28",
   "date": "2026-12-15"
  },
  "bail-commercial/index.html": {
@@ -29,7 +33,7 @@
   "date": "2026-12-15"
  },
  "declaration-sur-l-honneur/index.html": {
-  "empreinte": "3e612e8ac7f05cd1",
+  "empreinte": "3880f619b117ea9a",
   "date": "2026-12-15"
  },
  "demande-acces-information/index.html": {
@@ -61,15 +65,19 @@
   "date": "2026-12-15"
  },
  "divorce/index.html": {
-  "empreinte": "186729a9fbc0db94",
+  "empreinte": "0bd01d06c5390f3d",
   "date": "2026-12-15"
  },
  "fr/a-propos/index.html": {
-  "empreinte": "e9f02fac016b6f73",
+  "empreinte": "f02f89137290e84c",
   "date": "2026-12-15"
  },
  "fr/attestation-d-hebergement/index.html": {
   "empreinte": "2a318cbf6e235aaf",
+  "date": "2026-12-15"
+ },
+ "fr/attestation-de-prise-en-charge/index.html": {
+  "empreinte": "d39a4127fa2ad18f",
   "date": "2026-12-15"
  },
  "fr/attestation-de-travail/index.html": {
@@ -77,7 +85,7 @@
   "date": "2026-12-15"
  },
  "fr/autorisation-de-voyage-mineur/index.html": {
-  "empreinte": "7c3243483ac1c272",
+  "empreinte": "de3a971ffb6a8836",
   "date": "2026-12-15"
  },
  "fr/bail-commercial/index.html": {
@@ -93,7 +101,7 @@
   "date": "2026-12-15"
  },
  "fr/declaration-sur-l-honneur/index.html": {
-  "empreinte": "e223489c90cc03e6",
+  "empreinte": "5f006668d2e26138",
   "date": "2026-12-15"
  },
  "fr/demande-acces-information/index.html": {
@@ -125,11 +133,11 @@
   "date": "2026-12-15"
  },
  "fr/divorce/index.html": {
-  "empreinte": "900467864c43fad4",
+  "empreinte": "0b8a2a4a8b63f9ad",
   "date": "2026-12-15"
  },
  "fr/index.html": {
-  "empreinte": "19142a826e34cc28",
+  "empreinte": "ffecb1e82ce07390",
   "date": "2026-12-15"
  },
  "fr/lettre-de-demission/index.html": {
@@ -145,7 +153,7 @@
   "date": "2026-12-15"
  },
  "fr/mariage/index.html": {
-  "empreinte": "17d876039ad946b6",
+  "empreinte": "29b77ccb05949fb4",
   "date": "2026-12-15"
  },
  "fr/pass/index.html": {
@@ -157,11 +165,11 @@
   "date": "2026-12-15"
  },
  "fr/procuration-conduite-vehicule/index.html": {
-  "empreinte": "c095962d08d9cc0a",
+  "empreinte": "66071aace5fc0fce",
   "date": "2026-12-15"
  },
  "fr/procuration/index.html": {
-  "empreinte": "3170a545b09a8805",
+  "empreinte": "d335cae39bad879b",
   "date": "2026-12-15"
  },
  "fr/reclamation-administration/index.html": {
@@ -201,15 +209,15 @@
   "date": "2026-12-15"
  },
  "fr/vente-moto/index.html": {
-  "empreinte": "7405ca6ce7cda122",
+  "empreinte": "40ed368c1e9431b3",
   "date": "2026-12-15"
  },
  "fr/vente-voiture/index.html": {
-  "empreinte": "ea5a47233d9d9e51",
+  "empreinte": "159067824dd571b8",
   "date": "2026-12-15"
  },
  "index.html": {
-  "empreinte": "d9f2eea7afd232f3",
+  "empreinte": "d59ca017f2bb6c41",
   "date": "2026-12-15"
  },
  "lettre-de-demission/index.html": {
@@ -225,7 +233,7 @@
   "date": "2026-12-15"
  },
  "mariage/index.html": {
-  "empreinte": "723dfdfe5e15668d",
+  "empreinte": "00097370a573b78a",
   "date": "2026-12-15"
  },
  "pass/index.html": {
@@ -237,11 +245,11 @@
   "date": "2026-12-15"
  },
  "procuration-conduite-vehicule/index.html": {
-  "empreinte": "37b46aa634d205ce",
+  "empreinte": "a4bb2c39c92450d8",
   "date": "2026-12-15"
  },
  "procuration/index.html": {
-  "empreinte": "c2be484444bbeba2",
+  "empreinte": "eecc66e3cc2cf167",
   "date": "2026-12-15"
  },
  "reclamation-administration/index.html": {
@@ -281,11 +289,11 @@
   "date": "2026-12-15"
  },
  "vente-moto/index.html": {
-  "empreinte": "3730103d8776d14c",
+  "empreinte": "bb6c81f543690fcb",
   "date": "2026-12-15"
  },
  "vente-voiture/index.html": {
-  "empreinte": "bd8cb9a868cbd165",
+  "empreinte": "ede85d988b774d7c",
   "date": "2026-12-15"
  },
  "video/index.html": {

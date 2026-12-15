@@ -14,6 +14,7 @@ Langues : arabe à l'adresse principale (https://documents.clicvia.com/…) et f
 ## Modèles à remplir (page française ; la page arabe a le même chemin sans fr/)
 
 - [Modèle d'attestation d'hébergement](https://documents.clicvia.com/fr/attestation-d-hebergement/)
+- [Modèle d'attestation de prise en charge (visa)](https://documents.clicvia.com/fr/attestation-de-prise-en-charge/)
 - [Modèle d'attestation de travail](https://documents.clicvia.com/fr/attestation-de-travail/)
 - [Modèle d'autorisation parentale de voyage d'un mineur](https://documents.clicvia.com/fr/autorisation-de-voyage-mineur/)
 - [Modèle de bail commercial (location d'un local)](https://documents.clicvia.com/fr/bail-commercial/)
