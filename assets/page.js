@@ -277,7 +277,7 @@ window.VIDEO_SITE = {"base": BASE_SITE, "defaut": "ar", "nom": {"fr": "Documents
     var p = location.pathname.replace(/index\.html$/, "");
     var bs = document.querySelector(".btn-video-site");          // page vidéo : « Ouvrir le site » dans la langue choisie
     if (bs) bs.setAttribute("href", S.base + (l === "fr" ? "fr/" : ""));
-    if (p === S.base || p === S.base + "a-propos/" || p === S.base + "fr/" || p === S.base + "fr/a-propos/") {
+    if ((p === S.base || p === S.base + "a-propos/" || p === S.base + "fr/" || p === S.base + "fr/a-propos/") && document.body) {   // body absent (langue posée dans <head>) : fait au DOMContentLoaded
       var b = document.getElementById("lien-video");
       if (!b) {
         b = document.createElement("p"); b.id = "lien-video"; b.className = "lien-video"; b.appendChild(document.createElement("a"));
