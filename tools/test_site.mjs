@@ -667,9 +667,9 @@ async function passCommande(w, code, L, nom) {
     && !doc.getElementById("apres-pass").hidden && pf.hidden);
   await passCommande(w, codeEnvoye, "fr", "Client Factice");
   { const e = emails[0], j = e ? JSON.parse(e[1].body) : {};
-    check("e-mail automatique (FR) : UNE demande à https://api-email.clicvia.com/inscription (POST JSON, keepalive) avec site documents, langue fr, nom, e-mail, CE code de commande et la formule exacte du formulaire",
+    check("e-mail automatique (FR) : UNE demande à https://api-email.clicvia.com/inscription (POST JSON, keepalive) avec site documents, langue fr, nom, e-mail, téléphone, CE code de commande et la formule exacte du formulaire",
       emails.length === 1 && e[0] === "https://api-email.clicvia.com/inscription" && e[1].method === "POST" && /application\/json/.test(e[1].headers["Content-Type"]) && e[1].keepalive === true
-      && Object.keys(j).sort().join() === "code,email,formule,langue,nom,site"
+      && Object.keys(j).sort().join() === "code,email,formule,langue,nom,site,telephone" && j.telephone === "98765432"
       && j.site === "documents" && j.langue === "fr" && j.nom === "Client Factice" && j.email === "client@factice.tn" && j.code === codeEnvoye && j.formule === "Pass Journée - 7 DT - 24 heures");
     check("e-mail automatique (FR) : le JSON envoyé est ACCEPTÉ par le vrai verifier() du service (sites.json « documents » : origine, code XXXX-XXXX, formule, prix 7, lien fr/pass/)", accepteParWorker(j, "fr")); }
   check("CSP des pages du Pass (AR + FR) : connect-src autorise https://api-email.clicvia.com (sinon le navigateur bloque l'e-mail automatique)",
