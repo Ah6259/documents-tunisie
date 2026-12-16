@@ -71,7 +71,7 @@ const SABOTAGES = [
   ["Pass : phrase « numéro de commande… motif du paiement » retirée", d => changer(d, "tools/generer.mjs", 'const PHRASE_CODE = PC("phraseCode")', 'const PHRASE_CODE = bi("Votre code.", "رمزك.")')],
   ["Pass : e-mail automatique coupé (EMAIL_AUTO = false) alors que le service est en marche", d => changer(d, "assets/pass-reglages.js", "emailAuto: true,", "emailAuto: false,")],
   ["Pass : appel au service d'e-mail supprimé", d => changer(d, "assets/pass-commun.js", "envoyerEmail(j);", "")],
-  ["Pass : champ mal nommé dans la demande d'e-mail (« mail » au lieu de « email »)", d => changer(d, "assets/pass-commun.js", "nom: c.nom, email: c.email, code: c.code", "nom: c.nom, mail: c.email, code: c.code")],
+  ["Pass : champ mal nommé dans la demande d'e-mail (« mail » au lieu de « email »)", d => changer(d, "assets/pass-commun.js", "nom: c.nom, email: c.email, telephone: c.tel", "nom: c.nom, mail: c.email, telephone: c.tel")],
   ["Pass : demande d'e-mail sans le tiret du code (refusée par le service)", d => changer(d, "assets/pass-reglages.js", "affiche: function (brut) { return joliCode(brut); }", "affiche: function (brut) { return brut; }")],
   ["Pass : demande d'e-mail avec la mauvaise clé de site", d => changer(d, "assets/pass-reglages.js", "site: \"documents\",", "site: \"documents-tunisie\",")],
   ["Pass : demande d'e-mail envoyée même avec le piège anti-robot rempli", d => changer(d, "assets/pass-commun.js", "if (piege && piege.value) { fini(true); return; }", "")],
