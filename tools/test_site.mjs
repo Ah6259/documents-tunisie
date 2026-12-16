@@ -247,6 +247,34 @@ for (const [slug, fr, ar] of [["vente-voiture", "https://voiture.clicvia.com/ach
     && enFr.includes(`href="${fr}" rel="noopener noreferrer" target="_blank" data-annuaire="lien-site-${cible}/${slug}"`)
     && enAr.includes(`href="${ar}" rel="noopener noreferrer" target="_blank" data-annuaire="lien-site-${cible}/${slug}"`));
 }
+// 16/12/2026 (DOC.PROMESSE) : promesse de vente d'un bien immobilier = grand contrat FR + AR, d'après le COC lu (art. 303-305, 450, 576, 580, 581) ;
+// clauses « arrhes » et « crédit » seulement si remplies ; ce qui n'est pas confirmé (enregistrement de la promesse, rédacteur de l'acte définitif) = « à vérifier »
+{
+  const d = DOCS.find(x => x.slug === "promesse-de-vente-immobiliere");
+  check("promesse de vente : grand contrat (catégorie logement), FR + AR, enregistrement « À vérifier », 3 points « à vérifier » au moins",
+    !!d && d.grand === true && d.cat === "logement" && d.legal.enregistrement === "averifier" && d.averifier.fr.length >= 3
+    && /enregistr/.test(d.averifier.fr[0]) && /rédiger l'acte de vente définitif/.test(d.averifier.fr.join(" ")));
+  if (d) {
+    const ex = L => valeursEx(d, L), sans = (L, k) => Object.assign(ex(L), k);
+    const fr = M.feuille(d, ex("fr"), "fr"), ar = M.feuille(d, ex("ar"), "ar");
+    check("promesse de vente : arrhes d'après les articles 303 à 305 du COC (FR + AR), vente définitive « écrit ayant date certaine » + recette des finances + titre foncier",
+      /articles 303 à 305 du Code des obligations et des contrats/.test(fr) && /للفصول من 303 إلى 305 من مجلة الالتزامات والعقود/.test(ar)
+      && /écrit ayant date certaine et enregistrement à la recette des finances, puis inscription au titre foncier/.test(fr) && /كتب ثابت التاريخ وتسجيل بالقباضة المالية، ثم ترسيم بالرسم العقاري/.test(ar));
+    const fr3 = M.feuille(d, sans("fr", { credit: "oui", credit_date: "2027-02-28" }), "fr");
+    check("promesse de vente : crédit bancaire choisi = article « Crédit bancaire » avec la date limite et le retour des arrhes",
+      /Crédit bancaire<\/b>/.test(fr3) && /28\/02\/2027/.test(fr3) && /et les arrhes lui sont restituées/.test(fr3));
+    const fr2 = M.feuille(d, sans("fr", { arrhes: "", credit: "non", statut: "non", acte_ref: "Acte de vente du 14/02/2010" }), "fr");
+    check("promesse de vente : sans arrhes ni crédit, ni article « Arrhes » ni « Crédit bancaire » ; bien non immatriculé = acte de propriété, pas de titre foncier",
+      !/Arrhes|Crédit bancaire|titre foncier n°/.test(fr2) && /en vertu de l'acte suivant : \u2068?Acte de vente du 14\/02\/2010/.test(fr2) && /Le prix est payé à la signature de l'acte de vente définitif/.test(fr2));
+    const pFr = lire("fr/promesse-de-vente-immobiliere/index.html"), pAr = lire("promesse-de-vente-immobiliere/index.html");
+    check("promesse de vente : pages FR (fr/) et AR (racine), conseil « notaire ou avocat » (article 580), lien « Faire relire » vers l'annuaire, dans le plan du site et « Comment fonctionne le site ? »",
+      /article 580 du Code des obligations et des contrats/.test(pFr) && /الفصل \u2068?580\u2069? من مجلة الالتزامات والعقود/.test(pAr)
+      && pFr.includes('data-annuaire="lien-avocats/promesse-de-vente-immobiliere"') && pAr.includes('data-annuaire="lien-avocats/promesse-de-vente-immobiliere"')
+      && lire("sitemap.xml").includes("https://documents.clicvia.com/fr/promesse-de-vente-immobiliere/") && lire("sitemap.xml").includes("https://documents.clicvia.com/promesse-de-vente-immobiliere/")
+      && /promesse de vente d'un bien immobilier/.test(lire("fr/a-propos/index.html")) && /وعد بالبيع لعقار/.test(lire("a-propos/index.html"))
+      && lire("llms.txt").includes("https://documents.clicvia.com/fr/promesse-de-vente-immobiliere/"));
+  }
+}
 check("aucun PDF ne contient l'adresse des annuaires", DOCS.every(d => ["fr", "ar"].every(L => !/avocats-notaires-tunisie|mariage-tunisie|comptables-tunisie|outils-pratiques|clicvia\.com/.test(M.feuille(d, valeursEx(d), L)))));
 {
   const w = await page("index.html"), doc = w.document;

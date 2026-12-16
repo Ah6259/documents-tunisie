@@ -59,7 +59,7 @@ export function pages(root) {
   };
   const WHATSAPP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>';
   const cat = id => CATEGORIES.find(c => c.id === id);
-  const OUI = { oui: ["Oui", "نعم", "oui"], non: ["Non", "لا", "non"], parfois: ["Si on vous la demande", "عند الطلب", "oui"], possible: ["Facultatif", "اختياري", "oui"] };
+  const OUI = { oui: ["Oui", "نعم", "oui"], non: ["Non", "لا", "non"], parfois: ["Si on vous la demande", "عند الطلب", "oui"], possible: ["Facultatif", "اختياري", "oui"], averifier: ["À vérifier", "يُتثبت منه", "oui"] };
   // GoatCounter : statistiques de visite anonymes, sans cookies (compteur partagé avec les autres sites d'Ahmed)
   const COMPTEUR = "https://prix-eaux-tunisie.goatcounter.com";
   // « Votre avis » (règle d'Ahmed du 05/10/2026 : sur chacun de ses sites) : envoi au clic vers Formspree (assets/avis.js)
@@ -110,7 +110,7 @@ export function pages(root) {
     "vente-voiture": [RELIRE, ["Frais de mutation de la carte grise (ATTT) et papiers à réunir : calcul gratuit", "معاليم نقل ملكية البطاقة الرمادية والوثائق اللازمة: حساب مجاني", VOITURE + "achat-vente/", "lien-site-voiture", VOITURE + "ar/achat-vente/"]],
     "vente-moto": [RELIRE, ["Motos d'occasion : annonces et avis sur le prix (gratuit)", "الدراجات النارية المستعملة: إعلانات ورأي في السعر (مجاني)", VOITURE, "lien-site-voiture", VOITURE + "ar/"]],
     "procuration-conduite-vehicule": [["Vignette, visite technique, assurance : les dates de votre voiture (gratuit)", "معلوم الجولان، الفحص الفني، التأمين: مواعيد سيارتك (مجاني)", VOITURE + "echeances/", "lien-site-voiture", VOITURE + "ar/echeances/"]],
-    "attestation-de-prise-en-charge": [LIEN_VISA], "autorisation-de-voyage-mineur": [LIEN_VISA], "location-maison": [RELIRE], "bail-commercial": [RELIRE], "contrat-de-travail": [RELIRE],
+    "attestation-de-prise-en-charge": [LIEN_VISA], "autorisation-de-voyage-mineur": [LIEN_VISA], "location-maison": [RELIRE], "bail-commercial": [RELIRE], "promesse-de-vente-immobiliere": [RELIRE], "contrat-de-travail": [RELIRE],
     "reconnaissance-de-dette": [["Faire relire ce document par un avocat ou un notaire près de chez vous (annuaire gratuit)", "مراجعة هذه الوثيقة من قبل محام أو عدل إشهاد قريب منك (دليل مجاني)"]],
     "divorce": [["Trouver un avocat près de chez vous (annuaire gratuit)", "إيجاد محام قريب منك (دليل مجاني)"]],
     "traite-lettre-de-change": [["Un doute avant de signer une traite ? Trouver un avocat près de chez vous (annuaire gratuit)", "شك قبل إمضاء كمبيالة؟ إيجاد محام قريب منك (دليل مجاني)"]],
@@ -261,6 +261,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
     "requete-inai-acces-information": ["une autre requête à l'Instance d'accès à l'information", "عريضة أخرى لدى هيئة النفاذ إلى المعلومة"],
     "requisition-immatriculation-fonciere": ["une autre réquisition d'immatriculation", "مطلب تسجيل عقار آخر"],
     "demande-mise-a-jour-titre-foncier": ["une autre demande de mise à jour d'un titre foncier", "مطلب تحيين رسم عقاري آخر"],
+    "promesse-de-vente-immobiliere": ["une autre promesse de vente", "وعد بالبيع آخر"],
     "vente-voiture": ["un autre contrat de vente de voiture", "عقد بيع سيارة آخر"],
     "vente-moto": ["un autre contrat de vente de moto", "عقد بيع دراجة نارية آخر"],
     "location-maison": ["un autre contrat de location", "عقد كراء آخر"],
@@ -494,7 +495,7 @@ ${pied}`;
     <li><b>Remplir un modèle</b> : vous remplissez le formulaire, l'aperçu du document suit votre saisie (bouton « Voir l'aperçu »), puis « Télécharger le PDF » fabrique le PDF dans votre téléphone.</li>
     <li><b>Pass Journée sous le téléchargement</b> : sur chaque modèle, sous « Télécharger le PDF », une phrase propre au document (par exemple « Besoin d'une autre procuration aujourd'hui, ou d'un autre document ? ») mène à la page du Pass Journée (7 DT, tous les documents pendant 24 heures). Les clics vers la page du Pass sont comptés, sans savoir qui clique.</li>
     <li><b>Un Pass, 2 appareils</b> : un code du Pass Journée s'ouvre sur 2 appareils au plus ; ouvert sur trop d'appareils en peu de temps, il est bloqué 7&nbsp;jours. Pour cela, le site envoie seulement une empreinte du code et un numéro d'appareil tiré au hasard (ni nom, ni téléphone, ni e-mail).</li>
-    <li><b>Les grands contrats</b> : vente de voiture, de moto, location de maison, avec toutes les étapes (légalisation, enregistrement, carte grise).</li>
+    <li><b>Les grands contrats</b> : vente de voiture, de moto, location de maison, promesse de vente d'un bien immobilier, avec toutes les étapes (légalisation, enregistrement, carte grise).</li>
     <li><b>Les étapes après la signature</b> : une rangée d'étapes numérotées en haut, puis le détail de chaque étape (légalisation, enregistrement, administration à contacter, pièces à apporter).</li>
     <li><b>Démarches expliquées</b> : explication seulement, à partir des textes officiels, sans modèle à remplir (divorce, mariage, contrat de travail…).</li>
     <li><b>Schéma « case par case »</b> : pour la traite, un dessin SPÉCIMEN explique chaque case à remplir.</li>
@@ -514,7 +515,7 @@ ${pied}`;
     <li><b>تعمير نموذج</b>: تعمّر الاستمارة، ومعاينة الوثيقة تتبع ما تكتبه (زر «معاينة الوثيقة»)، ثم «تحميل ⁨PDF⁩» يصنع الملف في هاتفك.</li>
     <li><b>باقة اليوم تحت زر التحميل</b>: في كل نموذج، تحت «تحميل ⁨PDF⁩»، جملة خاصة بالوثيقة (مثلا «تحتاج إلى توكيل آخر اليوم، أو إلى وثيقة أخرى؟») تؤدي إلى صفحة باقة اليوم (⁨7⁩ د، كل الوثائق طيلة ⁨24⁩ ساعة). تُحسب النقرات نحو صفحة الباقة دون معرفة من نقر.</li>
     <li><b>باقة واحدة، جهازان</b>: رمز باقة اليوم يُفتح على جهازين على الأكثر؛ وإذا فُتح على أجهزة كثيرة في وقت قصير يُوقف ⁨7⁩ أيام. لذلك يرسل الموقع بصمة الرمز فقط ورقم جهاز عشوائيًا (لا اسم ولا هاتف ولا بريد).</li>
-    <li><b>العقود الكبرى</b>: بيع سيارة أو دراجة نارية، كراء منزل، مع كل المراحل (التعريف بالإمضاء، التسجيل، البطاقة الرمادية).</li>
+    <li><b>العقود الكبرى</b>: بيع سيارة أو دراجة نارية، كراء منزل، وعد بالبيع لعقار، مع كل المراحل (التعريف بالإمضاء، التسجيل، البطاقة الرمادية).</li>
     <li><b>المراحل بعد الإمضاء</b>: صف مراحل مرقّمة في الأعلى، ثم تفاصيل كل مرحلة (التعريف بالإمضاء، التسجيل، الإدارة المعنية، الوثائق المطلوبة).</li>
     <li><b>إجراءات مشروحة</b>: شرح فقط انطلاقًا من النصوص الرسمية، دون نموذج للتعمير (الطلاق، الزواج، عقد الشغل…).</li>
     <li><b>رسم «خانة بخانة»</b>: للكمبيالة، رسم «نموذج» يشرح كل خانة.</li>

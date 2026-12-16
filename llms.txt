@@ -32,6 +32,7 @@ Langues : arabe à l'adresse principale (https://documents.clicvia.com/…) et f
 - [Modèle de procuration simple](https://documents.clicvia.com/fr/procuration/)
 - [Modèle de procuration de conduite d'un véhicule](https://documents.clicvia.com/fr/procuration-conduite-vehicule/)
 - [Modèle de réclamation à une administration](https://documents.clicvia.com/fr/reclamation-administration/)
+- [Modèle de promesse de vente d'un bien immobilier](https://documents.clicvia.com/fr/promesse-de-vente-immobiliere/)
 - [Modèle de reconnaissance de dette](https://documents.clicvia.com/fr/reconnaissance-de-dette/)
 - [Modèle de recours auprès du chef de l'organisme (accès à l'information)](https://documents.clicvia.com/fr/recours-acces-information/)
 - [Modèle de reçu de loyer ou reçu d'espèces](https://documents.clicvia.com/fr/recu-de-loyer/)

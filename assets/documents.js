@@ -1880,6 +1880,115 @@ ${faitAR(v)}${signe("المسوّغ<br><small>إمضاء معرف به</small>",
   ],
   sources: ["finances", "legislation", "rne"]
 });
+/* ======================================================================= 20.5 : promesse de vente d'un bien immobilier (16/12/2026,
+   tâche DOC.PROMESSE, « fais tes idées » d'Ahmed). Rédigée d'après le texte du Code des obligations et des contrats LU le 16/12/2026
+   (édition du ministère de la Justice, loi n° 2005-87) : art. 303 à 305 (arrhes), art. 450 (date certaine : enregistrement, légalisation),
+   art. 576 (chose d'autrui), art. 580 (vente parfaite dès l'accord sur la chose et le prix), art. 581 (vente d'immeuble : écrit ayant date
+   certaine, enregistrement à la recette des finances, dispositions spéciales aux immeubles immatriculés) ; Code des droits réels
+   (loi n° 2001-35 : art. 377 nouveau = mentions de l'acte inscrit, art. 387 nouveau = certificat de propriété délivré à toute personne).
+   NON CONFIRMÉ (donc « à vérifier », jamais écrit comme sûr) : enregistrement obligatoire ou non de la promesse et ses droits, qui peut
+   rédiger l'acte définitif d'un bien immatriculé, droits de la vente définitive. Aucun texte copié d'un autre site. */
+const STATUT_FONCIER = [{ v: "tf", fr: "immatriculé (titre foncier)", ar: "مسجل (له رسم عقاري)" }, { v: "non", fr: "non immatriculé", ar: "غير مسجل" }];
+const TYPE_BIEN = [{ v: "appartement", fr: "un appartement", ar: "شقة" }, { v: "maison", fr: "une maison", ar: "منزل" },
+  { v: "terrain", fr: "un terrain", ar: "قطعة أرض" }, { v: "local", fr: "un local", ar: "محل" }];
+DOCS.push({
+  slug: "promesse-de-vente-immobiliere", cat: "logement", grand: true, rang: 20.5,
+  motscles: { fr: "promesse de vente compromis bien immobilier maison appartement terrain arrhes avance achat titre foncier", ar: "وعد بالبيع عقار منزل شقة أرض عربون تسبقة شراء رسم عقاري" },
+  titre: { fr: "Promesse de vente d'un bien immobilier", ar: "وعد بالبيع لعقار" },
+  court: { fr: "Vendeur et acheteur s'engagent sur un bien, un prix et une date, avant l'acte de vente définitif.", ar: "يلتزم البائع والمشتري بعقار وثمن وتاريخ، قبل عقد البيع النهائي." },
+  bref: { fr: "La promesse de vente fixe par écrit le bien, le prix, les arrhes éventuelles et la date limite de l'acte de vente définitif. Signatures légalisées, puis vente définitive : écrit ayant date certaine, enregistrement à la recette des finances et, pour un bien immatriculé, inscription au titre foncier.",
+          ar: "يحدد الوعد بالبيع كتابيا العقار والثمن والعربون عند الاقتضاء والأجل الأقصى لعقد البيع النهائي. يُعرَّف بالإمضاءات، ثم البيع النهائي: كتب ثابت التاريخ، تسجيل بالقباضة المالية، وترسيم بالرسم العقاري بالنسبة إلى العقار المسجل." },
+  legal: { legalisation: "oui", enregistrement: "averifier",
+           cout: AV("Modèle gratuit. Droits d'enregistrement de la promesse et de la vente : À VÉRIFIER à la recette des finances.", "النموذج مجاني. معاليم تسجيل الوعد والبيع: يُتثبت منها بالقباضة المالية."),
+           delai: AV("Date limite de la vente définitive : celle que vous fixez dans la promesse.", "الأجل الأقصى للبيع النهائي: الذي تحددانه في الوعد.") },
+  exemple: { v_nom: ["Mohamed Ben Salah", "محمد بن صالح"], v_cin: "0XXXXXXX", v_adresse: ["12 rue de Marseille, Tunis", "12 نهج مرسيليا، تونس"],
+             a_nom: ["Sami Trabelsi", "سامي الطرابلسي"], a_cin: "1XXXXXXX", a_adresse: ["5 avenue Habib Bourguiba, Sousse", "5 شارع الحبيب بورقيبة، سوسة"],
+             type: "appartement", bien_adresse: ["8 rue des Jasmins, Ariana", "8 نهج الياسمين، أريانة"],
+             bien_desc: ["3 pièces au 2e étage, avec cuisine, salle de bain et une place de parking", "3 غرف بالطابق الثاني، بها مطبخ وبيت استحمام ومأوى سيارة"],
+             superficie: "95", statut: "tf", tf_num: ["XXXXX Ariana", "XXXXX أريانة"], prix: "250000", arrhes: "25000", limite: "2027-03-31",
+             credit: "oui", credit_date: "2027-02-28", frais: "acheteur", lieu: ["Ariana", "أريانة"], date: "2026-12-16" },
+  champs: [
+    groupe("Le vendeur (propriétaire)", "البائع (المالك)"), nom("v_nom"), cin("v_cin"), adresse("v_adresse"),
+    groupe("L'acheteur", "المشتري"), nom("a_nom", ["Sami Trabelsi", "سامي الطرابلسي"]), cin("a_cin"), adresse("a_adresse", ["5 avenue Habib Bourguiba, Sousse", "5 شارع الحبيب بورقيبة، سوسة"]),
+    groupe("Le bien", "العقار"),
+    choix("type", "Type de bien", "نوع العقار", TYPE_BIEN),
+    c("bien_adresse", "Adresse du bien", "عنوان العقار", ["8 rue des Jasmins, Ariana", "8 نهج الياسمين، أريانة"]),
+    c("bien_desc", "Description (pièces, étage, dépendances…)", "الوصف (الغرف، الطابق، الملحقات…)", ["3 pièces au 2e étage, avec cuisine, salle de bain et une place de parking", "3 غرف بالطابق الثاني، بها مطبخ وبيت استحمام ومأوى سيارة"]),
+    c("superficie", "Superficie en m² (facultatif)", "المساحة بالمتر المربع (اختياري)", "95", { opt: true, mode: "numeric", max: 8 }),
+    choix("statut", "Situation foncière", "الوضعية العقارية", STATUT_FONCIER),
+    c("tf_num", "N° du titre foncier (comme sur le certificat de propriété)", "عدد الرسم العقاري (كما في شهادة الملكية)", ["XXXXX Ariana", "XXXXX أريانة"], { si: ["statut", "tf"] }),
+    c("acte_ref", "Acte de propriété du vendeur (nature, date, enregistrement)", "سند ملكية البائع (نوعه، تاريخه، تسجيله)", ["Acte de vente du 14/02/2010 enregistré à la recette des finances de l'Ariana", "عقد بيع مؤرخ في 14/02/2010 مسجل بالقباضة المالية بأريانة"], { si: ["statut", "non"] }),
+    groupe("Le prix et les arrhes", "الثمن والعربون"),
+    c("prix", "Prix de vente (DT)", "ثمن البيع (د.ت)", "250000", { type: "montant" }),
+    c("arrhes", "Arrhes versées à la signature (DT, facultatif)", "العربون المدفوع عند الإمضاء (د.ت، اختياري)", "25000", { type: "montant", opt: true }),
+    groupe("La vente définitive", "البيع النهائي"),
+    date("limite", "Acte de vente définitif signé au plus tard le", "يُمضى عقد البيع النهائي في أجل أقصاه", { ex: "2027-03-31" }),
+    choix("credit", "L'achat dépend-il d'un crédit bancaire ?", "هل يتوقف الشراء على قرض بنكي؟", [{ v: "non", fr: "non", ar: "لا" }, { v: "oui", fr: "oui", ar: "نعم" }]),
+    date("credit_date", "Crédit à obtenir au plus tard le", "يُتحصل على القرض في أجل أقصاه", { ex: "2027-02-28", si: ["credit", "oui"] }),
+    choix("frais", "Frais et droits de la vente définitive à la charge", "مصاريف ومعاليم البيع النهائي على", FRAIS),
+    ...fin()
+  ],
+  fr: v => { let n = 3; const N = () => ++n; return `<h1 class="d-titre">PROMESSE DE VENTE D'UN BIEN IMMOBILIER</h1>
+<p><b>Entre les soussignés :</b></p>
+<p>${idFR(v, "v_")}, ci-après « le vendeur »,</p>
+<p>et ${idFR(v, "a_")}, ci-après « l'acheteur »,</p>
+<p>il a été convenu ce qui suit :</p>
+${art(1, "Objet", `Le vendeur promet de vendre à l'acheteur, qui promet de l'acheter, le bien suivant :`)}<ul class="d-liste"><li>Nature : ${v("type")}${v.has("superficie") ? `, d'une superficie d'environ ${v("superficie")} m²` : ""}</li><li>Adresse : ${v("bien_adresse")}</li><li>Description : ${v("bien_desc")}</li><li>Situation foncière : ${v("statut")}${v.is("statut", "tf") ? `, titre foncier n° ${v("tf_num")}` : ""}</li></ul>
+${art(2, "Propriété du bien", `Le vendeur déclare être propriétaire du bien${v.is("statut", "tf") ? ", inscrit à son nom au titre foncier ci-dessus" : ` en vertu de l'acte suivant : ${v("acte_ref")}`}, et que ce bien n'est grevé d'aucune hypothèque, saisie ou autre charge qu'il n'aurait pas déclarée par écrit à l'acheteur. Il s'engage à ne pas le vendre, le louer ni l'hypothéquer jusqu'à la date prévue à l'article sur la vente définitive.`)}
+${art(3, "Prix", `La vente sera faite au prix de <b>${v("prix")}</b> (${v.lettres("prix")}).${v.has("arrhes") ? "" : " Le prix est payé à la signature de l'acte de vente définitif."}`)}
+${v.has("arrhes") ? art(N(), "Arrhes", `À la signature de la présente promesse, l'acheteur remet au vendeur, qui le reconnaît, la somme de <b>${v("arrhes")}</b> (${v.lettres("arrhes")}) à titre d'arrhes, conformément aux articles 303 à 305 du Code des obligations et des contrats. Ce montant sera déduit du prix à la signature de l'acte de vente définitif, où le reste du prix sera payé. Si la vente n'est pas conclue par la faute de l'acheteur, le vendeur peut retenir les arrhes dans les conditions de l'article 305 du même code. Elles sont restituées à l'acheteur si la promesse est annulée d'un commun accord ou si la vente n'est pas conclue par la faute du vendeur.`) : ""}
+${v.is("credit", "oui") ? art(N(), "Crédit bancaire", `L'acheteur déclare financer l'achat par un crédit bancaire. S'il justifie, au plus tard le ${v("credit_date")}, du refus écrit de ce crédit par sa banque, chacune des parties est libérée de la présente promesse${v.has("arrhes") ? " et les arrhes lui sont restituées" : ""}.`) : ""}
+${art(N(), "Vente définitive", `L'acte de vente définitif sera signé au plus tard le ${v("limite")}. Il sera établi dans les formes prévues par la loi pour la vente d'un immeuble : écrit ayant date certaine et enregistrement à la recette des finances${v.is("statut", "tf") ? ", puis inscription au titre foncier" : ""}. Le bien et ses clés seront remis à l'acheteur à la signature de cet acte.`)}
+${art(N(), "Frais", `Les frais et droits de l'acte de vente définitif sont à la charge ${v("frais")}.`)}
+<p>Fait en trois exemplaires originaux.</p>
+${faitFR(v)}${signe("Le vendeur<br><small>signature légalisée</small>", "L'acheteur<br><small>signature légalisée</small>")}`; },
+  ar: v => { let n = 3; const N = () => ++n; return `<h1 class="d-titre">وعد بالبيع لعقار</h1>
+<p><b>بين الممضين أسفله:</b></p>
+<p>${idAR(v, "v_")}، ويُشار إليه فيما يلي بـ«البائع»،</p>
+<p>و${idAR(v, "a_")}، ويُشار إليه فيما يلي بـ«المشتري»،</p>
+<p>تم الاتفاق على ما يلي:</p>
+${fasl(1, "موضوع الوعد", "يعد البائع ببيع العقار التالي إلى المشتري، الذي يعد بشرائه:")}<ul class="d-liste"><li>النوع: ${v("type")}${v.has("superficie") ? `، مساحته حوالي ${v("superficie")} م²` : ""}</li><li>العنوان: ${v("bien_adresse")}</li><li>الوصف: ${v("bien_desc")}</li><li>الوضعية العقارية: ${v("statut")}${v.is("statut", "tf") ? `، الرسم العقاري عدد ${v("tf_num")}` : ""}</li></ul>
+${fasl(2, "ملكية العقار", `يصرح البائع بأنه مالك العقار${v.is("statut", "tf") ? "، المرسم باسمه بالرسم العقاري المذكور أعلاه" : ` بموجب السند التالي: ${v("acte_ref")}`}، وبأن هذا العقار غير مثقل بأي رهن أو عقلة أو تحمل آخر لم يصرح به كتابيا للمشتري. ويلتزم بعدم بيعه أو كرائه أو رهنه إلى حين التاريخ المحدد بالفصل المتعلق بالبيع النهائي.`)}
+${fasl(3, "الثمن", `يتم البيع بثمن قدره <b>${v("prix")}</b> (${v.lettres("prix")}).${v.has("arrhes") ? "" : " ويُدفع الثمن عند إمضاء عقد البيع النهائي."}`)}
+${v.has("arrhes") ? fasl(N(), "العربون", `عند إمضاء هذا الوعد، يسلّم المشتري إلى البائع، الذي يعترف بقبضه، مبلغا قدره <b>${v("arrhes")}</b> (${v.lettres("arrhes")}) على سبيل العربون، طبقا للفصول من 303 إلى 305 من مجلة الالتزامات والعقود. ويُطرح هذا المبلغ من الثمن عند إمضاء عقد البيع النهائي، حيث يُدفع باقي الثمن. وإذا لم يتم البيع بسبب خطأ المشتري، يجوز للبائع الاحتفاظ بالعربون حسب الشروط الواردة بالفصل 305 من نفس المجلة. ويُرجع العربون إلى المشتري إذا أُلغي الوعد بالتراضي أو إذا لم يتم البيع بسبب خطأ البائع.`) : ""}
+${v.is("credit", "oui") ? fasl(N(), "القرض البنكي", `يصرح المشتري بأنه يموّل الشراء بقرض بنكي. وإذا أدلى، في أجل أقصاه ${v("credit_date")}، برفض كتابي لهذا القرض من بنكه، يتحلل كل طرف من هذا الوعد${v.has("arrhes") ? " ويُرجع إليه العربون" : ""}.`) : ""}
+${fasl(N(), "البيع النهائي", `يُمضى عقد البيع النهائي في أجل أقصاه ${v("limite")}، ويُحرَّر حسب الصيغ التي يقتضيها القانون لبيع العقار: كتب ثابت التاريخ وتسجيل بالقباضة المالية${v.is("statut", "tf") ? "، ثم ترسيم بالرسم العقاري" : ""}. ويُسلَّم العقار ومفاتيحه إلى المشتري عند إمضاء هذا العقد.`)}
+${fasl(N(), "المصاريف", `تحمل مصاريف ومعاليم عقد البيع النهائي على ${v("frais")}.`)}
+<p>حُرّر في ثلاثة نظائر أصلية.</p>
+${faitAR(v)}${signe("البائع<br><small>إمضاء معرف به</small>", "المشتري<br><small>إمضاء معرف به</small>")}`; },
+  etapes: [
+    { ic: "verifier", fr: ["Vérifier le bien et son propriétaire", "Bien immatriculé : demandez à la conservation de la propriété foncière un certificat de propriété récent (propriétaire inscrit, hypothèques). Sinon : l'acte de propriété du vendeur."],
+      ar: ["التثبت من العقار ومن مالكه", "العقار المسجل: اطلب من إدارة الملكية العقارية شهادة ملكية حديثة (المالك المرسم، الرهون). وإلا: سند ملكية البائع."] },
+    ETAPE_REMPLIR, ETAPE_IMPRIMER(3), LEG_DEUX,
+    { ic: "recette", fr: ["Demander à la recette des finances", "Si la promesse doit être enregistrée et combien coûtent les droits (à vérifier sur place)."], ar: ["الاستفسار بالقباضة المالية", "هل يجب تسجيل الوعد وكم تبلغ المعاليم (يُتثبت منها على عين المكان)."] },
+    { ic: "signer", fr: ["Signer l'acte de vente définitif", "Avant la date prévue : écrit ayant date certaine, enregistrement à la recette des finances et, si le bien est immatriculé, inscription au titre foncier. Faites-le rédiger par un professionnel (notaire ou avocat)."],
+      ar: ["إمضاء عقد البيع النهائي", "قبل التاريخ المحدد: كتب ثابت التاريخ، تسجيل بالقباضة المالية، وترسيم بالرسم العقاري إذا كان العقار مسجلا. اعهد بتحريره إلى مختص (عدل إشهاد أو محام)."] }],
+  pieces: { fr: ["CIN originale du vendeur et de l'acheteur", "Certificat de propriété récent (bien immatriculé) ou acte de propriété du vendeur", "Promesse en 3 exemplaires", "Preuve du paiement des arrhes (chèque ou virement), s'il y en a"],
+            ar: ["بطاقتا التعريف الأصليتان للبائع والمشتري", "شهادة ملكية حديثة (عقار مسجل) أو سند ملكية البائع", "الوعد في 3 نظائر", "ما يثبت دفع العربون (صك أو تحويل)، إن وُجد"] },
+  ou: { fr: [LEG_OU.fr, "Conservation de la propriété foncière (certificat de propriété, titre foncier)", "Recette des finances (enregistrement)"],
+        ar: [LEG_OU.ar, "إدارة الملكية العقارية (شهادة الملكية، الرسم العقاري)", "القباضة المالية (التسجيل)"] },
+  pieges: { fr: ["Quand vendeur et acheteur sont d'accord sur le bien et le prix, la loi peut considérer que la vente est déjà faite (article 580 du Code des obligations et des contrats) : faites relire la promesse par un notaire ou un avocat avant de signer.",
+                 "Si le bien a plusieurs propriétaires (héritiers, époux…), tous doivent signer : la vente de la part d'un autre ne vaut que s'il l'accepte (article 576 du même code).",
+                 "Vérifiez sur un certificat de propriété récent que le vendeur est bien le propriétaire inscrit et qu'il n'y a pas d'hypothèque.",
+                 "Payez les arrhes par chèque ou virement, jamais en liquide sans reçu."],
+            ar: ["عندما يتفق البائع والمشتري على العقار والثمن، قد يعتبر القانون أن البيع قد تم (الفصل 580 من مجلة الالتزامات والعقود): اعرض الوعد على عدل إشهاد أو محام قبل الإمضاء.",
+                 "إذا كان للعقار عدة مالكين (ورثة، زوجان…)، يجب أن يمضي الجميع: بيع منابات الغير لا يصح إلا بموافقته (الفصل 576 من نفس المجلة).",
+                 "تثبت من شهادة ملكية حديثة أن البائع هو المالك المرسم وأنه لا يوجد رهن.",
+                 "ادفع العربون بصك أو بتحويل، ولا تدفعه نقدا دون وصل."] },
+  averifier: { fr: ["La promesse de vente doit-elle être enregistrée, et montant des droits (Code des droits d'enregistrement et de timbre).", "Qui peut rédiger l'acte de vente définitif d'un bien immatriculé et le présenter à l'inscription.", "Montant des droits d'enregistrement de la vente définitive."],
+               ar: ["هل يجب تسجيل الوعد بالبيع، ومبلغ المعاليم (مجلة معاليم التسجيل والطابع الجبائي).", "من يمكنه تحرير عقد البيع النهائي لعقار مسجل وتقديمه للترسيم.", "مبلغ معاليم تسجيل البيع النهائي."] },
+  faq: [
+    { fr: ["Qu'est-ce qu'une promesse de vente immobilière ?", "Un engagement écrit : le vendeur promet de vendre et l'acheteur d'acheter un bien précis, à un prix fixé, avant une date. La vente elle-même est faite ensuite par l'acte de vente définitif."],
+      ar: ["ما هو الوعد بالبيع لعقار؟", "التزام كتابي: يعد البائع بالبيع ويعد المشتري بشراء عقار محدد، بثمن معين، قبل تاريخ محدد. ويتم البيع نفسه بعد ذلك بعقد البيع النهائي."] },
+    { fr: ["Que deviennent les arrhes (العربون) ?", "Elles sont déduites du prix si la vente se fait, et rendues si la promesse est annulée d'un commun accord. Si la vente échoue par la faute de l'acheteur, le vendeur peut les garder (articles 303 à 305 du Code des obligations et des contrats)."],
+      ar: ["ما مصير العربون؟", "يُطرح من الثمن إذا تم البيع، ويُرجع إذا أُلغي الوعد بالتراضي. وإذا لم يتم البيع بسبب خطأ المشتري، يجوز للبائع الاحتفاظ به (الفصول من 303 إلى 305 من مجلة الالتزامات والعقود)."] },
+    { fr: ["Faut-il légaliser la promesse de vente ?", "C'est conseillé : la légalisation des signatures donne à l'acte une date certaine à l'égard des autres personnes (article 450 du Code des obligations et des contrats)."],
+      ar: ["هل يجب التعريف بالإمضاء على الوعد بالبيع؟", "ذلك منصوح به: التعريف بالإمضاءات يعطي للكتب تاريخا ثابتا تجاه الغير (الفصل 450 من مجلة الالتزامات والعقود)."] },
+    { fr: ["Quel texte s'applique à la vente d'un immeuble ?", "Le Code des obligations et des contrats (articles 564 et suivants) : la vente d'un immeuble doit être faite par écrit ayant date certaine et enregistrée à la recette des finances (article 581) ; pour un bien immatriculé, le Code des droits réels (inscription au titre foncier)."],
+      ar: ["ما هو النص المنطبق على بيع عقار؟", "مجلة الالتزامات والعقود (الفصل 564 وما بعده): يجب أن يكون بيع العقار بكتب ثابت التاريخ وأن يُسجل بالقباضة المالية (الفصل 581)؛ وبالنسبة إلى العقار المسجل، مجلة الحقوق العينية (الترسيم بالرسم العقاري)."] }
+  ],
+  sources: ["legislation", "opf", "finances"]
+});
 
 
 /* ---- Démarches expliquées : EXPLICATION SEULEMENT, aucun modèle à remplir (textes officiels vérifiés le 05/10/2026) ----
@@ -2155,6 +2264,9 @@ const ETAPES_COURTES = {
   "Légaliser les signatures": ["Légaliser", "التعريف بالإمضاء"],
   "Enregistrer à la recette des finances": ["Enregistrer", "التسجيل"],
   "Mutation de la carte grise à l'ATTT": ["Carte grise", "البطاقة الرمادية"],
+  "Vérifier le bien et son propriétaire": ["Vérifier", "التثبت"],
+  "Demander à la recette des finances": ["Recette", "القباضة"],
+  "Signer l'acte de vente définitif": ["Acte définitif", "العقد النهائي"],
   "Vérifier la moto et ses papiers": ["Vérifier", "التثبت"],
   "Vérifier le logement et le propriétaire": ["Vérifier", "التثبت"],
   "Chacun garde son exemplaire enregistré": ["Originaux", "النظائر"],

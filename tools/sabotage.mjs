@@ -13,6 +13,9 @@ const changer = (dossier, f, de, vers) => {
   writeFileSync(p, s.replace(de, vers));
 };
 const SABOTAGES = [
+  ["promesse de vente : article des arrhes sans référence au COC", d => changer(d, "assets/documents.js", "à titre d'arrhes, conformément aux articles 303 à 305 du Code des obligations et des contrats.", "à titre d'arrhes.")],
+  ["promesse de vente : enregistrement de la promesse donné comme sûr (« Oui » au lieu de « À vérifier »)", d => changer(d, "assets/documents.js", 'legalisation: "oui", enregistrement: "averifier"', 'legalisation: "oui", enregistrement: "oui"')],
+  ["promesse de vente : article des arrhes écrit même sans arrhes", d => changer(d, "assets/documents.js", '${v.has("arrhes") ? art(N(), "Arrhes"', '${true ? art(N(), "Arrhes"')],
   ["modèle arabe qui oublie le nom du mandataire", d => changer(d, "assets/documents.js", "<p>أوكل بمقتضى هذا ${idAR(v, \"d_\")}،</p>", "<p>أوكل بمقتضى هذا،</p>")],
   ["faute de frappe dans un champ (le document affiche « undefined »)", d => changer(d, "assets/documents.js", "N° d'immatriculation : ${v(\"immat\")}", "N° d'immatriculation : ${v.immat}")],
   ["montant en lettres faux (80 = « quatre-vingt »)", d => changer(d, "assets/modele.js", 'u === 0 ? "quatre-vingts"', 'u === 0 ? "quatre-vingt"')],

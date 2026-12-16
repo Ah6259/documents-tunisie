@@ -385,3 +385,16 @@ Les pages brutes arrivent dans `alerte-concours-tunisie/donnees/aneti/` : ce sit
 - Encart `#annuaire` : 5e valeur d'une ligne de `ANNUAIRE` = adresse de la page arabe ; lignes vers Ma voiture (vente-voiture -> achat-vente/, vente-moto ->
   accueil, procuration-conduite-vehicule -> echeances/ ; arabe sous ar/) et Visa Tunisie (prise en charge, autorisation de voyage d'un mineur ; site en
   français seulement). Clics comptés `lien-site-voiture/<slug>`, `lien-site-visa/<slug>`. Note « Annuaire gratuit… » seulement s'il y a un vrai annuaire. Test dans test_site.mjs.
+
+## 16/12/2026 — DOC.PROMESSE : nouveau grand contrat « Promesse de vente d'un bien immobilier » (« fais tes idées » d'Ahmed)
+- `promesse-de-vente-immobiliere` (logement, `grand: true`, FR sous fr/ + AR à la racine, ligne `AUTRE`, encart « Faire relire » (`RELIRE`), 3 étapes courtes).
+  Écrit d'après le COC LU le 16/12 (édition du ministère de la Justice, loi n° 2005-87) : art. 303-305 (arrhes), 450 (date certaine : légalisation,
+  enregistrement), 576 (chose d'autrui : tous les propriétaires signent), 580 (vente parfaite dès l'accord sur la chose et le prix -> conseil « faire relire »),
+  581 (vente d'immeuble : écrit ayant date certaine, recette des finances, règles des immeubles immatriculés) ; Code des droits réels (loi n° 2001-35 :
+  art. 387 certificat de propriété). Sources affichées : `legislation`, `opf`, `finances`.
+- Laissé « À vérifier » (non confirmé par un texte lu) : enregistrement obligatoire de la promesse et ses droits (nouvelle valeur `averifier` de `OUI`
+  dans generer.mjs -> « Enregistrement : À vérifier »), qui peut rédiger l'acte définitif d'un bien immatriculé, droits de la vente définitive.
+- Clauses « Arrhes » et « Crédit bancaire » seulement si remplies ; bien non immatriculé = acte de propriété du vendeur. Tests « promesse de vente » de
+  test_site.mjs + 3 sabotages (`SABOTAGE=promesse`). llms.txt, plan du site, « Comment fonctionne le site ? » (grands contrats) à jour.
+- Adresses : https://documents.clicvia.com/fr/promesse-de-vente-immobiliere/ (FR) et https://documents.clicvia.com/promesse-de-vente-immobiliere/ (AR)
+  — à relier depuis l'Immobilier côté vendeur (travail de la session Immobilier).

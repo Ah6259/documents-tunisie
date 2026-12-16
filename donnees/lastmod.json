@@ -1,12 +1,12 @@
 {
  "_version": 2,
  "a-propos/index.html": {
-  "empreinte": "36d6701e80d79963",
-  "date": "2026-12-15"
+  "empreinte": "d2830f6863b10998",
+  "date": "2026-12-16"
  },
  "attestation-d-hebergement/index.html": {
-  "empreinte": "89caae62ff8dc451",
-  "date": "2026-12-15"
+  "empreinte": "e23bb5201378e9dc",
+  "date": "2026-12-16"
  },
  "attestation-de-prise-en-charge/index.html": {
   "empreinte": "3532ea2468f0d3ea",
@@ -21,8 +21,8 @@
   "date": "2026-12-15"
  },
  "bail-commercial/index.html": {
-  "empreinte": "a7568d96360046c9",
-  "date": "2026-12-15"
+  "empreinte": "9f3ea44d3b88e860",
+  "date": "2026-12-16"
  },
  "civp-karama-service-civil/index.html": {
   "empreinte": "0ca3af1ab91564d2",
@@ -57,8 +57,8 @@
   "date": "2026-12-15"
  },
  "demande-mise-a-jour-titre-foncier/index.html": {
-  "empreinte": "e17e72fb5264971c",
-  "date": "2026-12-15"
+  "empreinte": "9d7ec72981df4f56",
+  "date": "2026-12-16"
  },
  "demande-pret-d-honneur/index.html": {
   "empreinte": "f664346e531ffd13",
@@ -69,12 +69,12 @@
   "date": "2026-12-15"
  },
  "fr/a-propos/index.html": {
-  "empreinte": "f02f89137290e84c",
-  "date": "2026-12-15"
+  "empreinte": "ffbe42cca7e4f10b",
+  "date": "2026-12-16"
  },
  "fr/attestation-d-hebergement/index.html": {
-  "empreinte": "2a318cbf6e235aaf",
-  "date": "2026-12-15"
+  "empreinte": "b100fae16b0d1e15",
+  "date": "2026-12-16"
  },
  "fr/attestation-de-prise-en-charge/index.html": {
   "empreinte": "d39a4127fa2ad18f",
@@ -89,8 +89,8 @@
   "date": "2026-12-15"
  },
  "fr/bail-commercial/index.html": {
-  "empreinte": "6b82ded1430caf95",
-  "date": "2026-12-15"
+  "empreinte": "a7013d9a7f076854",
+  "date": "2026-12-16"
  },
  "fr/civp-karama-service-civil/index.html": {
   "empreinte": "4c6d01f3bc46c1be",
@@ -125,8 +125,8 @@
   "date": "2026-12-15"
  },
  "fr/demande-mise-a-jour-titre-foncier/index.html": {
-  "empreinte": "cf23dfd8d95d56b2",
-  "date": "2026-12-15"
+  "empreinte": "3c341f1523e692da",
+  "date": "2026-12-16"
  },
  "fr/demande-pret-d-honneur/index.html": {
   "empreinte": "874a298ce2488066",
@@ -137,7 +137,7 @@
   "date": "2026-12-15"
  },
  "fr/index.html": {
-  "empreinte": "900e29c11b9509d5",
+  "empreinte": "6732f8a7efcf195c",
   "date": "2026-12-16"
  },
  "fr/lettre-de-demission/index.html": {
@@ -149,8 +149,8 @@
   "date": "2026-12-15"
  },
  "fr/location-maison/index.html": {
-  "empreinte": "30b836b2f70bfd61",
-  "date": "2026-12-15"
+  "empreinte": "bb8e534f6639f741",
+  "date": "2026-12-16"
  },
  "fr/mariage/index.html": {
   "empreinte": "29b77ccb05949fb4",
@@ -171,6 +171,10 @@
  "fr/procuration/index.html": {
   "empreinte": "d335cae39bad879b",
   "date": "2026-12-15"
+ },
+ "fr/promesse-de-vente-immobiliere/index.html": {
+  "empreinte": "d600c2d22ec5f17a",
+  "date": "2026-12-16"
  },
  "fr/reclamation-administration/index.html": {
   "empreinte": "732e2537c1e7d75b",
@@ -193,12 +197,12 @@
   "date": "2026-12-15"
  },
  "fr/requisition-immatriculation-fonciere/index.html": {
-  "empreinte": "05425b534ad2582a",
-  "date": "2026-12-15"
+  "empreinte": "c08ef333333fb106",
+  "date": "2026-12-16"
  },
  "fr/resiliation-de-bail/index.html": {
-  "empreinte": "7542dde2fc536d19",
-  "date": "2026-12-15"
+  "empreinte": "7959f18c496829d2",
+  "date": "2026-12-16"
  },
  "fr/resiliation-internet-telephone/index.html": {
   "empreinte": "7f93759361f3061c",
@@ -217,7 +221,7 @@
   "date": "2026-12-15"
  },
  "index.html": {
-  "empreinte": "2f2774cde72b8602",
+  "empreinte": "690d9623be6d6621",
   "date": "2026-12-16"
  },
  "lettre-de-demission/index.html": {
@@ -229,8 +233,8 @@
   "date": "2026-12-15"
  },
  "location-maison/index.html": {
-  "empreinte": "280d8fa3e26a6ada",
-  "date": "2026-12-15"
+  "empreinte": "3670071d086c830e",
+  "date": "2026-12-16"
  },
  "mariage/index.html": {
   "empreinte": "00097370a573b78a",
@@ -251,6 +255,10 @@
  "procuration/index.html": {
   "empreinte": "eecc66e3cc2cf167",
   "date": "2026-12-15"
+ },
+ "promesse-de-vente-immobiliere/index.html": {
+  "empreinte": "27bcde098670c638",
+  "date": "2026-12-16"
  },
  "reclamation-administration/index.html": {
   "empreinte": "562e53f716505252",
@@ -273,12 +281,12 @@
   "date": "2026-12-15"
  },
  "requisition-immatriculation-fonciere/index.html": {
-  "empreinte": "e6c5b6715b54796c",
-  "date": "2026-12-15"
+  "empreinte": "f5a9520b078fe3df",
+  "date": "2026-12-16"
  },
  "resiliation-de-bail/index.html": {
-  "empreinte": "507ad4fb249c8e56",
-  "date": "2026-12-15"
+  "empreinte": "b795671451b36fea",
+  "date": "2026-12-16"
  },
  "resiliation-internet-telephone/index.html": {
   "empreinte": "2a8b790d405d4ec4",
