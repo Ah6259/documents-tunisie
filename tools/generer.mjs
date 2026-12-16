@@ -570,6 +570,7 @@ ${pied}`;
                 "كل الوثائق بصيغة PDF طيلة 24 ساعة، مقابل 7 د. دون باقة، تبقى وثيقة PDF واحدة مجانية كل يوم، وتبقى الصفحات والمراحل مجانية.") });
     s += `\n<main class="wrap chevauche">
 <section class="carte pass-etat" id="pass-etat" role="status" hidden></section>
+<p class="petit lien-code"><a href="#code-acces">${bi("🔑 J'ai déjà un code", "🔑 لدي رمز")}</a></p>
 <section class="carte abo commande-attente" id="commande-attente" hidden>
   <h2>${bi("Votre commande en attente", "طلبك في الانتظار")}</h2>
   <p class="commande-ligne" id="commande-ligne"></p>
