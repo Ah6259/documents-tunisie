@@ -74,7 +74,7 @@
       d.set("code", c.code);
     },
     // ligne prête à coller dans le bouton GitHub « pass » (dépôt privé documents-pass, case « ligne »)
-    pourActiver: function (c) { return "action: paye ; nom: " + c.nom + " ; telephone: " + c.tel + " ; code: " + c.code + " ; email: " + c.email; },
+    pourActiver: function (c) { return "action: paye ; site: documents ; nom: " + c.nom + " ; telephone: " + c.tel + " ; code: " + c.code + " ; email: " + c.email; },
     dejaActif: function (cmd) { var p = lirePass(); return !!(p && p.code === cmd.code && encore(p.fin)); },
     // même vérification que la case « J'ai un code » ; seul « reseau » est dit « pas de connexion »
     essayerCode: function (code) {

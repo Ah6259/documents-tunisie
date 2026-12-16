@@ -663,7 +663,7 @@ async function passCommande(w, code, L, nom) {
   const CODE_JOLI = /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/, codeEnvoye = envois[0] ? envois[0].get("code") : "";
   check("pass/ : demande envoyée à Formspree avec le CODE DE COMMANDE créé au formulaire (8 caractères, même alphabet que les codes d'accès) et la ligne « pour_activer » (code + e-mail) pour le bouton GitHub",
     envois.length === 1 && envois[0].get("site") === "Documents Tunisie" && envois[0].get("telephone") === "98765432" && envois[0].get("email") === "client@factice.tn"
-    && CODE_JOLI.test(codeEnvoye) && envois[0].get("pour_activer") === `action: paye ; nom: Client Factice ; telephone: 98765432 ; code: ${codeEnvoye} ; email: client@factice.tn`
+    && CODE_JOLI.test(codeEnvoye) && envois[0].get("pour_activer") === `action: paye ; site: documents ; nom: Client Factice ; telephone: 98765432 ; code: ${codeEnvoye} ; email: client@factice.tn`
     && !doc.getElementById("apres-pass").hidden && pf.hidden);
   await passCommande(w, codeEnvoye, "fr", "Client Factice");
   { const e = emails[0], j = e ? JSON.parse(e[1].body) : {};
