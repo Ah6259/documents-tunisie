@@ -280,7 +280,7 @@ check("aucun PDF ne contient l'adresse des annuaires", DOCS.every(d => ["fr", "a
   const w = await page("index.html"), doc = w.document;
   check(`accueil : ${TOUS.length} cartes de documents (une par document, contrat et démarche)`, doc.querySelectorAll("[data-cherche]").length === TOUS.length);
   check("accueil : 6 catégories avec icône", doc.querySelectorAll(".cat svg").length === 6);
-  check("accueil : plus de badges sans lien ; « 1 document gratuit par jour, étapes gratuites, sans inscription » dans l'intro (FR + AR)", !doc.querySelector(".confiance, .badge-c") && /1 document gratuit par jour, étapes gratuites, sans inscription/.test(doc.querySelector(".hero").textContent) && /وثيقة مجانية كل يوم، المراحل مجانية، دون تسجيل/.test(lire("index.html")));
+  check("accueil : plus de badges sans lien ; « 1 document gratuit par jour » dans l'intro courte (FR + AR, TITRES.COURTS § 93 : 14 mots au plus)", !doc.querySelector(".confiance, .badge-c") && /1 document gratuit par jour/.test(lire("fr/index.html")) && /وثيقة مجانية كل يوم/.test(lire("index.html")) && ["index.html", "fr/index.html"].every(f => { const m = /<p class="intro">([\s\S]*?)<\/p>/.exec(lire(f)); return m && m[1].replace(/<[^>]+>/g, " ").trim().split(/\s+/).length <= 14 && /<h1>[^]*?<br>[^]*?<\/h1>/.test(lire(f)); }));
   check("accueil : PAS de bouton « Pass Journée » (décision d'Ahmed : le visiteur partirait), aucun lien vers pass/", !doc.querySelector('a[href^="pass/"], a[href*="/pass/"], .btn-pass, .btn-pro') && !/Pass Journée/.test(doc.body.textContent));
   // bouton vers l'annuaire « Avocats et notaires » (demande d'Ahmed du 06/10/2026) : fin de la rangée des catégories, bordure dorée
   const av = doc.querySelector(".cats > a.cat-annuaire");

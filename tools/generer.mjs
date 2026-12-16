@@ -439,9 +439,9 @@ ${pied}`;
       desc: "Modèles tunisiens à remplir sur téléphone : procuration, attestation de travail, demande de congé, autorisation de voyage… 1 PDF gratuit par jour en français ou en arabe, et les étapes officielles gratuites. نماذج بالعربية.",
       chemin: "", racine: "", scripts: ["son.js", "page.js", "avis.js"], jsonld: [faq] });
     s += corpsDebut() + "\n";
-    s += hero({ photo: "accueil", racine: "", h1: bi("Modèles de documents tunisiens à remplir sur téléphone", "نماذج وثائق تونسية تُعمّر من الهاتف"),
-      intro: bi("Remplissez, téléchargez le PDF en français ou en arabe, puis suivez les étapes officielles : municipalité, recette des finances, ATTT… 1 document gratuit par jour, étapes gratuites, sans inscription, rien n'est envoyé.",
-                "عمّر النموذج، حمّل ملف PDF بالعربية أو بالفرنسية، ثم اتبع المراحل الرسمية: البلدية، القباضة المالية، الوكالة الفنية للنقل البري… وثيقة مجانية كل يوم، المراحل مجانية، دون تسجيل، ولا يُرسل أي شيء.") });
+    s += hero({ photo: "accueil", racine: "", h1: `<span data-l="fr">${esc("Modèles de documents tunisiens,")}<br>${esc("à remplir sur téléphone")}</span><span data-l="ar">${esc("نماذج وثائق تونسية،")}<br>${esc("تُعمّر من الهاتف")}</span>`,   // 16/12/2026 TITRES.COURTS (§ 93) : titre en 2 lignes voulues
+      intro: bi("Remplissez, téléchargez le PDF, suivez les étapes officielles. 1 document gratuit par jour.",
+                "عمّر النموذج، حمّل ملف PDF واتبع المراحل الرسمية. وثيقة مجانية كل يوم.") });
     s += `\n<main class="wrap chevauche">
 <div class="recherche">${svg(ICONES.loupe)}<input type="search" id="recherche" aria-label="Rechercher un document" data-ar-aria-label="ابحث عن وثيقة" autocomplete="off"></div>
 <div class="cats">${CATEGORIES.map(k => `<button type="button" class="cat" data-cat="${k.id}">${svg(k.svg)}${bi(k.fr, k.ar)}</button>`).join("")}${LIEN_AVOCATS}</div>
