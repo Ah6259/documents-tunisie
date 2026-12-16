@@ -258,7 +258,7 @@ check("aucun PDF ne contient l'adresse des annuaires", DOCS.every(d => ["fr", "a
   const av = doc.querySelector(".cats > a.cat-annuaire");
   check("accueil : bouton « Avocats et notaires » / « محامون وعدول » à la fin de la rangée des catégories, avec le logo de l'annuaire (copié dans le site)",
     av && av === doc.querySelector(".cats").lastElementChild && av.getAttribute("href") === "https://avocats.clicvia.com/" && /noopener/.test(av.rel)
-    && /Avocats et notaires/.test(av.textContent) && /محامون وعدول/.test(lire("index.html").match(/<a class="cat-annuaire"[\s\S]*?<\/a>/)[0]) && av.querySelector('img[src="../assets/logo-avocats-notaires.svg"]')
+    && /Avocats et notaires/.test(av.textContent) && /محامون وعدول/.test((lire("index.html").match(/<a data-l="ar" class="cat-annuaire" href="https:\/\/avocats\.clicvia\.com\/ar\/"[\s\S]*?<\/a>/) || [""])[0]) && av.querySelector('img[src="../assets/logo-avocats-notaires.svg"]')
     && existsSync(join(root, "assets/logo-avocats-notaires.svg")) && /\.cat-annuaire\{[^}]*border:2px solid #F2B33D/.test(lire("assets/style.css")));
   { let c = null; w.goatcounter = { count: o => { c = o; } }; av.addEventListener("click", e => e.preventDefault()); av.click();
     check("accueil : clic sur « Avocats et notaires » compté anonymement (lien-site/avocats), sans filtrer les catégories", c && c.path === "lien-site/avocats" && c.event === true && !doc.querySelector(".cat.on")); }
@@ -1207,6 +1207,37 @@ check("langue par défaut = ARABE (décision d'Ahmed), seule une langue fr/ar en
   check("DESIGN.1 : liens du pied de page à 44 px à toucher", /footer nav a\{min-height:44px/.test(st));
   check("DESIGN.1 : rangée qui défile estompée au bout (aussi de droite à gauche)", /\.deborde-fin\{[^}]*mask-image/.test(st) && /\[dir="rtl"\] \.deborde-fin/.test(st));
   check("DESIGN.1 : la ligne sous le nom du site passe sur 2 lignes (jamais coupée)", /\.logo-nom small\{white-space:normal;[^}]*-webkit-line-clamp:2/.test(st));
+}
+
+// § 73 (16/12/2026, robot liens-sites de projets-ahmed) : un lien vers un AUTRE de nos sites = même langue que la page
+// (Documents : arabe à la racine, français sous /fr/ ; les autres : arabe sous /ar/ ; annuaires : accueil, gouvernorats, métiers seulement)
+{
+  const ICI73 = "documents.clicvia.com";
+  const AR_SOUS_AR = new Set(["clicvia.com", "immobilier.clicvia.com", "prix-eau.clicvia.com", "hygiene.clicvia.com", "concours.clicvia.com",
+    "appels-offres.clicvia.com", "tendances.clicvia.com", "code.clicvia.com", "outils.clicvia.com", "voiture.clicvia.com", "comptes.clicvia.com", "eau.clicvia.com"]);
+  const ANNU = new Set(["pros.clicvia.com", "auto-ecoles.clicvia.com", "avocats.clicvia.com", "comptables.clicvia.com", "mariage.clicvia.com", "entreprises.clicvia.com"]);
+  const malLangue = (href, l, ici) => {
+    let u; try { u = new URL(href); } catch (e) { return false; }
+    if (u.host === ici || u.search) return false;
+    const p = u.pathname, a = p.startsWith("/ar/"), f = p.startsWith("/fr/");
+    if (u.host === "documents.clicvia.com") return l === "ar" ? f : !f;
+    if (AR_SOUS_AR.has(u.host) || (ANNU.has(u.host) && /^\/(?:ar\/)?(?:(?:gouvernorat|metier|chiffres)\/.*)?$/.test(p))) return l === "ar" ? !a : a;
+    return false;
+  };
+  const mal73 = [];
+  (function voir(d) {
+    for (const n of readdirSync(join(root, d))) {
+      if (["node_modules", ".git", "tools", "donnees", "data"].includes(n)) continue;
+      const p = d ? d + "/" + n : n;
+      if (statSync(join(root, p)).isDirectory()) voir(p);
+      else if (n.endsWith(".html")) {
+        const h = readFileSync(join(root, p), "utf8"), l = ((h.match(/<html\b[^>]*\blang="([a-z]{2})/) || [])[1] || "fr");
+        if (l !== "fr" && l !== "ar") continue;
+        for (const m of h.matchAll(/<a\b[^>]*?\shref="(https:\/\/[^"]+)"/g)) if (malLangue(m[1], l, ICI73)) mal73.push(`${p} -> ${m[1]}`);
+      }
+    }
+  })("");
+  check(`§ 73 : liens vers nos autres sites dans la langue de la page (${mal73.length} : ${mal73.slice(0, 3).join(" ; ")})`, !mal73.length);
 }
 
 console.log(erreurs ? `\n${erreurs} PROBLÈME(S)` : "\nTOUT PASSE");

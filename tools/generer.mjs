@@ -121,7 +121,9 @@ export function pages(root) {
   };
   // Bouton vers l'annuaire « Avocats et notaires » (demande d'Ahmed du 06/10/2026 : liens entre site et moteur), à la fin
   // de la rangée des catégories de l'accueil (+ en-tête et pied dessinés par page.js). Bordure dorée, logo copié dans le site (CSP).
-  const LIEN_AVOCATS = `<a class="cat-annuaire" href="${AVOCATS}" rel="noopener noreferrer" target="_blank" data-annuaire="lien-site/avocats"><img src="assets/logo-avocats-notaires.svg" alt="" width="20" height="20">${bi("Avocats et notaires", "محامون وعدول")}</a>`;
+  // § 73 (16/12/2026, robot liens-sites) : un lien par langue (data-l), la page arabe mène à avocats.clicvia.com/ar/
+  const LIEN_AVOCATS = [["fr", AVOCATS, "Avocats et notaires"], ["ar", AVOCATS + "ar/", "محامون وعدول"]].map(([L, u, t]) =>
+    `<a data-l="${L}" class="cat-annuaire" href="${u}" rel="noopener noreferrer" target="_blank" data-annuaire="lien-site/avocats"><img src="assets/logo-avocats-notaires.svg" alt="" width="20" height="20">${t}</a>`).join("");
   const lienAnnuaire = (slug, [fr, ar, url = AVOCATS, ev = "lien-avocats", urlAr], i) =>
     `<p class="${i ? "annuaire-second" : "annuaire-lien"}">${[["fr", fr, url], ["ar", ar, urlAr || url + "?lang=ar"]].map(([L, t, u]) =>
       `<a data-l="${L}" href="${u}" rel="noopener noreferrer" target="_blank" data-annuaire="${ev}/${slug}">${esc(L === "ar" ? isoler(t) : t)}</a>`).join("")}</p>`;
