@@ -48,6 +48,16 @@ const SITE = "https://documents.clicvia.com/";
   }
   window.T = (fr, ar) => html.lang === "ar" ? ar : fr;
 
+  // sélecteur de langue commun clicvia-ds (§ 91, lot 3, décembre 2026) : « Fr | ع » ; la langue de la page est marquée (aria-current), l'AUTRE
+  // (class="langue", vrai lien vers l'autre adresse) change de langue ; au téléphone, seule l'autre langue reste visible (44 px)
+  function langues() {
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    const autre = FIXE ? (html.dataset.autreLangue || "") : "?lang=" + (html.lang === "ar" ? "fr" : "ar");
+    const lien = (l, court, long) => html.lang === l
+      ? `<a aria-current="true" href="${esc(location.pathname)}" hreflang="${l}" lang="${l}" title="${long}">${court}</a>`
+      : `<a class="langue" href="${esc(autre)}" hreflang="${l}" lang="${l}" title="${long}">${court}</a>`;
+    return `<nav class="ds-langues" aria-label="${T("Langue", "اللغة")}">${lien("fr", "Fr", "Français")}${lien("ar", "ع", "العربية")}</nav>`;
+  }
   function cadre() {
     const e = document.getElementById("entete");
     if (e) e.innerHTML = `
@@ -59,11 +69,12 @@ const SITE = "https://documents.clicvia.com/";
         </a>
         <a class="entete-annuaire" href="https://avocats.clicvia.com/${html.lang === "ar" ? "ar/" : ""}" rel="noopener noreferrer" target="_blank" data-annuaire="lien-site/avocats" aria-label="${T("Avocats et notaires (annuaire gratuit)", "محامون وعدول (دليل مجاني)")}"><img src="${racine}assets/logo-avocats-notaires.svg" alt="" width="22" height="22"><span>${T("Avocats et notaires", "محامون وعدول")}</span></a>
         <button class="partager" type="button" aria-label="${T("Partager cette page", "شارك هذه الصفحة")}" title="${T("Partager", "شارك")}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
-        <button class="langue" type="button" aria-label="${T("Lire en arabe", "Lire en français")}" title="${T("العربية", "Français")}">${T("ع", "Fr")}</button>
+        ${langues()}
       </div>`;
     const p = document.getElementById("pied");
     if (p) p.innerHTML = `
       <div class="wrap">
+        <a class="ds-signature" href="${T("https://clicvia.com/", "https://clicvia.com/ar/")}" rel="noopener">Clicvia</a>
         <div class="pied-logo"><img src="${racine}assets/logo.svg" alt="" width="24" height="24"> ${T("Documents Tunisie", "وثائق تونس")}</div>
         <nav>
           <a href="${site || "./"}">${T("Tous les documents", "كل الوثائق")}</a>
@@ -82,7 +93,7 @@ const SITE = "https://documents.clicvia.com/";
         <p>${T("Les noms et marques cités appartiennent à leurs propriétaires.", "الأسماء والعلامات المذكورة على ملك أصحابها.")}</p>
         <p>© 2026 Documents Tunisie — ${T("tous droits réservés.", "جميع الحقوق محفوظة.")}</p>
       </div>`;
-    document.querySelectorAll(".langue").forEach(b => b.addEventListener("click", () => FIXE ? aller(FIXE === "ar" ? "fr" : "ar") : appliquer(html.lang === "ar" ? "fr" : "ar")));
+    document.querySelectorAll(".langue").forEach(b => b.addEventListener("click", ev => (ev && ev.preventDefault && ev.preventDefault(), 0) || FIXE ? aller(FIXE === "ar" ? "fr" : "ar") : appliquer(html.lang === "ar" ? "fr" : "ar")));
     // bouton Partager (demande d'Ahmed) : menu de partage du téléphone, sinon WhatsApp avec le lien de la page
     document.querySelectorAll(".partager").forEach(b => b.addEventListener("click", async () => {
       const url = location.href.split("#")[0].replace(/[?&]lang=(fr|ar)/, ""), titre = document.title.split(" | ")[0];

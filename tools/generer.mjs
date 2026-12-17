@@ -20,7 +20,7 @@ export function pages(root) {
   const MAJ = lire("assets/page.js").match(/const MAJ = "([\d/]+)"/)[1];
   const URL = "https://documents.clicvia.com/";
   // ?v= : empreinte des fichiers communs (fins de ligne normalisées, pour que Windows et GitHub soient d'accord)
-  const V = createHash("sha256").update(["assets/style.css", "assets/page.js", "assets/modele.js", "assets/documents.js", "assets/avis.js", "assets/pass.js", "assets/son.js", "assets/pass-commun.js", "assets/pass-reglages.js"]
+  const V = createHash("sha256").update(["assets/clicvia-ds/clicvia-ds.css", "assets/style.css", "assets/page.js", "assets/modele.js", "assets/documents.js", "assets/avis.js", "assets/pass.js", "assets/son.js", "assets/pass-commun.js", "assets/pass-reglages.js"]
     .map(f => lire(f).replace(/\r\n/g, "\n")).join("\n")).digest("hex").slice(0, 10);
 
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -130,7 +130,7 @@ export function pages(root) {
   const encartAnnuaire = d => ANNUAIRE[d.slug] ? `<aside class="carte annuaire" id="annuaire">
   ${ANNUAIRE[d.slug].map((x, i) => lienAnnuaire(d.slug, x, i)).join("\n  ")}
 ${ANNUAIRE[d.slug].some(x => !x[4]) ? `  <p class="note">${bi("Annuaire gratuit par gouvernorat, sans classement ni recommandation.", "دليل مجاني حسب الولاية، دون ترتيب ولا توصية.")}</p>\n` : ""}</aside>\n` : "";
-  const CSP = `default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: ${COMPTEUR}; connect-src 'self' ${COMPTEUR} https://pass-compteur.clicvia.com ${FORMSPREE} ${EMAIL_API}; object-src 'none'; base-uri 'self'; form-action 'self' ${FORMSPREE}; upgrade-insecure-requests`;
+  const CSP = `default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: ${COMPTEUR}; connect-src 'self' ${COMPTEUR} https://pass-compteur.clicvia.com ${FORMSPREE} ${EMAIL_API}; object-src 'none'; base-uri 'self'; form-action 'self' ${FORMSPREE}; upgrade-insecure-requests`;
 
   // SEO (08/11/2026, plan d'Ahmed pour tous les sites) : Google coupe les titres vers 60-70 caractères et les descriptions vers 160 :
   // le suffixe « – نماذج… » / « | … » saute si le titre dépasse, puis coupe à un séparateur ; description coupée en fin de phrase
@@ -152,7 +152,7 @@ ${ANNUAIRE[d.slug].some(x => !x[4]) ? `  <p class="note">${bi("Annuaire gratuit 
     // suffixe arabe retiré, ≤ 60 caractères sans coupe au milieu (titreFr de langues.mjs) ; description ≤ 155
     titre = titreFr(titre.replace(/\s+[–—|]\s+[^–—|]*[؀-ۿ][^–—|]*$/, "")); desc = descSeo(desc, 155);
     return `<!doctype html>
-<html translate="no" lang="fr" dir="ltr" data-racine="${racine}">
+<html translate="no" lang="fr" dir="ltr" data-racine="${racine}" class="ds">
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
@@ -180,8 +180,9 @@ ${ANNUAIRE[d.slug].some(x => !x[4]) ? `  <p class="note">${bi("Annuaire gratuit 
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Documents TN">
 <meta name="theme-color" content="#8C2B3A">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;family=Noto+Naskh+Arabic:wght@400;700&amp;display=swap" rel="stylesheet">
+<!-- clicvia-ds (§ 91, lot 3, 17/12/2026) : design system commun de tous les sites Clicvia, police hébergée dans le site (plus de Google Fonts) -->
+<link rel="preload" href="${racine}assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${racine}assets/clicvia-ds/clicvia-ds.css?v=${V}">
 <link rel="stylesheet" href="${racine}assets/style.css?v=${V}">
 ${scripts.map(s => `<script defer src="${racine}assets/${s}?v=${V}"></script>`).join("\n")}
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
@@ -191,7 +192,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
   const corpsDebut = (attrs = "") => `<body${attrs}>
 <header class="entete" id="entete"></header>
 <div class="alerte-age" id="alerte-age" hidden><div class="wrap"></div></div>`;
-  const pied = `<footer id="pied"></footer>\n</body>\n</html>\n`;
+  const pied = `<footer id="pied" class="ds-pied"></footer>\n</body>\n</html>\n`;
   function hero({ photo, racine, fil, h1, intro, pastilles = [] }) {
     const c = CREDITS[photo];
     return `<section class="hero">

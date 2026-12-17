@@ -398,3 +398,10 @@ Les pages brutes arrivent dans `alerte-concours-tunisie/donnees/aneti/` : ce sit
   test_site.mjs + 3 sabotages (`SABOTAGE=promesse`). llms.txt, plan du site, « Comment fonctionne le site ? » (grands contrats) à jour.
 - Adresses : https://documents.clicvia.com/fr/promesse-de-vente-immobiliere/ (FR) et https://documents.clicvia.com/promesse-de-vente-immobiliere/ (AR)
   — à relier depuis l'Immobilier côté vendeur (travail de la session Immobilier).
+- **Design system commun clicvia-ds (§ 91, lot 3, 17/12/2026)** : `assets/clicvia-ds/` = copie du module de projets-ahmed (JAMAIS modifiée ici :
+  `python "outils communs/design-system/synchroniser.py" --site documents`). Gabarit generer.mjs + langues.mjs : `<html class="ds">`, module
+  chargé juste avant style.css (même `?v=`, compté dans l'empreinte), police hébergée (Figtree d'abord en français, Noto Kufi Arabic préchargée
+  sur les pages arabes), plus de Google Fonts (CSP `font-src 'self'`). Seule exception voulue : la feuille du document en arabe garde
+  « Noto Naskh Arabic » SI le téléphone l'a (Android), sinon la police arabe commune — plus rien n'est téléchargé pour elle. Couleur du site =
+  `--p` (bordeaux, clair en sombre) ; arrondis / ombres / polices = jetons `--ds-*` ; sélecteur de langue commun `.ds-langues` « Fr | ع »
+  (page.js) ; pied `.ds-pied` signé Clicvia. Test « clicvia-ds (§ 91) » dans test_site.mjs.

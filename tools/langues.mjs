@@ -120,9 +120,9 @@ const teteLangues = (chemin, L) => `<meta http-equiv="content-language" content=
  *  fabriqué par page.js, y menait : pour Bing les pages fr/ n'avaient aucun lien et la page arabe sortait pour les recherches françaises).
  *  Texte écrit dans la langue de la page (§ 73). */
 function lienAutreLangue(page, fichier, L, vers) {
-  if (!page.includes('<footer id="pied">')) throw new Error(`${fichier} : <footer id="pied"> attendu (lien vers l'autre langue)`);
+  if (!page.includes('<footer id="pied" class="ds-pied">')) throw new Error(`${fichier} : <footer id="pied" class="ds-pied"> attendu (lien vers l'autre langue)`);
   const [hl, txt] = L === "ar" ? ["fr", "هذه الصفحة بالفرنسية"] : ["ar", "Cette page en arabe"];
-  return page.replace('<footer id="pied">', `<p class="autre-langue wrap"><a href="${vers || "./"}" hreflang="${hl}" rel="alternate">${txt}</a></p>\n<footer id="pied">`);
+  return page.replace('<footer id="pied" class="ds-pied">', `<p class="autre-langue wrap"><a href="${vers || "./"}" hreflang="${hl}" rel="alternate">${txt}</a></p>\n<footer id="pied" class="ds-pied">`);
 }
 
 /** Titre français ≤ 60 caractères : d'abord les morceaux superflus, puis une coupe propre (jamais « … » au milieu si évitable). */
@@ -166,7 +166,7 @@ export function attributsLangue(page, lang) {
 export function versions(page, fichier, miroir) {
   const chemin = fichier.replace(/index\.html$/, "");
   const prof = chemin.split("/").filter(Boolean).length;
-  const m = page.match(/<html translate="no" lang="fr" dir="ltr" data-racine="([^"]*)">/);
+  const m = page.match(/<html translate="no" lang="fr" dir="ltr" data-racine="([^"]*)" class="ds">/);
   if (!m) throw new Error(`${fichier} : balise <html translate="no" lang="fr" dir="ltr" data-racine> attendue`);
   const racine = m[1];
   const { titre: titreAr0, desc: descAr0 } = textesArabes(page);
@@ -175,7 +175,9 @@ export function versions(page, fichier, miroir) {
 
   /* ---- arabe (adresse principale) ---- */
   let ar = attributsLangue(retirerLangue(page, "fr"), "ar");
-  ar = ar.replace(m[0], `<html translate="no" lang="ar" dir="rtl" data-racine="${racine}" data-langue-fixe="ar" data-autre-langue="${vers_fr}">`);
+  ar = ar.replace(m[0], `<html translate="no" lang="ar" dir="rtl" data-racine="${racine}" data-langue-fixe="ar" data-autre-langue="${vers_fr}" class="ds">`);
+  // clicvia-ds (§ 91, lot 3) : la page arabe précharge la police arabe commune (Noto Kufi Arabic), pas Figtree
+  ar = ar.replace("assets/clicvia-ds/fonts/figtree-latin.woff2", "assets/clicvia-ds/fonts/noto-kufi-arabic.woff2");
   ar = ar.replace('<link rel="canonical"', teteLangues(chemin, "ar") + '\n<link rel="canonical"');
   ar = lienAutreLangue(ar, fichier, "ar", vers_fr);
   ar = ar.replace('<meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="ar_AR">',
@@ -195,7 +197,7 @@ export function versions(page, fichier, miroir) {
   fr = fr.replace(/\b(href|src|srcset|action|poster)="([^"]*)"/g, (_, nom, val) => `${nom}="${nom === "srcset"
     ? val.split(",").map(s => s.trim()).filter(Boolean).map(s => [unNiveau(s.split(/\s+/)[0], chemin, miroir), ...s.split(/\s+/).slice(1)].join(" ")).join(", ")
     : unNiveau(val, chemin, miroir)}"`);
-  fr = fr.replace(m[0], `<html translate="no" lang="fr" dir="ltr" data-racine="../${racine}" data-site="${racine}" data-langue-fixe="fr" data-autre-langue="${vers_ar}">`);
+  fr = fr.replace(m[0], `<html translate="no" lang="fr" dir="ltr" data-racine="../${racine}" data-site="${racine}" data-langue-fixe="fr" data-autre-langue="${vers_ar}" class="ds">`);
   const urlFr = URL_SITE + "fr/" + chemin;
   fr = fr.replace(/<link rel="canonical" href="[^"]*">/, teteLangues(chemin, "fr") + `\n<link rel="canonical" href="${urlFr}">`);
   fr = lienAutreLangue(fr, fichier, "fr", vers_ar);
