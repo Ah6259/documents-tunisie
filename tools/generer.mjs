@@ -115,6 +115,7 @@ export function pages(root) {
     "divorce": [["Trouver un avocat près de chez vous (annuaire gratuit)", "إيجاد محام قريب منك (دليل مجاني)"]],
     "traite-lettre-de-change": [["Un doute avant de signer une traite ? Trouver un avocat près de chez vous (annuaire gratuit)", "شك قبل إمضاء كمبيالة؟ إيجاد محام قريب منك (دليل مجاني)"]],
     "civp-karama-service-civil": [["Une question sur votre contrat ? Trouver un avocat près de chez vous (annuaire gratuit)", "سؤال حول عقدك؟ إيجاد محام قريب منك (دليل مجاني)"]],
+    "facture-electronique-el-fatoora": [["Se faire aider pour l'adhésion et les factures : trouver un comptable près de chez vous (annuaire gratuit)", "المساعدة في الانخراط والفواتير: إيجاد محاسب قريب منك (دليل مجاني)", COMPTABLES, "lien-comptables"]],
     "pret-d-honneur": [AIDE_HONNEUR, CALCUL_CREDIT], "demande-pret-d-honneur": [AIDE_HONNEUR, CALCUL_CREDIT],
     "mariage": [["Trouver un notaire (عدل إشهاد) près de chez vous (annuaire gratuit)", "إيجاد عدل إشهاد قريب منك (دليل مجاني)"],
                 ["Prestataires de mariage (annuaire gratuit)", "مزودو خدمات الأعراس (دليل مجاني)", MARIAGE, "lien-mariage"]]

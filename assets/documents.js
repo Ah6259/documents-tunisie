@@ -14,6 +14,10 @@ const SOURCES = {
   aneti: { fr: "Agence nationale pour l'emploi et le travail indépendant (ANETI)", ar: "الوكالة الوطنية للتشغيل والعمل المستقل", url: "https://www.emploi.nat.tn/" },
   intt: { fr: "Instance nationale des télécommunications (INT)", ar: "الهيئة الوطنية للاتصالات", url: "https://www.intt.tn/" },
   bct: { fr: "Banque centrale de Tunisie", ar: "البنك المركزي التونسي", url: "https://www.bct.gov.tn/" },
+  elfatoora: { fr: "El Fatoora : plateforme officielle d'adhésion à la facture électronique (Tunisie TradeNet)", ar: "منظومة الفاتورة: المنصة الرسمية للانخراط في الفوترة الإلكترونية (شبكة تونس للتجارة)", url: "https://adhesion.elfatoora.tn/" },
+  elfatoora_portail: { fr: "El Fatoora : portail web pour créer, signer et envoyer les factures", ar: "منظومة الفاتورة: البوابة الإلكترونية لإنشاء الفواتير وإمضائها وإرسالها", url: "https://portail.elfatoora.tn/" },
+  ttn: { fr: "Tunisie TradeNet (TTN), opérateur du réseau de la facture électronique", ar: "شبكة تونس للتجارة (TTN)، مشغل شبكة الفوترة الإلكترونية", url: "https://www.tradenet.com.tn/" },
+  tuntrust: { fr: "TunTrust, Agence nationale de certification électronique (signature électronique)", ar: "الوكالة الوطنية للمصادقة الإلكترونية TunTrust (الإمضاء الإلكتروني)", url: "https://www.tuntrust.tn/" },
   rne: { fr: "Registre national des entreprises (RNE)", ar: "السجل الوطني للمؤسسات", url: "https://www.registre-entreprises.tn/" },
   justice: { fr: "Ministère de la Justice (tribunaux)", ar: "وزارة العدل (المحاكم)", url: "https://www.justice.gov.tn/" },
   arp: { fr: "Assemblée des représentants du peuple (lois adoptées, texte publié au JORT)", ar: "مجلس نواب الشعب (القوانين المصادق عليها، النص المنشور بالرائد الرسمي)", url: "https://www.arp.tn/" },
@@ -2138,6 +2142,46 @@ const GUIDES = [
   ],
   sources: HONNEUR_SOURCES
 },
+/* Facture électronique El Fatoora (18/12/2026, demande d'Ahmed : page guide EF.GUIDE). Explication seulement, pas de modèle.
+   D'après la loi de finances 2026 (loi n° 2025-17, art. 53), la note commune du ministère des Finances de janvier 2026 (rapportée par la
+   presse, texte intégral non lu) et le portail web TTN ouvert le 15/09/2026. Tout ce qui n'est pas confirmé par un texte lu est « À vérifier ». */
+{
+  slug: "facture-electronique-el-fatoora", cat: "argent", guide: true,
+  motscles: { fr: "facture électronique el fatoora elfatoora ttn tunisie tradenet adhésion teif xml signature électronique tuntrust prestataire de services loi de finances 2026 facturation", ar: "الفاتورة الإلكترونية الفوترة الإلكترونية منظومة الفاتورة الانخراط الإمضاء الإلكتروني شبكة تونس للتجارة قانون المالية 2026 مسدي الخدمات" },
+  titre: { fr: "Facture électronique El Fatoora (TTN) : qui est concerné, adhésion, signature, étapes", ar: "الفاتورة الإلكترونية (منظومة الفاتورة TTN): من المعني، الانخراط، الإمضاء، المراحل" },
+  court: { fr: "Qui doit l'utiliser depuis 2026, comment adhérer en ligne et envoyer ses factures, avec ou sans logiciel.", ar: "من يجب عليه استعمالها منذ 2026، كيفية الانخراط عن بعد وإرسال الفواتير، بلا برمجية أو ببرمجية." },
+  bref: { fr: "El Fatoora est le système national de la facture électronique, géré par Tunisie TradeNet (TTN) pour le ministère des Finances. La facture est fabriquée dans un format informatique fixé (fichier XML « TEIF »), signée par une signature électronique certifiée, puis envoyée à TTN qui l'enregistre. La loi de finances 2026 (loi n° 2025-17, art. 53) étend l'obligation aux prestataires de services. Depuis le 15 septembre 2026, un portail web de TTN permet aux entreprises qui ont peu de factures de tout faire en ligne, sans logiciel.",
+          ar: "منظومة الفاتورة هي المنظومة الوطنية للفوترة الإلكترونية، تديرها شبكة تونس للتجارة (TTN) لفائدة وزارة المالية. تُعدّ الفاتورة في شكل إعلامي محدد (ملف XML «TEIF»)، وتُمضى بإمضاء إلكتروني مصادق عليه، ثم تُرسل إلى TTN التي تسجلها. ويوسّع قانون المالية لسنة 2026 (القانون عدد 17 لسنة 2025، الفصل 53) الوجوب إلى مسدي الخدمات. ومنذ 15 سبتمبر 2026، تمكّن بوابة إلكترونية لـTTN المؤسسات التي لها عدد قليل من الفواتير من القيام بكل شيء عن بعد، دون برمجية." },
+  legal: { legalisation: "non", enregistrement: "non", cout: AV("Abonnement au service TTN et certificat de signature électronique payants : tarifs À VÉRIFIER sur les sites officiels avant de vous engager.", "الاشتراك في خدمة TTN وشهادة الإمضاء الإلكتروني بمقابل: التعريفات يُتثبت منها في المواقع الرسمية قبل الالتزام."),
+           delai: AV("Adhésion en ligne ; délai de validation À VÉRIFIER. Une fois adhérent, chaque facture est envoyée à TTN au moment où vous la faites.", "الانخراط عن بعد؛ أجل المصادقة يُتثبت منه. بعد الانخراط، تُرسل كل فاتورة إلى TTN عند إعدادها.") },
+  etapes: [
+    { ic: "info", fr: ["Savoir si vous êtes concerné", "Depuis la loi de finances 2026, l'obligation vise aussi les prestataires de services qui ont déclaré une activité de services (principale ou secondaire), en plus des entreprises déjà concernées. Une note commune du ministère des Finances (janvier 2026) précise qu'elle s'applique d'abord à ceux qui ont adhéré au réseau et rempli les conditions techniques. En cas de doute : votre bureau des impôts ou un comptable."], ar: ["معرفة هل أنت معني", "منذ قانون المالية لسنة 2026، يشمل الوجوب أيضا مسدي الخدمات الذين صرحوا بنشاط خدمات (أصلي أو ثانوي)، إضافة إلى المؤسسات المعنية من قبل. وتوضح مذكرة عامة لوزارة المالية (جانفي 2026) أنه ينطبق أولا على من انخرطوا في الشبكة واستوفوا الشروط الفنية. عند الشك: مكتب الأداءات التابع لك أو محاسب."] },
+    { ic: "signer", fr: ["Obtenir la signature électronique", "La facture doit être signée par une signature électronique certifiée. Le certificat est délivré par TunTrust (Agence nationale de certification électronique). Gardez votre code secret pour vous : il vaut votre signature."], ar: ["الحصول على الإمضاء الإلكتروني", "يجب أن تُمضى الفاتورة بإمضاء إلكتروني مصادق عليه. تُسلّم الشهادة الوكالة الوطنية للمصادقة الإلكترونية (TunTrust). احتفظ برمزك السري لنفسك: فهو بمثابة إمضائك."] },
+    { ic: "remettre", fr: ["Adhérer en ligne", "L'adhésion se fait sur la plateforme officielle adhesion.elfatoora.tn. Une entreprise qui avait déposé un dossier papier non validé doit refaire l'inscription en ligne."], ar: ["الانخراط عن بعد", "يتم الانخراط عبر المنصة الرسمية adhesion.elfatoora.tn. والمؤسسة التي أودعت ملفا ورقيا لم تتم المصادقة عليه يجب أن تعيد التسجيل عن بعد."] },
+    { ic: "remplir", fr: ["Choisir comment faire vos factures", "Peu de factures : le portail web de TTN (portail.elfatoora.tn) permet de créer, signer et envoyer chaque facture en ligne, sans logiciel. Beaucoup de factures : un logiciel de facturation relié à TTN évite de tout retaper. Avant d'acheter, demandez au vendeur la preuve que son logiciel est relié à TTN."], ar: ["اختيار طريقة إعداد فواتيرك", "عدد قليل من الفواتير: تمكّن البوابة الإلكترونية لـTTN (portail.elfatoora.tn) من إنشاء كل فاتورة وإمضائها وإرسالها عن بعد، دون برمجية. عدد كبير من الفواتير: برمجية فوترة مرتبطة بـTTN تغنيك عن إعادة الكتابة. قبل الشراء، اطلب من البائع ما يثبت أن برمجيته مرتبطة بـTTN."] },
+    { ic: "verifier", fr: ["Envoyer et garder la preuve", "Chaque facture est envoyée à TTN, qui l'enregistre et lui donne une référence. Gardez la facture et la preuve d'envoi : c'est elle qui compte pour les entreprises concernées, pas une facture papier ou un PDF."], ar: ["الإرسال والاحتفاظ بالإثبات", "تُرسل كل فاتورة إلى TTN التي تسجلها وتمنحها مرجعا. احتفظ بالفاتورة وبإثبات الإرسال: هي التي يُعتد بها بالنسبة إلى المؤسسات المعنية، لا الفاتورة الورقية ولا ملف PDF."] }],
+  pieces: { fr: ["Matricule fiscal (identifiant fiscal) de l'entreprise", "Extrait du Registre national des entreprises (RNE)", "Carte d'identité du représentant légal", "Adresse e-mail et téléphone de l'entreprise", "Certificat de signature électronique (TunTrust)"], ar: ["المعرف الجبائي للمؤسسة", "مضمون من السجل الوطني للمؤسسات", "بطاقة تعريف الممثل القانوني", "البريد الإلكتروني ورقم هاتف المؤسسة", "شهادة الإمضاء الإلكتروني (TunTrust)"] },
+  ou: { fr: ["Plateforme d'adhésion : adhesion.elfatoora.tn", "Portail web des factures : portail.elfatoora.tn", "TunTrust : certificat de signature électronique", "Bureau de contrôle des impôts : savoir si vous êtes concerné"], ar: ["منصة الانخراط: adhesion.elfatoora.tn", "البوابة الإلكترونية للفواتير: portail.elfatoora.tn", "TunTrust: شهادة الإمضاء الإلكتروني", "مكتب مراقبة الأداءات: معرفة هل أنت معني"] },
+  pieges: { fr: ["Une facture papier ou un PDF envoyé par e-mail n'est pas une facture électronique El Fatoora.",
+                 "Vérifiez l'adresse : les plateformes officielles se terminent par « elfatoora.tn ». Méfiez-vous des sites qui leur ressemblent.",
+                 "Ne donnez jamais votre code de signature électronique, ni à un vendeur de logiciel ni à un inconnu.",
+                 "Avant d'acheter un logiciel, vérifiez s'il est vraiment relié à TTN ; avec peu de factures, le portail web de TTN peut suffire.",
+                 "N'attendez pas la dernière semaine pour adhérer : la validation du dossier et le certificat de signature prennent du temps."],
+            ar: ["الفاتورة الورقية أو ملف PDF المرسل بالبريد الإلكتروني ليسا فاتورة إلكترونية في منظومة الفاتورة.",
+                 "تثبت من العنوان: المنصات الرسمية تنتهي بـ«elfatoora.tn». احذر المواقع التي تشبهها.",
+                 "لا تعط أبدا رمز إمضائك الإلكتروني، لا لبائع برمجيات ولا لشخص مجهول.",
+                 "قبل شراء برمجية، تثبت من أنها مرتبطة فعلا بـTTN؛ مع عدد قليل من الفواتير، قد تكفي البوابة الإلكترونية لـTTN.",
+                 "لا تنتظر الأسبوع الأخير للانخراط: المصادقة على الملف وشهادة الإمضاء تتطلبان وقتا."] },
+  averifier: { fr: ["Date exacte à partir de laquelle l'obligation s'applique aux prestataires de services (un report au 31/12/2026 a été discuté au Parlement).", "Liste exacte des entreprises déjà obligées avant 2026.", "Tarifs de l'abonnement TTN et du certificat de signature électronique.", "Liste exacte des pièces demandées à l'adhésion et délai de validation.", "Sanctions en cas de facture non électronique."],
+               ar: ["التاريخ الدقيق لبداية تطبيق الوجوب على مسدي الخدمات (نوقش تأجيل إلى 31/12/2026 في البرلمان).", "القائمة الدقيقة للمؤسسات الملزمة قبل 2026.", "تعريفات الاشتراك في TTN وشهادة الإمضاء الإلكتروني.", "القائمة الدقيقة للوثائق المطلوبة عند الانخراط وأجل المصادقة.", "العقوبات في صورة فاتورة غير إلكترونية."] },
+  faq: [
+    { fr: ["Qui doit utiliser la facture électronique en Tunisie ?", "Les entreprises déjà concernées avant 2026 et, depuis la loi de finances 2026, les prestataires de services qui ont déclaré une activité de services. Selon la note commune de janvier 2026, l'obligation vise d'abord ceux qui ont adhéré au réseau et rempli les conditions techniques. Vérifiez votre cas auprès de votre bureau des impôts ou d'un comptable."], ar: ["من يجب عليه استعمال الفاتورة الإلكترونية في تونس؟", "المؤسسات المعنية قبل 2026، ومنذ قانون المالية لسنة 2026، مسدو الخدمات الذين صرحوا بنشاط خدمات. وحسب المذكرة العامة لجانفي 2026، يشمل الوجوب أولا من انخرطوا في الشبكة واستوفوا الشروط الفنية. تثبت من وضعيتك لدى مكتب الأداءات أو لدى محاسب."] },
+    { fr: ["Faut-il acheter un logiciel de facturation ?", "Pas forcément : depuis le 15 septembre 2026, le portail web de TTN (portail.elfatoora.tn) permet de créer, signer et envoyer les factures en ligne. Un logiciel relié à TTN devient utile quand vous avez beaucoup de factures."], ar: ["هل يجب شراء برمجية فوترة؟", "ليس بالضرورة: منذ 15 سبتمبر 2026، تمكّن البوابة الإلكترونية لـTTN (portail.elfatoora.tn) من إنشاء الفواتير وإمضائها وإرسالها عن بعد. وتصبح البرمجية المرتبطة بـTTN مفيدة عندما يكون عدد فواتيرك كبيرا."] },
+    { fr: ["Où s'inscrire à El Fatoora ?", "Uniquement sur la plateforme officielle d'adhésion : adhesion.elfatoora.tn. Il faut d'abord adhérer avant d'utiliser le portail des factures."], ar: ["أين أسجل في منظومة الفاتورة؟", "فقط عبر المنصة الرسمية للانخراط: adhesion.elfatoora.tn. يجب الانخراط أولا قبل استعمال بوابة الفواتير."] },
+    { fr: ["Combien coûte la facture électronique ?", "Il faut compter l'abonnement au service TTN et le certificat de signature électronique. Les tarifs ne sont pas confirmés ici : vérifiez-les sur les sites officiels avant de vous engager."], ar: ["كم تكلف الفاتورة الإلكترونية؟", "يجب احتساب الاشتراك في خدمة TTN وشهادة الإمضاء الإلكتروني. التعريفات غير مؤكدة هنا: تثبت منها في المواقع الرسمية قبل الالتزام."] }
+  ],
+  sources: ["elfatoora", "elfatoora_portail", "ttn", "tuntrust", "finances"]
+},
 /* Traite (lettre de change) : explication seulement (07/10/2026, demande d'Ahmed). D'après le Code de commerce (livre III,
    lettre de change). Pas de modèle : les banques utilisent des formulaires imprimés. Points non confirmés dans « averifier ». */
 {
@@ -2303,7 +2347,12 @@ const ETAPES_COURTES = {
   "Le tiré accepte en signant": ["Accepter", "القبول"],
   "La donner à quelqu'un (endos)": ["Endos", "التظهير"],
   "Le jour de l'échéance": ["Échéance", "الاستحقاق"],
-  "Si elle n'est pas payée": ["Impayée", "عدم الدفع"]
+  "Si elle n'est pas payée": ["Impayée", "عدم الدفع"],
+  "Savoir si vous êtes concerné": ["Concerné ?", "هل أنت معني؟"],
+  "Obtenir la signature électronique": ["Signature", "الإمضاء"],
+  "Adhérer en ligne": ["Adhésion", "الانخراط"],
+  "Choisir comment faire vos factures": ["Vos factures", "فواتيرك"],
+  "Envoyer et garder la preuve": ["Envoi à TTN", "الإرسال"]
 };
 
 if (typeof module !== "undefined") module.exports = { DOCS, CONTRATS, GUIDES, CATEGORIES, SOURCES, LEG_SUPPR, ETAPES_COURTES };

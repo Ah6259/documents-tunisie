@@ -191,7 +191,15 @@ for (const d of GUIDES) {
 }
 // Annuaire gratuit des avocats et notaires : grands contrats, démarches expliquées et documents à risque
 const HONNEUR = ["pret-d-honneur", "demande-pret-d-honneur"];   // prêt d'honneur : annuaire des comptables + calculateur de crédit
-const AVEC_ANNUAIRE = [...CONTRATS, ...GUIDES].map(d => d.slug).filter(s => !HONNEUR.includes(s)).concat("reconnaissance-de-dette");
+const COMPTABLES_SEUL = ["facture-electronique-el-fatoora"];   // El Fatoora (18/12/2026) : annuaire des comptables seulement
+const AVEC_ANNUAIRE = [...CONTRATS, ...GUIDES].map(d => d.slug).filter(s => !HONNEUR.includes(s) && !COMPTABLES_SEUL.includes(s)).concat("reconnaissance-de-dette");
+for (const slug of COMPTABLES_SEUL) {
+  const w = await page(slug + "/index.html"), doc = w.document, docAr = (await page(slug + "/index.html", "ar")).document;
+  const compta = [...doc.querySelectorAll('#annuaire a[href^="https://comptables.clicvia.com/"]'), ...docAr.querySelectorAll('#annuaire a[href^="https://comptables.clicvia.com/"]')];
+  check(`${slug} : lien vers l'annuaire des comptables (FR + AR, clic compté, noopener), rien vers les avocats`, compta.length === 2
+    && compta.every(a => a.dataset.annuaire === "lien-comptables/" + slug && /noopener/.test(a.rel)) && !doc.querySelector('#annuaire a[href^="https://avocats.clicvia.com/"]'));
+  check(`${slug} : adresses officielles elfatoora.tn dans les sources`, !!doc.querySelector('#sources a[href="https://adhesion.elfatoora.tn/"]') && !!doc.querySelector('#sources a[href="https://portail.elfatoora.tn/"]'));
+}
 for (const slug of AVEC_ANNUAIRE) {
   const w = await page(slug + "/index.html"), doc = w.document, docAr = (await page(slug + "/index.html", "ar")).document;
   // une adresse par langue : le lien français sur la page française, le lien arabe (?lang=ar) sur la page arabe

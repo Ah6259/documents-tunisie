@@ -1,8 +1,8 @@
 {
  "_version": 2,
  "a-propos/index.html": {
-  "empreinte": "692b8a7d8574c7cb",
-  "date": "2026-12-17"
+  "empreinte": "2d6e56455494f231",
+  "date": "2026-12-18"
  },
  "attestation-d-hebergement/index.html": {
   "empreinte": "84ad1cacbd7fb69e",
@@ -61,16 +61,20 @@
   "date": "2026-12-17"
  },
  "demande-pret-d-honneur/index.html": {
-  "empreinte": "3619f24058c1209d",
-  "date": "2026-12-17"
+  "empreinte": "5da4071f5ea4e4d5",
+  "date": "2026-12-18"
  },
  "divorce/index.html": {
   "empreinte": "90bdab7e40abb3ca",
   "date": "2026-12-17"
  },
+ "facture-electronique-el-fatoora/index.html": {
+  "empreinte": "69dcd4be86b3a824",
+  "date": "2026-12-18"
+ },
  "fr/a-propos/index.html": {
-  "empreinte": "a8800ff7991ba5b9",
-  "date": "2026-12-17"
+  "empreinte": "2cf7ab217fbb287d",
+  "date": "2026-12-18"
  },
  "fr/attestation-d-hebergement/index.html": {
   "empreinte": "2de3b86125266c56",
@@ -129,16 +133,20 @@
   "date": "2026-12-17"
  },
  "fr/demande-pret-d-honneur/index.html": {
-  "empreinte": "34b7505809ef4f7f",
-  "date": "2026-12-17"
+  "empreinte": "315fac57bb5de048",
+  "date": "2026-12-18"
  },
  "fr/divorce/index.html": {
   "empreinte": "907c776ffcc038f3",
   "date": "2026-12-17"
  },
+ "fr/facture-electronique-el-fatoora/index.html": {
+  "empreinte": "d165c2fc0b292681",
+  "date": "2026-12-18"
+ },
  "fr/index.html": {
-  "empreinte": "b4c742aa4d75f8cf",
-  "date": "2026-12-17"
+  "empreinte": "6e88203fac846b9f",
+  "date": "2026-12-18"
  },
  "fr/lettre-de-demission/index.html": {
   "empreinte": "f0d8ba9684f7c536",
@@ -161,8 +169,8 @@
   "date": "2026-12-17"
  },
  "fr/pret-d-honneur/index.html": {
-  "empreinte": "c6cd61a4e61056ca",
-  "date": "2026-12-17"
+  "empreinte": "6e5e1b737fee41ce",
+  "date": "2026-12-18"
  },
  "fr/procuration-conduite-vehicule/index.html": {
   "empreinte": "765a5f4e63402cb0",
@@ -181,16 +189,16 @@
   "date": "2026-12-17"
  },
  "fr/reconnaissance-de-dette/index.html": {
-  "empreinte": "c6e7406d8fe522e6",
-  "date": "2026-12-17"
+  "empreinte": "4d7060675b65246e",
+  "date": "2026-12-18"
  },
  "fr/recours-acces-information/index.html": {
   "empreinte": "a59ad9cbe18f9a23",
   "date": "2026-12-17"
  },
  "fr/recu-de-loyer/index.html": {
-  "empreinte": "f201f9d2f7fca314",
-  "date": "2026-12-17"
+  "empreinte": "97bbc0720a4188bb",
+  "date": "2026-12-18"
  },
  "fr/requete-inai-acces-information/index.html": {
   "empreinte": "894048a9de5e6868",
@@ -209,8 +217,8 @@
   "date": "2026-12-17"
  },
  "fr/traite-lettre-de-change/index.html": {
-  "empreinte": "836e08bfe7b78c6f",
-  "date": "2026-12-17"
+  "empreinte": "e78162a285027a83",
+  "date": "2026-12-18"
  },
  "fr/vente-moto/index.html": {
   "empreinte": "940fec34005f3b2b",
@@ -221,8 +229,8 @@
   "date": "2026-12-17"
  },
  "index.html": {
-  "empreinte": "470da73095d4d0cf",
-  "date": "2026-12-17"
+  "empreinte": "688b460c5f1dd8f1",
+  "date": "2026-12-18"
  },
  "lettre-de-demission/index.html": {
   "empreinte": "50d2d62821c4168c",
@@ -245,8 +253,8 @@
   "date": "2026-12-17"
  },
  "pret-d-honneur/index.html": {
-  "empreinte": "9681c08ae6af6d32",
-  "date": "2026-12-17"
+  "empreinte": "4dbcd29d95e6ca06",
+  "date": "2026-12-18"
  },
  "procuration-conduite-vehicule/index.html": {
   "empreinte": "8ef79c0cc60ea79c",
@@ -265,16 +273,16 @@
   "date": "2026-12-17"
  },
  "reconnaissance-de-dette/index.html": {
-  "empreinte": "875c8c4263e201b3",
-  "date": "2026-12-17"
+  "empreinte": "7582324c6dc1d8e6",
+  "date": "2026-12-18"
  },
  "recours-acces-information/index.html": {
   "empreinte": "52e7110643290b11",
   "date": "2026-12-17"
  },
  "recu-de-loyer/index.html": {
-  "empreinte": "149fa231efa30fde",
-  "date": "2026-12-17"
+  "empreinte": "fa69a8be6ec428a7",
+  "date": "2026-12-18"
  },
  "requete-inai-acces-information/index.html": {
   "empreinte": "839513045f12eff5",
@@ -293,8 +301,8 @@
   "date": "2026-12-17"
  },
  "traite-lettre-de-change/index.html": {
-  "empreinte": "5eed14f5c4f4ded1",
-  "date": "2026-12-17"
+  "empreinte": "0cdc7c175bfc554d",
+  "date": "2026-12-18"
  },
  "vente-moto/index.html": {
   "empreinte": "e8118a01c03e612c",
