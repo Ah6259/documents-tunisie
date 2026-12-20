@@ -639,17 +639,27 @@ async function passCommande(w, code, L, nom) {
   const envois = [], emails = [];
   w = await pagePass("pass/index.html", { horloge: H, envois, emails }); doc = w.document;
   const t = doc.body.textContent;
-  check("pass/ : prix 7 DT, tous les documents pendant 24 heures, valable 24 heures à partir de l'ouverture du code", /7 DT/.test(doc.querySelector(".prix-pass").textContent) && /tous les documents en PDF pendant 24 heures/.test(doc.querySelector("#inscription .prix-pass").textContent) && /Ouvert tout de suite pendant 24 heures/.test(t) && /valable 24 heures à partir de l'ouverture de votre code/.test(t));
-  check("pass/ : bouton « Paiement » (details) avec l'étape de paiement commune (30/11/2026, § 74 : D17, izi, Flouci, Wafacash, Google Play + App Store) au 24 321 390, motif = le code de commande", doc.querySelector("details#paiement > summary")?.textContent.includes("Paiement")
+  check("pass/ : prix 7 DT, tous les documents pendant 24 heures, valable 24 heures à partir de l'ouverture du code", /7 DT/.test(doc.querySelector(".prix-pass").textContent) && /tous les documents en PDF pendant 24 heures/.test(doc.querySelector("#inscription .prix-pass").textContent) && /Ouvert tout de suite dès « J'ai payé »/.test(t) && /valable 24 heures à partir de l'ouverture de votre code/.test(t));
+  check("pass/ : lien « Déjà inscrit ? Payer avec votre code » (details, 20/12/2026) avec l'étape de paiement commune (30/11/2026, § 74 : D17, izi, Flouci, Wafacash, Google Play + App Store) au 24 321 390, motif = le code de commande", doc.querySelector("details#paiement > summary.lien-paiement")?.textContent.includes("Déjà inscrit ? Payer avec votre code")
     && ["Faites un transfert", "Wafacash", "Flouci"].every(x => doc.querySelector("#paiement .paie").textContent.includes(x))
     && ["tn.mobipost", "tn.izi.consumer", "com.kaoun.flouci", "com.b3g.wafacash.jibi"].every(u => doc.querySelector(`#paiement .paie a[href*="${u}"]`))
     && ["id1475640303", "id1603653941", "id1486786024", "id1200782472"].every(u => doc.querySelector(`#paiement .paie a[data-ios*="${u}"]`))
     && /24 321 390/.test(doc.querySelector("#paiement .paie").textContent) && /Motif :\s*votre code de commande/.test(doc.querySelector("#paiement .paie").textContent));
   check("paiement : 4 logos dans des boutons « Ouvrir › », « ? » sur D17 et izi (écrans d'exemple du module), plus d'ancien modèle", ["d17.webp", "izi.webp", "flouci.webp", "wafacash.webp", "transfert2-d17.svg", "transfert2-izi.svg"].every(f => existsSync(join(root, "assets/paiement", f))) && /class="btn-appli"[^>]*><img src="\.\.\/assets\/paiement\/d17\.webp"/.test(lire("pass/index.html")) && /data-aide="izi"/.test(lire("pass/index.html")) && !/aide-transfert|Transfert d’argent|appli-btn/.test(lire("pass/index.html") + lire("fr/pass/index.html")));
   check("paiement simple et rassurant (règle commune du 08/10/2026) : 3 étapes numérotées, phrase de confiance, description de l'offre cachée quand « Paiement » est ouvert", /<ol class="paie-etapes">/.test(lire("pass/index.html")) && /class="paie-confiance"/.test(lire("pass/index.html")) && /class="avantages[^"]*masque-si-paiement/.test(lire("pass/index.html")) && lire("assets/style.css").includes(":has(> details.paiement[open]) > .masque-si-paiement{display:none}"));
+  { // 20/12/2026 (Ahmed) : inscription simplifiée — bouton « Je m'inscris, puis je paie », rien sous le bouton, 4 avantages courts avec icône,
+    // « Déjà inscrit ? » sous le gros bouton de l'offre (plus avant), « J'ai déjà un code » toujours en haut
+    const fr = lire("fr/pass/index.html"), offre = (fr.match(/<section class="offre-pro" id="offre">([\s\S]*?)<\/section>/) || [])[1] || "";
+    const lis = (offre.match(/<ul class="avantages compacts[^"]*"[^>]*>([\s\S]*?)<\/ul>/) || [])[1] || "";
+    check("pass/ : inscription simplifiée (20/12) — bouton « Je m'inscris, puis je paie », pas de phrase sous le bouton, 4 avantages avec icône, « Déjà inscrit ? » après le gros bouton",
+      /<button type="submit" class="btn-pro"><span data-l="fr" data-pc="boutonCommande">Je m'inscris, puis je paie<\/span><\/button>/.test(fr) && !/data-pc="donneesForm"/.test(lire("pass/index.html") + fr)
+      && (lis.match(/<li>/g) || []).length === 4 && /<li>📄/.test(lis) && offre.indexOf('class="btn-pro"') > 0 && offre.indexOf('id="paiement"') > offre.indexOf('class="btn-pro"')
+      && (offre.match(/class="btn-pro"/g) || []).length === 1 && /class="petit lien-code"><a href="#code-pass-saisie">/.test(fr));
+  }
   const wa = doc.getElementById("pass-preuve");
   check("pass/ : bouton vert WhatsApp vers wa.me/21624321390 avec texte prérempli, « votre Pass s'ouvre tout de suite… 24 heures » (§ 87)", wa && wa.href.startsWith("https://wa.me/21624321390?text=") && /Pass%20Journ/.test(wa.href) && /noopener/.test(wa.rel) && /votre Pass s'ouvre tout de suite sur ce téléphone pendant 24 heures/i.test(t) && !/recevrez votre code par WhatsApp/i.test(t));
-  check("pass/ : pas de renouvellement automatique, lien vers les conditions, « J'ai un code »", /Pas de renouvellement automatique/.test(t) && doc.querySelector('a[href="conditions/"]') && doc.querySelector("#code-acces form.code-form"));
+  // 20/12/2026 (Ahmed) : « Pas de renouvellement automatique » retiré de la page d'achat (gardé dans les conditions)
+  check("pass/ : plus de « renouvellement automatique » ni de ruban sur la page d'achat, lien vers les conditions, « J'ai un code »", !/renouvellement automatique|لا تجديد آلي/.test(lire("pass/index.html") + lire("fr/pass/index.html")) && !/class="ruban"/.test(lire("pass/index.html")) && doc.querySelector('a[href="conditions/"]') && doc.querySelector("#code-acces form.code-form"));
   const pf = doc.getElementById("pass-form");
   check("pass/ : formulaire Formspree mwlpakqj (nom, téléphone, case conditions, champ piège)", pf.getAttribute("action") === "https://formspree.io/f/mwlpakqj" && pf.elements.nom && pf.elements.telephone && pf.elements.conditions?.type === "checkbox" && pf.elements._gotcha);
   const soumettre = () => pf.dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true }));

@@ -605,7 +605,6 @@ ${pied}`;
     <input type="text" name="_gotcha" class="abo-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" class="btn-pro">${PC("boutonCommande")}</button>
     <p id="pass-status" role="status" aria-live="polite"></p>
-    <p class="petit">${PC("donneesForm")}</p>
   </form>
   <p class="commande-deja" id="commande-deja" hidden>${bi("Vous avez déjà une commande en attente (en haut de cette page). Pour en faire une autre, appuyez sur « Nouvelle commande ».", "لديك طلب في الانتظار (أعلى هذه الصفحة). لطلب آخر، اضغط على «طلب جديد».")}</p>
   <div class="apres-abo derniere-etape" id="apres-pass" hidden>
@@ -618,36 +617,31 @@ ${pied}`;
     ${btnWa("pass-preuve-apres")}
     ${ENSUITE}
     ${FILET}
-    <p class="petit">${bi("Pas de renouvellement automatique. Le Pass est valable 24 heures à partir de l'ouverture de votre code.", "لا تجديد آلي. الباقة صالحة ⁨24⁩ ساعة ابتداءً من تفعيل رمزك.")}</p>
+    <p class="petit">${bi("Le Pass est valable 24 heures à partir de l'ouverture de votre code.", "الباقة صالحة ⁨24⁩ ساعة ابتداءً من تفعيل رمزك.")}</p>
     ${NOUVELLE("nouvelle-commande")}
   </div>
 </section>
 <section class="offre-pro" id="offre">
-  <p class="ruban">${bi("Sans abonnement", "دون اشتراك")}</p>
   <h2>${bi("Pass Journée", "باقة اليوم")}</h2>
   <p class="prix-rappel"><b>${bi("7 DT", "7 د")}</b> ${bi("tous les documents pendant 24 heures", "كل الوثائق طيلة 24 ساعة")}</p>
-  <ul class="avantages masque-si-paiement" data-l="fr">
-    <li><b>Tous les modèles en PDF</b>, autant que vous voulez, pendant 24 heures</li>
-    <li>En <b>français, en arabe ou les deux</b></li>
-    <li><b>Ouvert tout de suite pendant 24 heures</b> dès que vous touchez « J'ai payé », puis valable 24 heures à partir de l'ouverture de votre code une fois le paiement vérifié</li>
-    <li>Pas de compte ni d'application : un code de commande, qui s'ouvre tout seul sur ce téléphone</li>
-    <li><strong>Pas de renouvellement automatique</strong> : après 24 heures, retour au gratuit (1 document par jour)</li>
-    <li>Vos documents sont toujours fabriqués dans votre téléphone : rien n'est envoyé</li>
+  <ul class="avantages compacts masque-si-paiement" data-l="fr">
+    <li>📄 <b>Tous les modèles en PDF</b> pendant 24 heures</li>
+    <li>🌐 En français, en arabe ou les deux</li>
+    <li>⚡ Ouvert tout de suite dès « J'ai payé », sans compte</li>
+    <li>🔒 Fabriqués dans votre téléphone : rien n'est envoyé</li>
   </ul>
-  <ul class="avantages masque-si-paiement" data-l="ar">
-    <li><b>كل النماذج بصيغة ⁨PDF⁩</b>، بقدر ما تريد، طيلة ⁨24⁩ ساعة</li>
-    <li><b>بالعربية أو بالفرنسية أو بالاثنتين</b></li>
-    <li><b>تُفتح فورًا لمدة ⁨24⁩ ساعة</b> بمجرد الضغط على «دفعت»، ثم تبقى صالحة ⁨24⁩ ساعة ابتداءً من تفعيل رمزك بعد التثبت من الدفع</li>
-    <li>دون حساب ولا تطبيق: رقم طلب يُفعَّل وحده على هذا الهاتف</li>
-    <li><strong>لا تجديد آلي</strong>: بعد ⁨24⁩ ساعة تعود إلى المجاني (وثيقة واحدة كل يوم)</li>
-    <li>وثائقك تُصنع دائمًا في هاتفك: لا يُرسل أي شيء</li>
+  <ul class="avantages compacts masque-si-paiement" data-l="ar">
+    <li>📄 <b>كل النماذج بصيغة ⁨PDF⁩</b> طيلة ⁨24⁩ ساعة</li>
+    <li>🌐 بالعربية أو بالفرنسية أو بالاثنتين</li>
+    <li>⚡ تُفتح فورًا بمجرد «دفعت»، دون حساب</li>
+    <li>🔒 تُصنع في هاتفك: لا يُرسل أي شيء</li>
   </ul>
-  <details class="paiement" id="paiement"><summary class="btn-clair">${bi("Paiement", "الدفع")}</summary>
+  <a class="btn-pro" href="#inscription">${bi("Je demande mon Pass Journée", "أطلب باقة اليوم")}</a>
+  <details class="paiement paiement-deja" id="paiement"><summary class="lien-paiement">${bi("Déjà inscrit ? Payer avec votre code", "مسجّل من قبل؟ ادفع برمزك")}</summary>
     ${dlPaiement}
     ${btnWa("pass-preuve")}
     <p class="petit">${bi("Payez avec pour motif votre code de commande (il s'affiche dès l'envoi du formulaire ci-dessus), puis envoyez la preuve par WhatsApp : votre Pass s'ouvre tout de suite sur ce téléphone pendant 24 heures, le temps de vérifier le paiement.", "ادفع مع كتابة رقم طلبك في سبب الدفع (يظهر بمجرد إرسال الاستمارة أعلاه)، ثم أرسل الإثبات عبر واتساب: تُفتح باقتك فورًا على هذا الهاتف لمدة ⁨24⁩ ساعة، ريثما نتثبّت من الدفع.")}</p>
   </details>
-  <a class="btn-pro" href="#inscription">${bi("Je demande mon Pass Journée", "أطلب باقة اليوم")}</a>
   <p class="petit">${bi("Prix en dinars tunisiens. Voir les", "الأسعار بالدينار التونسي. انظر")} <a href="conditions/">${bi("conditions du Pass Journée", "شروط باقة اليوم")}</a>.</p>
 </section>
 <section class="carte abo code-haut" id="code-acces">

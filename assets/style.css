@@ -550,6 +550,11 @@ html[dir="rtl"] .aide-une{right:auto;left:-7px}
 .motif-ligne small{font-size:11px;font-weight:600;opacity:.85;letter-spacing:-.1px}
 .motif-avec-code .a-taper{padding:1px 6px;white-space:nowrap}
 .paie-vendeur{margin:6px 0 0;font-size:13px;font-weight:700}
+.pass-3-etapes{border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:10px 12px;margin:6px 0 14px;font-size:.95em;line-height:1.45;text-align:start}
+.pass-3-etapes ol{margin:6px 0 0;padding-inline-start:1.3em}
+.pass-3-etapes li{margin:3px 0}
+.pass-3-logos{display:flex;gap:6px;margin-top:4px}
+.pass-3-logos img{width:30px;height:30px;border-radius:6px;display:inline-block;background:#fff}
 /*PAIEMENT-COMMUN-FIN*/
 
 /* clicvia-ds (§ 91, 17/12/2026) : la FORME est commune à tous les sites Clicvia (police hébergée Figtree / Noto Kufi Arabic, arrondis,
@@ -562,3 +567,9 @@ h1,h2,h3{letter-spacing:-.015em}
 
 /* § 97 (Ahmed, 20/12/2026) : haut de page léger — crédit photo minuscule dans le coin haut de la photo, hors du texte */
 .credit-photo{top:6px;bottom:auto;font-size:9px;opacity:.7}
+
+/* 20/12/2026 (Ahmed) : page du Pass, avantages compacts (4 lignes avec icône), « Déjà inscrit ? » en petit lien sous le bouton */
+.avantages.compacts{list-style:none;padding:0;margin:8px 0 10px}
+.avantages.compacts li{margin:3px 0;line-height:1.45}
+.paiement-deja>summary.lien-paiement{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;cursor:pointer;list-style:none;color:var(--p);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.paiement-deja>summary.lien-paiement::-webkit-details-marker{display:none}
