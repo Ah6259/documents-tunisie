@@ -559,3 +559,6 @@ h1,h2,h3{letter-spacing:-.015em}
 .avis-envoyer,.btn-avis-autre,.btn-video-partager,.btn-video-site{min-height:var(--ds-cible)}
 /* clicvia-ds : au téléphone, le nom du site reste entier à côté des boutons de 44 px (Figtree un peu plus large) */
 @media (max-width:420px){.entete .wrap{gap:6px}.entete-boutons{gap:4px}.logo{gap:8px;font-size:16px;letter-spacing:-.01em}.partager{width:40px;height:40px}}
+
+/* § 97 (Ahmed, 20/12/2026) : haut de page léger — crédit photo minuscule dans le coin haut de la photo, hors du texte */
+.credit-photo{top:6px;bottom:auto;font-size:9px;opacity:.7}
