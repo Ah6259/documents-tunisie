@@ -184,7 +184,7 @@ ${ANNUAIRE[d.slug].some(x => !x[4]) ? `  <p class="note">${bi("Annuaire gratuit 
 <!-- clicvia-ds (§ 91, lot 3, 17/12/2026) : design system commun de tous les sites Clicvia, police hébergée dans le site (plus de Google Fonts) -->
 <link rel="preload" href="${racine}assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${racine}assets/clicvia-ds/clicvia-ds.css?v=${V}">
-<link rel="stylesheet" href="${racine}assets/style.css?v=${V}">
+<link rel="stylesheet" href="${racine}assets/style.css?v=${V}"><script defer src="${racine}assets/clicvia-ds/theme.js?v=${V}"></script>
 ${scripts.map(s => `<script defer src="${racine}assets/${s}?v=${V}"></script>`).join("\n")}
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 <script data-goatcounter="${COMPTEUR}/count" async src="https://gc.zgo.at/count.js"></script>
