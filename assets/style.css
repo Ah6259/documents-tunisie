@@ -519,7 +519,10 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 .comment-n{font-size:13px;font-weight:700;padding:2px 10px;border-radius:var(--ds-r-rond);border:1px solid currentColor;opacity:.8;white-space:nowrap}
 .comment-pli[open]>summary{margin-bottom:8px}
 /* § 87 (14/12/2026) : formulaire d'achat en haut, « J'ai déjà un code » en petit lien, Pass ouvert 24 h dès « J'ai payé » (messages du module) */
-.lien-code-haut{margin:0 0 10px;text-align:end;font-size:14px;font-weight:700}
+.lien-code-haut{margin:0 0 10px;text-align:end;font-size:15px;font-weight:700}
+/* 30/12/2026 (capture d'Ahmed : rouge sur la photo, illisible) : vrai bouton clair, lisible sur la photo */
+.lien-code-haut a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:var(--ds-r-rond);background:var(--carte,#fff);color:var(--p);border:2px solid var(--p);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.lien-code-haut a::before{content:"\1F511"}
 .prix-rappel{margin:0 0 10px;font-weight:700}
 .pass-provisoire{margin:8px 0;padding:10px 12px;border-radius:var(--ds-r-sm);background:#E6F4EA;color:#14532D;border:1.5px solid #34A853;font-weight:700;line-height:1.4}
 .pass-provisoire-promesse{margin:6px 0 10px;font-weight:700;color:var(--p)}
