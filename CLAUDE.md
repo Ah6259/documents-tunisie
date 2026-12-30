@@ -406,3 +406,4 @@ Les pages brutes arrivent dans `alerte-concours-tunisie/donnees/aneti/` : ce sit
   `--p` (bordeaux, clair en sombre) ; arrondis / ombres / polices = jetons `--ds-*` ; sélecteur de langue commun `.ds-langues` « Fr | ع »
   (page.js) ; pied `.ds-pied` signé Clicvia. Test « clicvia-ds (§ 91) » dans test_site.mjs.
 - **30/12/2026 — page du Pass (§ 104)** : paragraphe sous le titre et titre de la carte retirés ; titre 2 lignes « Pass Journée » / « tous les documents pendant 24 heures » (`hero({ titre2 })`, `.titre-alerte`) ; description arabe propre donnée par `tete({ descAr })` -> `<meta name="description-ar">`, lue puis retirée par langues.mjs (sans paragraphe, la description arabe prenait une phrase du paiement).
+- **30/12/2026 (capture d'Ahmed)** : « J'ai déjà un code » du haut de pass/ = UN seul, vrai bouton blanc bordé de bordeaux avec clé (`.lien-code-haut a`, 44 px), lisible sur la photo du bandeau (avant : texte rouge illisible).
