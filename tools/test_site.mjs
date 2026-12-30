@@ -654,7 +654,7 @@ async function passCommande(w, code, L, nom) {
     check("pass/ : inscription simplifiée (20/12) — bouton « Je m'inscris, puis je paie », pas de phrase sous le bouton, 4 avantages avec icône, « Déjà inscrit ? » après le gros bouton",
       /<button type="submit" class="btn-pro"><span data-l="fr" data-pc="boutonCommande">Je m'inscris, puis je paie<\/span><\/button>/.test(fr) && !/data-pc="donneesForm"/.test(lire("pass/index.html") + fr)
       && (lis.match(/<li>/g) || []).length === 4 && /<li>📄/.test(lis) && offre.indexOf('class="btn-pro"') > 0 && offre.indexOf('id="paiement"') > offre.indexOf('class="btn-pro"')
-      && (offre.match(/class="btn-pro"/g) || []).length === 1 && /class="petit lien-code"><a href="#code-pass-saisie">/.test(fr));
+      && (offre.match(/class="btn-pro"/g) || []).length === 1 && !/class="petit lien-code"/.test(fr) && /class="lien-code-haut"><a href="#code-acces">/.test(fr)); // 30/12/2026 : un seul lien « J'ai déjà un code » (le 2e était illisible sur la photo)
   }
   const wa = doc.getElementById("pass-preuve");
   check("pass/ : bouton vert WhatsApp vers wa.me/21624321390 avec texte prérempli, « votre Pass s'ouvre tout de suite… 24 heures » (§ 87)", wa && wa.href.startsWith("https://wa.me/21624321390?text=") && /Pass%20Journ/.test(wa.href) && /noopener/.test(wa.rel) && /votre Pass s'ouvre tout de suite sur ce téléphone pendant 24 heures/i.test(t) && !/recevrez votre code par WhatsApp/i.test(t));

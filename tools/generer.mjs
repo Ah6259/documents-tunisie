@@ -575,7 +575,6 @@ ${pied}`;
       titre2: bi("tous les documents pendant 24 heures", "كل الوثائق طيلة 24 ساعة") }); // § 104 (30/12/2026) : pas de paragraphe sous le titre
     s += `\n<main class="wrap chevauche">
 <section class="carte pass-etat" id="pass-etat" role="status" hidden></section>
-<p class="petit lien-code"><a href="#code-pass-saisie">${bi("🔑 J'ai déjà un code", "🔑 لدي رمز")}</a></p>
 <section class="carte abo commande-attente" id="commande-attente" hidden>
   <h2>${bi("Votre commande en attente", "طلبك في الانتظار")}</h2>
   <p class="commande-ligne" id="commande-ligne"></p>
