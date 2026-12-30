@@ -148,7 +148,7 @@ ${ANNUAIRE[d.slug].some(x => !x[4]) ? `  <p class="note">${bi("Annuaire gratuit 
     const c = d.slice(0, maxi), i = Math.max(c.lastIndexOf(". "), c.lastIndexOf("۔ "));
     return i >= 60 ? c.slice(0, i + 1) : c.slice(0, maxi - 1).replace(/\s+\S*$/, "").replace(/[\s,;:—(،-]+$/, "") + "…";
   }
-  function tete({ titre, desc, chemin, racine, scripts, jsonld }) {
+  function tete({ titre, desc, descAr, chemin, racine, scripts, jsonld }) {
     // BING.FR (10/12/2026) : le titre de la page bilingue devient celui de la page française (la page arabe prend son H1) :
     // suffixe arabe retiré, ≤ 60 caractères sans coupe au milieu (titreFr de langues.mjs) ; description ≤ 155
     titre = titreFr(titre.replace(/\s+[–—|]\s+[^–—|]*[؀-ۿ][^–—|]*$/, "")); desc = descSeo(desc, 155);
@@ -162,7 +162,7 @@ ${ANNUAIRE[d.slug].some(x => !x[4]) ? `  <p class="note">${bi("Annuaire gratuit 
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <title>${esc(titre)}</title>
-<meta name="description" content="${esc(desc)}">
+<meta name="description" content="${esc(desc)}">${descAr ? `\n<meta name="description-ar" content="${esc(descAr)}">` : ""}
 <link rel="canonical" href="${URL}${chemin}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Documents Tunisie">
@@ -194,14 +194,14 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
 <header class="entete" id="entete"></header>
 <div class="alerte-age" id="alerte-age" hidden><div class="wrap"></div></div>`;
   const pied = `<footer id="pied" class="ds-pied"></footer>\n</body>\n</html>\n`;
-  function hero({ photo, racine, fil, h1, intro, pastilles = [] }) {
+  function hero({ photo, racine, fil, h1, intro, titre2, pastilles = [] }) {
     const c = CREDITS[photo];
     return `<section class="hero">
   <img class="hero-photo" src="${racine}${c.fichier}" alt="" width="1400" height="588">
   <div class="wrap">
     ${fil ? `<p class="fil">${fil}</p>` : ""}
-    <h1>${h1}</h1>
-    <p class="intro">${intro}</p>
+    ${titre2 ? `<h1 class="titre-alerte"><span class="ta-l1">${h1}</span><span class="ta-l2">${titre2}</span></h1>` : `<h1>${h1}</h1>`}
+    ${intro ? `<p class="intro">${intro}</p>` : ""}
     <div class="pastilles">${pastilles.join("")}<span class="maj">${bi("Vérifié le", "تم التثبت في")}&nbsp;<span data-maj>${MAJ}</span></span></div>
   </div>
   <p class="credit-photo" dir="ltr">Photo / صورة : ${esc(c.auteur)}, <a href="${esc(c.source)}" rel="noopener noreferrer" target="_blank">${esc(c.licence)}</a>, Wikimedia Commons</p>
@@ -568,11 +568,11 @@ ${pied}`;
   {
     let s = tete({ titre: "Pass Journée — tous les documents en PDF pendant 24 heures – باقة اليوم",
       desc: "Pass Journée de Documents Tunisie : 7 DT pour télécharger tous les modèles en PDF (français et arabe) pendant 24 heures. Sans Pass : 1 document gratuit par jour.",
+      descAr: "باقة اليوم من وثائق تونس: 7 د لتحميل كل النماذج بصيغة PDF (بالعربية والفرنسية) طيلة 24 ساعة. دون باقة: وثيقة مجانية واحدة كل يوم.",
       chemin: "pass/", racine: "../", scripts: ["page.js", "pass.js", "pass-commun.js", "pass-reglages.js"], jsonld: [] });
     s += corpsDebut(' data-page="pass"') + "\n";
     s += hero({ photo: "administration", racine: "../", fil: `<a href="../">${bi("Accueil", "الرئيسية")}</a>`, h1: bi("Pass Journée", "باقة اليوم"),
-      intro: bi("Tous les documents en PDF pendant 24 heures, pour 7 DT. Sans Pass, 1 document PDF reste gratuit chaque jour, et les pages et les étapes restent gratuites.",
-                "كل الوثائق بصيغة PDF طيلة 24 ساعة، مقابل 7 د. دون باقة، تبقى وثيقة PDF واحدة مجانية كل يوم، وتبقى الصفحات والمراحل مجانية.") });
+      titre2: bi("tous les documents pendant 24 heures", "كل الوثائق طيلة 24 ساعة") }); // § 104 (30/12/2026) : pas de paragraphe sous le titre
     s += `\n<main class="wrap chevauche">
 <section class="carte pass-etat" id="pass-etat" role="status" hidden></section>
 <p class="petit lien-code"><a href="#code-pass-saisie">${bi("🔑 J'ai déjà un code", "🔑 لدي رمز")}</a></p>
@@ -622,7 +622,6 @@ ${pied}`;
   </div>
 </section>
 <section class="offre-pro" id="offre">
-  <h2>${bi("Pass Journée", "باقة اليوم")}</h2>
   <p class="prix-rappel"><b>${bi("7 DT", "7 د")}</b> ${bi("tous les documents pendant 24 heures", "كل الوثائق طيلة 24 ساعة")}</p>
   <ul class="avantages compacts masque-si-paiement" data-l="fr">
     <li>📄 <b>Tous les modèles en PDF</b> pendant 24 heures</li>

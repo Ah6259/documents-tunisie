@@ -405,3 +405,4 @@ Les pages brutes arrivent dans `alerte-concours-tunisie/donnees/aneti/` : ce sit
   « Noto Naskh Arabic » SI le téléphone l'a (Android), sinon la police arabe commune — plus rien n'est téléchargé pour elle. Couleur du site =
   `--p` (bordeaux, clair en sombre) ; arrondis / ombres / polices = jetons `--ds-*` ; sélecteur de langue commun `.ds-langues` « Fr | ع »
   (page.js) ; pied `.ds-pied` signé Clicvia. Test « clicvia-ds (§ 91) » dans test_site.mjs.
+- **30/12/2026 — page du Pass (§ 104)** : paragraphe sous le titre et titre de la carte retirés ; titre 2 lignes « Pass Journée » / « tous les documents pendant 24 heures » (`hero({ titre2 })`, `.titre-alerte`) ; description arabe propre donnée par `tete({ descAr })` -> `<meta name="description-ar">`, lue puis retirée par langues.mjs (sans paragraphe, la description arabe prenait une phrase du paiement).

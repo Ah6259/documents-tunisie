@@ -169,7 +169,10 @@ export function versions(page, fichier, miroir) {
   const m = page.match(/<html translate="no" lang="fr" dir="ltr" data-racine="([^"]*)" class="ds">/);
   if (!m) throw new Error(`${fichier} : balise <html translate="no" lang="fr" dir="ltr" data-racine> attendue`);
   const racine = m[1];
-  const { titre: titreAr0, desc: descAr0 } = textesArabes(page);
+  // § 104 (30/12/2026) : une page sans paragraphe sous le titre donne sa description arabe dans <meta name="description-ar"> (retirée des deux versions)
+  const dm = page.match(/<meta name="description-ar" content="([^"]*)">\n?/);
+  if (dm) page = page.replace(dm[0], "");
+  const ta = textesArabes(page), titreAr0 = ta.titre, descAr0 = dm ? dm[1] : ta.desc;
   const titreAr = titreAr0 || NOM_AR, descAr = descSeo(descAr0 || titreAr);
   const vers_fr = "../".repeat(prof) + "fr/" + chemin, vers_ar = "../".repeat(prof + 1) + chemin;
 
